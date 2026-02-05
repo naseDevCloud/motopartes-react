@@ -1,0 +1,201 @@
+
+.base-footer{
+    
+    width: 100%;
+    height: 50vh;
+    margin-top: auto;
+    background-color: rgb(82, 19, 19);
+    padding: 2.3em;
+    
+    display: flex;
+    flex-direction: column;
+    color: #cecece;
+    
+}
+/*CONTENEDOR DE INFORMACION DE LA TIENDA Y PREGUNTAS*/
+.container-footer{
+    width: 100%;
+    height: 83%;
+    
+    overflow: hidden;
+    padding: .5em;
+    gap: 1em;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.submenu-footer{
+    width: 20%;
+    height: 100%;
+   
+    overflow: hidden;
+}
+.submenu-footer.listado{
+    text-align: right;
+}
+
+.submenu-footer.listado h4{
+    font-size: 20px;
+}
+.minilist-footer{
+    margin-top: 1em;
+    color: grey;
+}
+
+.minilist-footer li{
+    color: inherit;
+    transition: color .2s ease-out;
+    &&:hover{
+        color: #fff;
+    }
+}
+
+.logo-footer{
+    width: 45%;
+    height: 45%;
+}
+.logo-footer img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-footer{
+    text-align: justify;
+    color: rgb(206, 202, 202);
+    
+}
+
+
+.socialmedia-footer{
+    width: 100%;
+    height: 100%;
+    align-content: start;
+    text-align: right;
+}
+.socialmedia-footer h3{
+    padding: .5em 0;
+}
+.socialmedia-footer svg{
+    height: 2em;
+    width: 2em;
+    margin: .5em;
+    transition: color .2s ease-out;
+    &&:hover{
+        color: #fff;
+    }
+}
+
+/*SECCION DE COPYRIGHT Y ELABORADO POR QUIEN*/
+.copyright-footer{
+    width: 100%;
+    height: 17%;
+    margin-top: .5em;
+
+    
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.text-copyright{
+    width: 25%;
+    height: 100%;
+}
+.copyright-text{
+    font-family:fantasy;
+    
+}
+
+.nasedev-footer{
+    width: 5%;
+    height: 100%;
+    margin-right: 2em;
+    position: relative;
+}
+.nasedev-footer img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.8);
+    filter: drop-shadow(5px 5px 15px #fff);
+}
+
+.text-absoluto{
+    display: block;
+    position: absolute;
+    left: -9em;
+    font-weight: 600;
+}
+
+@media screen and (max-width:40rem){
+
+    .base-footer{
+        padding: 1em;
+        height: 40%;
+    }
+    .container-footer{
+        justify-content: space-between;
+        height: 65%;
+    }
+
+    .submenu-footer{
+        width: 40%;
+        
+    }
+    .submenu-footer.no-mobile{
+        display: none;
+        visibility: hidden;
+    }
+    .submenu-footer.listado{
+        text-align:left;
+    }
+    .submenu-footer.listado h4{
+        font-size: 16px;
+    }
+    .minilist-footer{
+        margin-top: .4em;
+        
+    }
+    .minilist-footer li{
+        font-size: 14px;
+    }
+    .socialmedia-footer h3{
+        font-size: 16px;
+    }
+
+    .socialmedia-footer svg{
+        height: 1.5em;
+        width: 1.5em;
+    }
+
+    /*SECCION COPYRIGTH*/
+    .copyright-footer{
+        flex-direction: column-reverse;
+        
+        height: 30%;
+    }
+    .text-copyright{
+        width: 100%;
+        height: 50%;
+        text-align: left;
+        
+    }
+    .copyright-text{
+        transform: scale(.8);
+    }
+    .nasedev-footer{
+        width: 100%;
+        height: 50%;
+        align-content: center;
+        text-align: right;
+    }
+    .nasedev-footer img{
+        transform: scale(1.2) translateY(-.1rem);
+        width: 20%;
+        height: 100%;
+    }
+    .text-absoluto{
+        display: none;
+    }
+}

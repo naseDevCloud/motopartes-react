@@ -1,0 +1,276 @@
+
+.container-navbar{
+    width: 100%;
+    background-color: rgb(58, 59, 59);
+    height: 12vh;
+
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+}
+
+.logo-navbar{
+    width: 8em;
+    height: 100%;
+    margin-left: 6em;
+    margin-right: auto;
+    overflow: hidden;
+
+}
+.logo-navbar img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.open-menu, .label-open_menu{
+    display: none;
+    visibility: hidden;
+}
+
+.main-navbar{
+    min-width: 35%;
+    height: 100%;
+    overflow: hidden;
+    font-size: 20px;
+    transition: all 0.4s ease-in-out ;
+}
+.list-navbar{
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    
+
+    display: flex;
+    flex-wrap: none;
+    justify-content: center;
+    align-items: center;
+    gap: 2.5em;
+}
+
+.item-navbar{
+    color: white;
+    transition: transform .2s;
+    cursor: pointer;
+    &&:hover{
+        transform:  translateY(-5px);
+        
+    }
+}
+
+.item-navbar.primary{
+    color: red;
+    
+}
+.search-navbar{
+    height: 100%;
+    align-content: center;
+    position: relative;
+}
+.search-main_navbar{
+    font-size: 16px;
+    padding: .4em .1em;
+    border: none;
+    outline: none;
+    border-bottom: 2px solid #fff;
+    background-color: transparent;
+    
+}
+
+.label-main_navbar{
+    position: absolute;
+    font-size: 16px;
+    left: 0;
+    transform: translateY(10px);
+    color: rgba(211, 211, 211, 0.589);
+    transition: transform .3s ease-out;
+}
+/*LABEL DE BUSCADOR ANIMADO*/
+.search-main_navbar:focus + .label-main_navbar,
+.search-main_navbar:not(:placeholder-shown) + .label-main_navbar {
+    transform: translateY(-10px) scale(.8);
+    color:#fff;
+    transform-origin: left top;
+}
+
+
+
+
+.search-button{
+    background-color: transparent;
+    overflow: hidden;
+    &&:hover{
+        border-color: #ffffff;
+        
+    }
+}
+.search-button svg{
+    color: white;
+    transform: scale(1.5);
+    transition: color .2s ease-out;
+
+    &&:hover{
+        color: red;
+    }
+}
+
+.cart-navbar{
+    
+    height: 100%;
+    width: 5em;
+    align-content: center;
+    margin-right: 2em;
+    
+}
+.cart-navbar svg{
+    width: 35%;
+    height: 35%;
+    color: white;
+    cursor: pointer;
+    transition: color .3s ease-in;
+    &&:hover{
+        color:red;
+    }
+
+}
+/*CAMBIO DE COLORES CLAROS DEL NAVEGADOR*/
+@media (prefers-color-scheme: light){
+.container-navbar{
+    
+    background-color: rgb(146, 146, 146);
+}
+.main-navbar{
+    background-color: rgb(146, 146, 146);
+}
+
+.search-main_navbar{
+    border-bottom: 2px solid black;
+}
+
+.search-main_navbar:focus + .label-main_navbar,
+.search-main_navbar:not(:placeholder-shown) + .label-main_navbar{
+    color: black;
+}
+
+
+.item-navbar,.cart-navbar svg, .search-button svg{
+    color: black;
+}
+
+
+}
+
+@media screen and (max-width:40rem){
+
+    .container-navbar{
+        width: 100vw;
+        height: 20vh;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        position: relative;
+        gap: 0;
+    }
+    .logo-navbar{
+        order: 1;
+        width: 5rem;
+        height: 50%;
+        margin-left: 0;
+        margin-right: 0;
+        z-index: 50;
+    }
+
+    
+    .main-navbar{
+        left: 0;
+        top: 0;
+        width: 0px;
+        height: 0px;
+        border-radius: 0 0 8px 0;
+        
+        border: none;
+        transform: translateX(-15em) translateY(-5em);
+       
+        font-size: 16px;
+        position: absolute;
+        background-color: inherit;
+        transition: all .4s ease-out !important;
+    }
+
+    .list-navbar{
+        flex-direction: column;
+        gap: 1em;
+    }
+
+    .search-navbar{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+        order: 5;
+        visibility: visible;
+        width: 100%;
+        height: 50%;
+        
+    }
+
+    .search-main_navbar{
+        border: 2px solid #fff;
+        padding: .5em;
+        border-radius: 16px;
+    }
+    
+
+    .label-main_navbar{
+        visibility: hidden;
+        display: none;
+    }
+    /*MENU DESPLEGABLE MOVIL*/
+
+    .open-menu{
+        
+        visibility: visible;
+    }
+     .open-menu:checked ~.main-navbar{
+        display: flex;
+        height: 45vh;
+        width: 10rem;
+        transform: translateX(0) translateY(0);
+        z-index: 50;
+        border-right: 2px solid #303030;
+        border-bottom: 2px solid #303030;
+        box-shadow: 5px 6px 40px #303030 ;
+        
+        
+     }
+   
+    .label-open_menu{
+        order: 0;
+        display: block;
+        visibility:visible;
+        width: 2.5em;
+        height: 50%;
+        align-content: center;
+        margin-left:.6em ;
+
+        z-index: 55;
+    }
+    .label-open_menu svg{
+        width: 80%;
+        height: 80%;
+    }
+
+    .cart-navbar{
+        order: 2;
+        width: 2.5rem;
+        height: 50%;
+        margin-right:.6em ;
+        
+    }
+    .cart-navbar svg{
+        width: 80%;
+        height: 80%;
+    }
+    
+}
