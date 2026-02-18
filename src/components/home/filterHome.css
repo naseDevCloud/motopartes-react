@@ -1,0 +1,133 @@
+
+.filter-base_home{
+    background-image: url('/images_home/background-filter.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: 10px;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+}
+
+.effect-gradient_filter{
+    width: 90%;
+    height: 100%;
+    
+    background: linear-gradient(90deg,rgba(0, 0, 0, 0.87) 22%, rgba(107, 107, 107, 0.19) 59%, rgba(255, 255, 255, 0) 100%);
+    padding: 5em;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+}
+
+.title_home{
+    margin-top: .5em;
+    font-size: 3rem;
+    text-align: left;
+    
+}
+.text_rojo{
+    color: rgb(153, 28, 28);
+}
+
+.title_home>.sangria{
+    font-size: inherit;
+}
+.text_home{
+    text-align: left;
+    margin-bottom:auto ;
+}
+
+
+.filter-select{
+    text-align: left;
+    backdrop-filter: blur(10px);
+    padding: 1em;
+    
+    width: 60%;
+    height: 35%;
+    border-radius: 8px;
+    border: 1px solid #fdfffda1;
+    overflow: hidden;
+    
+}
+.text_filter-select{
+    font-size: 22px;
+    margin-bottom: .3em;
+}
+
+.select-section_filter{
+
+    width: 100%;
+    height: 70%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+.select_option{
+    width: 45%;
+    height: 45%;
+    border-radius: 8px;
+    padding: .5em;
+}
+.button_select{
+    height: 45%;
+    
+    width: 20%;
+    padding: 0;
+    text-align: center;
+    transition: all .2s ease-out;
+    cursor: pointer;
+    border: 1px solid #fdfffda1;
+
+    &&:hover{
+        color: rgb(187, 27, 27);
+        filter: drop-shadow(4px 2px 18px rgba(187, 27, 27, 0.404));
+    }
+}
+
+@media (prefers-color-scheme: light){
+    .title_home, .text_filter-select,.text_home{
+        color: #eeeeee;
+    }
+}
+
+
+@media screen and (max-width:40rem){
+
+    .filter-base_home{
+        background-image: url('/images_home/background-filter-mobile.png');
+    }
+    .effect-gradient_filter{
+
+        background: linear-gradient(90deg,rgba(0, 0, 0, 0.774) 33%, rgba(107, 107, 107, 0.19) 68%, rgba(255, 255, 255, 0) 80%);
+    
+        width: 100%;
+        padding:1em;
+    }
+
+
+    .filter-select{
+        width: 100%;
+        height: 30%;
+    }
+ 
+
+    .text_filter-select{
+        font-size: 18px;
+    }
+
+    .select_option{
+        width: 45%;
+        height: 30%;
+    }
+    .button_select{
+        width: 50%;
+        height: 30%;
+    }
+    
+  
+}

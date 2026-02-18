@@ -2,11 +2,44 @@
     width: 100%;
     margin: 0 auto;
     min-height: 70vh;
-    padding: 1em 10em;
+    /*padding: 1em 10em;
+    2.5em*/
 }
 .content-primary{
-    background-color: rgba(119, 119, 119, 0.808);
+    
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 3em;
+    align-items: center;
     
 }
+.main-content_index>.content-primary>section{
+    width: 100%;
+    min-height: 100vh;
+    
+}
+
+
+@media screen and (max-width:40rem){
+
+    .main-content_index{
+        padding: 0;
+
+    }
+
+    .main-content_index>.content-primary>section{
+    width: 100%;
+    height: 100vh;
+    padding: 0.5em;
+    padding-top: 1em;
+}
+
+}
+.content-primary{
+    
+    gap: 1.5em;
+}
+

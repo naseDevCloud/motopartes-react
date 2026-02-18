@@ -7,7 +7,7 @@ const NavBar = () => {
   return (
     <div className='container-navbar'>
         <div className="logo-navbar">
-            <img src="logo.png" alt="Logo principal" />
+            <img src="/logos/logo.png" alt="Logo principal" />
         </div>
 
         <label htmlFor="open-menu" className='label-open_menu'> <IoMenu/></label>

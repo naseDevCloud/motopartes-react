@@ -8,7 +8,7 @@ const Footer = () => {
         <div className='container-footer'>
             <div className="submenu-footer no-mobile">
                 <div className="logo-footer">
-                    <img src="logo.png" alt="logofooter" />
+                    <img src="/logos/logo.png" alt="logofooter" />
                 </div>
 
                 <p className='text-footer'><span className='sangria'>S</span>omos tienda de moto partes a nivel nacional en Venezuela y servicios de mecánica en Distrito Capital. <br />ProBiker MOTORS.</p>
@@ -42,7 +42,7 @@ const Footer = () => {
             </div>
             <div className="nasedev-footer">
                 <p className='text-absoluto'>Elaborado por</p>
-                <img src="naseDev.png" alt="logoNase" />
+                <img src="/logos/naseDev.png" alt="logoNase" />
             </div>
         </div>
     </footer>

@@ -1,0 +1,16 @@
+.container-home{
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    padding: 2.5em 12.5em;
+   
+    
+}
+
+@media screen and (max-width:40rem){
+    .container-home{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
