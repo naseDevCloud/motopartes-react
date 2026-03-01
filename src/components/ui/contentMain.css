@@ -1,14 +1,14 @@
 .main-content_index{
     width: 100%;
     margin: 0 auto;
-    min-height: 70vh;
+    height: 100%;
     /*padding: 1em 10em;
     2.5em*/
 }
 .content-primary{
     
     width: 100%;
-    min-height: 100vh;
+    height: initial;
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
@@ -18,7 +18,7 @@
 }
 .main-content_index>.content-primary>section{
     width: 100%;
-    min-height: 100vh;
+    height:initial;
     
 }
 
@@ -32,7 +32,7 @@
 
     .main-content_index>.content-primary>section{
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     padding: 0.5em;
     padding-top: 1em;
 }
