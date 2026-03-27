@@ -1,4 +1,4 @@
-.main-content_index>.content-primary>.container-all_product{
+.main-content_index>.content-primary>.section-all_products{
     /**/
     padding: 0;
     width: 100%;
@@ -8,7 +8,7 @@
 }
 
 @media screen and (max-width:40rem){
-    .main-content_index>.content-primary>.container-all_product{
-        flex-direction: column;
+    .main-content_index>.content-primary>.section-all_products{
+        flex-direction: column !important;
     }
 }

@@ -14,7 +14,7 @@ const EndPage = () => {
                 <div className='text_detail-info'>
                     
                     <h5>Cotización y consulta de productos 100% online.</h5>
-                    <p>Lorem ipsumeatae autem quos dolores placeat unde reiciendis inventore.</p> 
+                    
                 </div>
                 
             </div>
@@ -22,14 +22,14 @@ const EndPage = () => {
                  <TbTruckDelivery/>
                 <div className='text_detail-info'>
                     <h5>Entregas Nacionales y en la Capital.</h5>
-                    <p>Lorem ipsumeatae autem quos dolores placeat unde reiciendis inventore.</p> 
+                    
                 </div>
             </div>
             <div className="details-info">
                 <IoMdSpeedometer/>
                 <div className='text_detail-info'>
                     <h5>Venta de repuestos originales.</h5>
-                    <p>Lorem ipsumeatae autem quos dolores placeat unde reiciendis inventore.</p> 
+                    
                 </div>
                    
             </div>   

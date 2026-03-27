@@ -8,14 +8,84 @@
   line-height: 1.5;
   font-weight: 400;
 
+  /*Medidas imagenes*/
+  --producto-imagen-alto: 200px;
+  --producto-detalle-imagen-max: 500px;
+  --producto-imagen-bg: #f8f9fa;
+
+    /*Variables de colores*/
+  --bgprimary:#242424;
+  --fontcolor:rgba(255, 255, 255, 0.87);
+  --fontrever:#000000;
+
+  --bgNavbar:rgb(58, 59, 59);
+  --bgicategory:rgb(85, 84, 84);
+  --textfilterh:#dedede;
+  --bgfooter:rgb(82, 19, 19);
+  --colorfooter:#cecece;
+
+  --bglphome:rgb(78, 27, 27);
+
+  --bgfilter:rgb(190, 190, 190);
+  --bgItem: rgb(110, 110, 110);
+
+  /*Variable producto detallado*/
+  --categorydetail:rgb(196, 196, 196);
+  --bordercategoryd:#fff;
+  --colordetailp:rgb(153, 153, 153);
+
+  
+
+
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: var(--fontcolor);
+  background-color: var(--bgprimary);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+
+/*Estado forzado oscuro*/
+:root[data-theme='dark']{
+  --bgprimary:#242424;
+  --fontcolor:rgba(255, 255, 255, 0.87);
+  --fontrever:#000000;
+
+  --bgNavbar:rgb(58, 59, 59);
+  --bgicategory:rgb(85, 84, 84);
+  --textfilterh:#dedede;
+
+  --bgfilter:rgb(190, 190, 190);
+  --bglphome:rgb(78, 27, 27);
+
+  --categorydetail:rgb(196, 196, 196);
+  --bordercategoryd:#fff;
+  --colordetailp:rgb(153, 153, 153);
+
+  
+  
+}
+
+
+/*Estado forzado claro*/
+:root[data-theme='light']{
+  --bgprimary: #ffffff;
+  --fontcolor:#000000;
+  --fontrever:rgba(255, 255, 255, 0.87);
+
+  --bgNavbar:rgb(146, 146, 146);
+  --bgicategory:rgb(146, 146, 146);
+  --textfilterh:#dedede;
+
+  --bgfilter:rgb(146, 146, 146);
+  --bglphome:rgb(107, 37, 37);
+
+  --categorydetail:rgb(92, 92, 92);
+  --bordercategoryd:#000000;
+  --colordetailp:rgb(29, 28, 28);
 }
 
 .sangria{
@@ -25,11 +95,11 @@
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: #ff6464;
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: #ff6464;
 }
 
 
@@ -58,8 +128,26 @@ button:focus-visible {
 
 @media (prefers-color-scheme: light) {
   :root {
-    color: #000000;
-    background-color: #ffffff;
+    /*Variables de colores claros*/
+    --bgprimary: #ffffff;
+    --fontcolor:#000000;
+    --fontrever:rgba(255, 255, 255, 0.87);
+
+    --bgNavbar:rgb(146, 146, 146);
+    --bgicategory:rgb(146, 146, 146);
+    --textfilterh:#dedede;
+
+    --bgfilter:rgb(146, 146, 146);
+    --bglphome:rgb(107, 37, 37);
+    --categorydetail:rgb(92, 92, 92);
+    --bordercategoryd:#000000;
+    --colordetailp:rgb(29, 28, 28);
+
+
+    color: var(--fontcolor);
+    background-color: var(--bgprimary);
+
+    transition: background-color .5s ease-out;
   }
   a:hover {
     color: #ff6464;
@@ -67,4 +155,13 @@ button:focus-visible {
   button {
     background-color: #f9f9f9;
   }
+}
+
+@keyframes carga-imagen{
+    from{
+        background-color: rgb(190, 190, 190);
+    }
+    to{
+        background-color: rgb(110, 110, 110);
+    }
 }

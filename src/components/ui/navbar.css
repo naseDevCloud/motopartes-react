@@ -1,7 +1,7 @@
 
 .container-navbar{
     width: 100%;
-    background-color: rgb(58, 59, 59);
+    background-color: var(--bgNavbar);
     height: 12vh;
 
     display: flex;
@@ -51,13 +51,16 @@
 }
 
 .item-navbar{
-    color: white;
+    color: var(--fontcolor);
     transition: transform .2s;
     cursor: pointer;
     &&:hover{
         transform:  translateY(-5px);
         
     }
+}
+.item-navbar a{
+    color: inherit;
 }
 
 .item-navbar.primary{
@@ -124,9 +127,49 @@
     margin-right: 2em;
     
 }
-.cart-navbar svg{
-    width: 35%;
-    height: 35%;
+
+.link-cart{
+    display: block;
+    position: relative;
+    
+    width: 2.5rem;
+    height: 2.5rem;
+    align-content: center;
+}
+
+.icon-nav:hover  ~ .cart-item{
+    background-color: #fff;
+    color:rgb(184, 13, 13) ;
+    border:1.5px solid #000000;
+}
+
+
+
+
+.cart-item{
+    display: block;
+    background-color: rgb(184, 13, 13);
+    width: 22px;
+    height: 22px;
+    color: #fff;
+    border: 1px solid var(--colordetailp);
+    border-radius: 50%;
+    position: absolute;
+    text-align: center;
+    align-content: center;
+    font-size: 11px;
+    top: -.5rem;
+    right: -.5rem;
+    transition: background-color.2s ease-out,
+                color .2s ease-out,
+                border .2s ease-out ;
+
+    
+}
+
+.cart-navbar .icon-nav{
+    width: 2rem;
+    height: 1.6rem;
     color: white;
     cursor: pointer;
     transition: color .3s ease-in;
@@ -139,10 +182,10 @@
 @media (prefers-color-scheme: light){
 .container-navbar{
     
-    background-color: rgb(146, 146, 146);
+    background-color: var(--bgNavbar);
 }
 .main-navbar{
-    background-color: rgb(146, 146, 146);
+    background-color: var(--bgNavbar);
 }
 
 .search-main_navbar{
@@ -156,7 +199,7 @@
 
 
 .item-navbar,.cart-navbar svg, .search-button svg{
-    color: black;
+    color: var(--fontcolor);
 }
 
 
@@ -272,5 +315,5 @@
         width: 80%;
         height: 80%;
     }
-    
+  
 }

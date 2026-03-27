@@ -27,6 +27,7 @@
     margin-top: .5em;
     font-size: 3rem;
     text-align: left;
+    color: var(--textfilterh);
     
 }
 .text_rojo{
@@ -39,6 +40,7 @@
 .text_home{
     text-align: left;
     margin-bottom:auto ;
+    color: var(--textfilterh);
 }
 
 
@@ -46,9 +48,10 @@
     text-align: left;
     backdrop-filter: blur(10px);
     padding: 1em;
+    color: var(--textfilterh);
     
     width: 60%;
-    height: 35%;
+    height: 40%;
     border-radius: 8px;
     border: 1px solid #fdfffda1;
     overflow: hidden;
@@ -91,7 +94,7 @@
 
 @media (prefers-color-scheme: light){
     .title_home, .text_filter-select,.text_home{
-        color: #eeeeee;
+       color: var(--textfilterh) !important;
     }
 }
 
@@ -99,7 +102,9 @@
 @media screen and (max-width:40rem){
 
     .filter-base_home{
+        height: 95vh;
         background-image: url('/images_home/background-filter-mobile.png');
+        
     }
     .effect-gradient_filter{
 

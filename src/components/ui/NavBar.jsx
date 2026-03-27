@@ -1,9 +1,13 @@
-import React from 'react'
-import {FaCartShopping} from 'react-icons/fa6';
+import { Link } from 'react-router-dom';
+import { useSimpleTheme } from '../../hooks/useSimpleTheme';
+import {FaCartShopping, FaCloudSun } from 'react-icons/fa6';
 import { FaSearch } from "react-icons/fa";
 import { IoMenu } from "react-icons/io5";
+import { BsCloudMoon } from "react-icons/bs";
 import './navbar.css'
-const NavBar = () => {
+const NavBar = ({numCartItems}) => {
+    const { isDark, toggleTheme } = useSimpleTheme();
+
   return (
     <div className='container-navbar'>
         <div className="logo-navbar">
@@ -17,8 +21,8 @@ const NavBar = () => {
                 
                 <li className="item-navbar">Taller Mecanico</li>
                 <li className="item-navbar">Accesorios</li>
-                <li className="item-navbar primary">Productos</li>
-                
+                <li className="item-navbar primary"><Link to={'tienda/todos-los-productos/'}>Productos</Link></li>
+                <li className='item-navbar mode-page' onClick={toggleTheme}>{isDark?<BsCloudMoon/>:<FaCloudSun/>} </li>
             </ul>
         </nav>
         <div className='search-navbar'>
@@ -26,8 +30,21 @@ const NavBar = () => {
             <label className='label-main_navbar' htmlFor="buscador">Buscar repuestos</label>
             <button type="submit" className='search-button'><FaSearch /></button>
         </div>
+        
         <div className='cart-navbar'>
-            <FaCartShopping/>
+            <Link className='link-cart'>
+            <FaCartShopping className='icon-nav'/>
+
+
+            {numCartItems == 0 
+            ?  <span className='cart-item' style={{display:'none',visibility:'hidden'}}> </span>
+            : <span className='cart-item'>{numCartItems} </span>
+            }
+
+            
+                
+            
+            </Link>
         </div>
     </div>
   )

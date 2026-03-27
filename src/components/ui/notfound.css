@@ -1,0 +1,36 @@
+.content-notfound{
+    width: 100%;
+    min-height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-message_notfound{
+    background-color: rgb(141, 140, 140);
+    width: 100%;
+    padding: 3em;
+    color: rgb(39, 39, 39);
+}
+
+.title-notfound{
+    font-size: 32px;
+}
+
+.text-notfound{
+    font-size:22px ;
+}
+
+.boton-notfound{
+    margin-top: 1em;
+    background-color:var(--bglphome);
+    transition: filter .2s ease-out;
+
+    &&:hover{
+        filter: drop-shadow(0px 0px 15px rgb(121, 55, 55));
+    }
+    
+}
+.boton-notfound a{
+    color: white;
+}

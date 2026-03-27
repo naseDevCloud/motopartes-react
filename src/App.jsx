@@ -1,20 +1,52 @@
-import { useState } from 'react'
+import './App.css'
+import { useState, useEffect } from 'react'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 import MainLayout from './layout/MainLayout'
 import HomePage from './components/home/HomePage'
 import AllProducts from './components/products/AllProducts'
-import './App.css'
+import NotFound from './components/ui/NotFound'
+import ProductPage from './components/product-detail/ProductPage'
+import api from '../endpoint/api'
+import CartPage from './components/cart/CartPage'
+
 
 function App() {
+
+  const [numCartItems, setNumCartItems] = useState(0);
+  const cart_code = localStorage.getItem('cart_code');
+
+    /*FUNCION DE ACTUALIZACION DE CONTADOR DE REACT*/
+  const updateCartCount = ()=>{
+      if(cart_code){
+        api.get(`tienda/get_cart_stat?cart_code=${cart_code}`)
+        .then(res=>{
+          console.log(res.data);
+          setNumCartItems(res.data.num_of_items)
+        })
+        .catch(err=>{
+          console.log(err.message);
+        })
+      }
+    }
+  
+  useEffect(()=>{
+    updateCartCount();
+  },[cart_code])
   
 
   return (
     <>
       <BrowserRouter>
         <Routes>
-          <Route path='/' element={<MainLayout/>}>
+          <Route path='/' element={<MainLayout numCartItems={numCartItems}/>}>
             <Route index element={<HomePage/>}/>
-            <Route path='todos-los-productos/' element={<AllProducts/>}/>
+             <Route path='tienda/'>
+                <Route path='todos-los-productos/' element={<AllProducts/>}/>
+                <Route path='producto/:slug' element={<ProductPage setNumCartItems={setNumCartItems}/>}/>
+             </Route>
+              <Route path='carrito-compras' element={<CartPage/>}></Route>
+            
+            <Route path='*' element={<NotFound/>}></Route>
 
           </Route>
         </Routes>

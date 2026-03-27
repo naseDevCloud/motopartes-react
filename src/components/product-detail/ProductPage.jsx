@@ -1,0 +1,147 @@
+import { redirect, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import {useState,useEffect} from 'react'
+import api from "../../../endpoint/api";
+import { BASE_URL } from "../../../endpoint/api";
+import RelatedProducts from "./RelatedProducts";
+import './productpage.css'
+import PlaceHolderProduct from "./PlaceHolderProduct";
+import PlaceHolderRelated from "./PlaceHolderRelated";
+
+const ProductPage = ({setNumCartItems}) => {
+
+    const navigate = useNavigate();
+
+    const {slug} = useParams();
+    const [product, setProduct] = useState({});
+    const [relatedCategory, setRelatedCategory]= useState([]);
+    const [relatedMoto, setRelatedMoto]= useState([]);
+    const [loading, setLoading]=useState(true);
+    const [inCart, setInCart]=useState(false);
+    const cart_code = localStorage.getItem('cart_code');
+    const [cantidad, setCantidad] = useState(1)
+
+
+    
+    useEffect(()=>{
+        if(product.id){
+            api.get(`tienda/product_in_cart?cart_code=${cart_code}&product_id=${product.id}`)
+            .then(res=>{
+                console.log(res.data); 
+                setInCart(res.data.product_in_cart);
+            }).catch(err=>{
+                console.log(err.message)
+            })
+
+        }
+        
+    },[cart_code,product.id])
+
+
+   
+    const add_item = ()=>{
+
+        const newItem={
+            cart_code: cart_code,
+            product_id: product.id,
+            cantidad : cantidad,
+        };
+
+
+        api.post('tienda/add_producto/', newItem)
+        .then(res =>{
+            console.log(res.data);
+            setNumCartItems(curr => curr + 1)
+        })
+        .catch(err=>{ 
+            console.log(err.message)
+            
+        });
+    };
+
+    useEffect(()=>{
+        api.get(`tienda/producto-detallado/${slug}`)
+        .then(res =>{
+
+            setProduct(res.data.data);
+            console.log(res.data)
+            setRelatedCategory(res.data.productos_relacionados_cat);
+            setRelatedMoto(res.data.productos_relacionados_mot);
+            setLoading(false);
+
+        })
+        .catch(err =>{
+            console.log(err.message);
+            navigate('error-product/')
+            
+        });
+
+       
+    },[slug]);
+
+    if(loading){
+        return(
+            <PlaceHolderProduct/>
+        )
+    }
+
+    
+
+    const motosNombres = product.motos_compatibles 
+        ? product.motos_compatibles.map(moto => (`${moto.nombre_completo}`)).join(', ')
+        : 'No hay motos compatibles';
+
+
+  return (
+    <section className="container-product_detail">
+        
+        <div className="image-product">
+            <img src={`${BASE_URL}${product.image_producto}`} alt="" />
+        </div>
+
+        <div className="content-product_detail">
+            <span className="category-product">{`${product.categoria_nombre}`}</span>
+            
+            <h3 className="title-product">{product.nombre_producto}</h3>
+            <p className="details-product">
+                Motos compatibles con el repuesto: <br /> <span className="product-motocompa">{motosNombres}</span>
+            </p>
+            
+            
+        </div>
+        <div className="container-add">
+            <span className="price-product">{`Precio: ${product.precio_formateado}`}</span>
+            <div className="button-add">
+                <input type='number' min={1} name="cantidad" id="cantidad" className="input-product_detail"  value={cantidad} onChange={(e)=>setCantidad(parseInt(e.target.value))}/>
+                <button className="add-product_cart" onClick={add_item} disabled={!product.id}>Añadir al carrito</button>
+            </div>
+            
+        </div>
+
+        <div className="container-product primary">
+            <h3 className="title-related_product">Otros productos de la misma categoría.</h3>
+            {!!relatedCategory.length
+            ?<RelatedProducts classDiv={'productos-relacionados categoria'} products={relatedCategory}/>
+            :<PlaceHolderRelated/> }
+            
+            
+
+        </div>
+        <div className="container-product secundary">
+            <h3 className="title-related_product">Otros productos compatibles con tu moto.</h3>
+            
+            {!!relatedMoto.length
+            ?<RelatedProducts classDiv={'otros-productos moto'} products={relatedMoto}/>
+            :<PlaceHolderRelated/> }
+            
+            
+        </div>
+        
+        
+        
+
+    </section>
+  )
+}
+
+export default ProductPage

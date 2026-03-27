@@ -153,3 +153,5 @@ out/
 # Temporary folders
 tmp/
 temp/
+
+*.code-workspace

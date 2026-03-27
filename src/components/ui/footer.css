@@ -4,12 +4,12 @@
     width: 100%;
     height: 50vh;
     margin-top: auto;
-    background-color: rgb(82, 19, 19);
+    background-color:var(--bgfooter) ;
     padding: 2.3em;
     
     display: flex;
     flex-direction: column;
-    color: #cecece;
+    color: var(--colorfooter);
     
 }
 /*CONTENEDOR DE INFORMACION DE LA TIENDA Y PREGUNTAS*/

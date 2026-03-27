@@ -1,41 +1,33 @@
 import ContainerProducts from "./ContainerProducts"
-import PlaceHolderContainerProducts from "./placeholderContainerProducts"
-import { useEffect,useState } from "react"
-import api from "../../../endpoint/api"
+import PlaceHolderContainerProducts from "./PlaceHolderContainerProducts"
+import { useEffect, useState } from "react"
+import { randomValue } from "../../hooks/GenerateCartCode"
 import './allProducts.css'
 
 const AllProducts = () => {
-    let [productAll, setProductAll] = useState([]);
-    const [loading, setLoading]=useState(false);
+    const [loading, setLoading] = useState(true);
 
-
+    useEffect(() => {
+        // Solo para mostrar el placeholder inicial
+        const timer = setTimeout(() => {
+            setLoading(false);
+        }, 500);
+        
+        return () => clearTimeout(timer);
+    }, []);
+    
     useEffect(()=>{
-        setLoading(true);
-        api.get('tienda/productos_total/')
-        .then((res)=>{
-            console.log(res.data);
-            setProductAll(res.data);
-            setLoading(false);
-            
-        })
-        .catch((err)=>{
-            console.log(err.message);
-            setLoading(false);
-        })
+    if(localStorage.getItem('cart_code')===null){
+      localStorage.setItem('cart_code',randomValue)
+    }
+  },[])
 
-    },[])
-    console.log(productAll)
-
-  return (
-    <section className='container-all_product'>
-        
-
-        {loading && <PlaceHolderContainerProducts/>}
-        {loading || <ContainerProducts products={productAll}/>}
-        
-
-    </section>
-  )
+    return (
+        <section className='section-all_products'>
+            {loading && <PlaceHolderContainerProducts />}
+            {!loading && <ContainerProducts />}
+        </section>
+    );
 }
 
-export default AllProducts
+export default AllProducts;

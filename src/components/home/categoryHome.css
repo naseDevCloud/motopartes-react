@@ -16,7 +16,7 @@
 }
 .category-title h3{
     font-size: 1.5rem;
-    color: #fff;
+    color: var(--fontColor);
 }
 .category-title h5{
     font-size: 1rem;
@@ -33,7 +33,7 @@
 
 .item_category{
     overflow: hidden;
-    background-color: rgb(85, 84, 84);
+    background-color: var(--bgicategory);
     width: 20%;
     height: 90%;
     border-radius: 8px;
@@ -58,11 +58,11 @@
 
 @media (prefers-color-scheme: light){
     .category-title h3{
-        color: rgb(0, 0, 0);
+        color: var(--fontColor);
     }
 
     .item_category{
-        background-color: rgb(146, 146, 146);
+        background-color: var(--bgicategory);
         font-size: 12px;
         border: 2px solid rgb(71, 71, 71);
     }

@@ -3,10 +3,10 @@ import NavBar from '../components/ui/NavBar'
 import Footer from '../components/ui/Footer'
 import ContentMain from '../components/ui/ContentMain'
 import { Outlet } from 'react-router-dom'
-const MainLayout = () => {
+const MainLayout = ({numCartItems}) => {
   return (
     <>
-        <NavBar/>
+        <NavBar numCartItems={numCartItems}/>
         <ContentMain children={<Outlet/>}/>
         <Footer/>
     </>

@@ -1,0 +1,32 @@
+.section-cart_shop{
+    width: 100%;
+    min-height: 88vh;
+    
+}
+
+.content-cart_shop{
+    width: 100%;
+    height: 88vh;
+    padding: 1em;
+    
+    
+    display: grid;
+    grid-template-columns: repeat(2, 1fr) .8fr;
+    grid-template-rows: .8fr repeat(2, 1.6fr) .6fr;
+    
+}
+
+
+.step_container{
+    grid-area: 1/1/2/4;
+    background-color: beige;
+}
+
+.cart-box{
+    grid-area: 2/1/4/3;
+    background-color: blue;
+}
+.summary-box{
+    grid-area: 2/3/4/4;
+    background-color: greenyellow;
+}
