@@ -1,6 +1,7 @@
 .section-cart_shop{
     width: 100%;
     min-height: 88vh;
+    color: var(--fontcolor);
     
 }
 
@@ -19,14 +20,227 @@
 
 .step_container{
     grid-area: 1/1/2/4;
-    background-color: beige;
+    
 }
 
 .cart-box{
     grid-area: 2/1/4/3;
-    background-color: blue;
+    padding: 1em;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 .summary-box{
     grid-area: 2/3/4/4;
-    background-color: greenyellow;
+    
+    padding: 1em;
+    align-content: center;
+}
+
+.text_cart{
+    width: 100%;
+    height: 10%;
+    padding: 0 .5em;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.content-box_cart{
+    width: 100%;
+    height: 90%;
+    background-color: var(--bgItem);
+    border-radius: 8px;
+    padding: 0 .5em .5em .5em ;
+    overflow-y: scroll;
+
+}
+
+.table-box_cart{
+    width: 100%;
+    height: 100%;
+    
+    text-align: center;
+    border-collapse: collapse;
+    
+   
+
+}
+.content-box_cart::-webkit-scrollbar{
+    background-color: transparent;
+}
+.content-box_cart::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: 5px;
+}
+
+.table-box_cart thead {
+    width: 100%;
+    height: 15%;
+    margin: .5em 0;
+    position: sticky;
+    top: 0;
+    background-color: var(--bgItem);
+   
+}
+
+.table-box_cart> thead,.table-box_cart >tbody{
+    width: 100%;
+}
+.description-row{
+    width: 100%;
+    height: 100%;
+    padding: .6em 0;
+}
+
+
+.table-box_cart tr th{
+    border-bottom: 2px solid var(--fontcolor);
+    
+}
+.table-box_cart tr{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+
+
+.table-box_cart tr th, .table-box_cart tr td{
+    
+    width: 25%;
+    height: 100%;
+    align-content: center;
+    
+}
+.table-box_cart tr td:first-child, .table-box_cart tr th:first-child{
+    text-align: left;
+    
+    width: 35%;
+}
+
+
+.content-summary{
+    width: 100%;
+    height: 50%;
+    padding: .5em 1em 0 1em;
+    background-color: var(--bgItem);
+    border-radius: 8px 8px 0 0;
+    text-align: left;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-around;
+    overflow:hidden;
+    
+}
+.row-info_summary{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+}
+
+
+.content-summary .button-check{
+    width:50%;
+    font-size:14px;
+    margin:0 auto;
+}
+
+.info-summary{
+    width: 100%;
+    height: 50%;
+    background-color: var(--bgItem);
+    border-radius: 0 0  8px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding: 1em;
+    
+}
+.container-info_user{
+    width: 80%;
+    height: 40%;
+    background-color: var(--bgprimary);
+    box-shadow: 0 0 12px var(--fontcolor);
+    border-radius: 8px;
+    align-content: center;
+    padding: .1em;
+    display: flex;
+    text-align: left;
+    align-items: center;
+}
+.container-info_user svg{
+    width: 20%;
+    height: 70%;
+}
+.container-info_user p{
+    height: 100%;
+    width: 80%;
+    font-size: 14px;
+    margin-left: .3em;
+}
+.sangria.litle{
+    font-size: 16px;
+}
+
+@media screen and (max-width:40rem){
+
+    .content-cart_shop{
+        grid-template-columns: 100%;
+        grid-template-rows: 100px repeat(2, minmax(100px,250px)) 500px;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        
+    }
+
+    .step_container{
+        grid-area: 1/1/2/2;
+    }
+
+    .cart-box{
+        grid-area: 2/1/4/2;
+    }
+    .summary-box{
+        grid-area: 4/1/6/2;
+    }
+
+    .table-box_cart{
+        font-size: 14px;
+    }
+    .table-box_cart .description-row{
+        margin-bottom: 1em;
+    }
+
+    .table-box_cart .description-row th:first-child{
+        display: block;
+        visibility: visible;
+        width: 100%;
+        font-size: 18px;
+    }
+
+    .table-box_cart .description-row th{
+        display: none;
+        visibility: hidden;
+        
+    }
+    .table-box_cart tr td:first-child, .table-box_cart tr th:first-child{
+        padding-left: 0;
+    }
+    .table-box_cart tr th, .table-box_cart tr td{
+        width: auto;
+    }
+    .info-summary .container-info_user{
+        height: 45%;
+    }
+
+    .info-summary .container-info_user p{
+        font-size: 13px;
+        align-content: center;
+        margin-left: 1em;
+
+    }
+    
 }
