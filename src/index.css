@@ -159,6 +159,17 @@ button:focus-visible {
   }
 }
 
+@media screen and (max-width:40rem){
+
+  .Toastify__toast-container{
+    width: 80%;
+    height: 5%;
+    top: 8%;
+    left: 20%;
+    border-radius: 8px;
+  }
+}
+
 @keyframes carga-imagen{
     from{
         background-color: rgb(190, 190, 190);

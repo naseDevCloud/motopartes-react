@@ -116,7 +116,7 @@ tbody .row-item .cell-quantity .input-value{
 
     .cell-flex .container-img_item{
         width: 50%;
-        height: 65%;
+        height: 55%;
     }
     .cell-flex .container-img_item img{
         width: 100%;
@@ -145,14 +145,16 @@ tbody .row-item .cell-quantity .input-value{
     }
 
     .table-box_cart .row-item .cell-action{
-        gap: 0.2em;
+        grid-area: 1/4/2/5;
+        align-items: start;
     }
     .row-item .cell-action .option-action{
         width: 45%;
-        height: 90%;
+        height: 70%;
         font-size: 16px;
     }
     .row-item .cell-total{
         font-weight: 650;
+        grid-area:3/4/4/5;
     }
 }

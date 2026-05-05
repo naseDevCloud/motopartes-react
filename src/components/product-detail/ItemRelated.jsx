@@ -6,7 +6,7 @@ const ItemRelated = ({item}) => {
  
   return(
     <div className='related-item_product'>
-      <Link to={`/producto/${item.slug_producto}`} className='link-item_product'>
+      <Link to={`/tienda/producto/${item.slug_producto}`} className='link-item_product'>
         <div className="img-item_related">
             <img src={`${BASE_URL}${item.image_producto}`} alt="" />
         </div>

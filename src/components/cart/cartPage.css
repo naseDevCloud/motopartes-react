@@ -2,6 +2,56 @@
     width: 100%;
     min-height: 88vh;
     color: var(--fontcolor);
+    display: flex;
+    align-items: center;
+    
+}
+
+/*alert carrito vacio*/
+
+.alert-cart_shop{
+    background-color: var(--bglphome);
+    width: 100%;
+    height: 35vh;
+    align-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1em;
+    
+}
+
+.alert-cart_shop p{
+    font-size: 24px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+
+.alert-cart_shop svg{
+    font-size: 24px;
+    transform: scale(1.8);
+}
+
+.alert-cart_shop .boton-not_cart{
+    background-color: var(--bgprimary);
+    color: var(--fontcolor);
+    transition: background-color .2s ease-out,
+                transform .4s ease-out;
+
+    &&:hover{
+        background-color: var(--bgItem);
+        transform: scale(1.1);
+
+    }
+}
+.boton-not_cart a{
+    color: inherit;
+
+    &&:link{
+        color:var(--fontcolor) ;
+    }
+
     
 }
 
@@ -92,7 +142,12 @@
     height: 100%;
     padding: .6em 0;
 }
-
+.table-box_cart tbody hr{
+    border: 1px solid rgba(151, 151, 151, 0.527);
+    border-radius: 5px;
+    width: 90%;
+    margin: 0 auto;
+}
 
 .table-box_cart tr th{
     border-bottom: 2px solid var(--fontcolor);
@@ -142,8 +197,30 @@
 
 .content-summary .button-check{
     width:50%;
+    height: 2.5em;
     font-size:14px;
     margin:0 auto;
+    padding: 0;
+    background-color: var(--bgprimary);
+    color: var(--fontcolor);
+    transition: all .2s ease-out;
+    overflow: hidden;
+    &&:hover{
+        background-color: var(--stepbg);
+        border: 1px solid var(--bordercategoryd);
+        
+    }
+}
+.content-summary .button-check a{
+    background-color: initial;
+    color: initial;
+    align-content: center;
+    
+    display: block;
+    width: 100%;
+    height: 100%;
+    
+
 }
 
 .info-summary{
@@ -186,7 +263,7 @@
 }
 
 @media screen and (max-width:40rem){
-
+    
     .content-cart_shop{
         grid-template-columns: 100%;
         grid-template-rows: 100px repeat(2, minmax(100px,250px)) 500px;
@@ -209,6 +286,10 @@
 
     .table-box_cart{
         font-size: 14px;
+    }
+
+    .table-box_cart tbody hr{
+        width: 85%;
     }
     .table-box_cart .description-row{
         margin-bottom: 1em;

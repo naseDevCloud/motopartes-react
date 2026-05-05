@@ -32,7 +32,7 @@ const NavBar = ({numCartItems}) => {
         </div>
         
         <div className='cart-navbar'>
-            <Link className='link-cart'>
+            <Link className='link-cart' to={'/carrito-compras'}>
             <FaCartShopping className='icon-nav'/>
 
 
@@ -40,8 +40,6 @@ const NavBar = ({numCartItems}) => {
             ?  <span className='cart-item' style={{display:'none',visibility:'hidden'}}> </span>
             : <span className='cart-item'>{numCartItems} </span>
             }
-
-            
                 
             
             </Link>

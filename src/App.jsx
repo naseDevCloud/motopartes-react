@@ -8,6 +8,9 @@ import NotFound from './components/ui/NotFound'
 import ProductPage from './components/product-detail/ProductPage'
 import api from '../endpoint/api'
 import CartPage from './components/cart/CartPage'
+import Checkout from './components/checkout/Checkout'
+import { CheckoutProvider } from './contexts/CheckoutContext';
+import Resumen from './components/checkout/Resumen'
 
 
 function App() {
@@ -37,19 +40,22 @@ function App() {
   return (
     <>
       <BrowserRouter>
-        <Routes>
-          <Route path='/' element={<MainLayout numCartItems={numCartItems}/>}>
-            <Route index element={<HomePage/>}/>
-             <Route path='tienda/'>
-                <Route path='todos-los-productos/' element={<AllProducts/>}/>
-                <Route path='producto/:slug' element={<ProductPage setNumCartItems={setNumCartItems}/>}/>
-             </Route>
-              <Route path='carrito-compras' element={<CartPage/>}></Route>
-            
-            <Route path='*' element={<NotFound/>}></Route>
+        <CheckoutProvider>
+          <Routes>
+            <Route path='/' element={<MainLayout numCartItems={numCartItems}/>}>
+              <Route index element={<HomePage/>}/>
+              <Route path='tienda/'>
+                  <Route path='todos-los-productos/' element={<AllProducts/>}/>
+                  <Route path='producto/:slug' element={<ProductPage setNumCartItems={setNumCartItems}/>}/>
+              </Route>
+                <Route path='carrito-compras/' element={<CartPage updateCartCount={updateCartCount}/>}></Route>
+                <Route path='checkout-compras/' element={<Checkout/>}></Route>
+                <Route path="/checkout-compras/resumen" element={<Resumen />} ></Route>
+              <Route path='*' element={<NotFound/>}></Route>
 
-          </Route>
-        </Routes>
+            </Route>
+          </Routes>
+        </CheckoutProvider>
       </BrowserRouter>
     </>
   )

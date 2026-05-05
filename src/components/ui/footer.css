@@ -132,11 +132,11 @@
 
     .base-footer{
         padding: 1em;
-        height: 40%;
+        height: 55vh;
     }
     .container-footer{
         justify-content: space-between;
-        height: 65%;
+        height: 40%;
     }
 
     .submenu-footer{
@@ -173,7 +173,7 @@
     .copyright-footer{
         flex-direction: column-reverse;
         
-        height: 30%;
+        height: 40%;
     }
     .text-copyright{
         width: 100%;
