@@ -111,7 +111,6 @@ const ProductPage = ({setNumCartItems}) => {
                         name="cantidad" 
                         id="cantidad" 
                         className="input-product_detail" 
-                        style={{display: inCart ? 'none':'static'}}  
                         value={cantidad} 
                         onChange={(e)=>setCantidad(parseInt(e.target.value))}
                     />

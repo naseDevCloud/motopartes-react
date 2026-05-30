@@ -36,7 +36,7 @@
 
   --stepbg:rgb(255, 73, 73);
 
-  
+  --bgqueryclient:rgb(70, 69, 69);
 
 
   color-scheme: light dark;
@@ -67,7 +67,7 @@
   --bordercategoryd:#fff;
   --colordetailp:rgb(153, 153, 153);
 
-  
+  --bgqueryclient:rgb(70, 69, 69);
   
 }
 
@@ -88,6 +88,8 @@
   --categorydetail:rgb(92, 92, 92);
   --bordercategoryd:#000000;
   --colordetailp:rgb(29, 28, 28);
+
+  --bgqueryclient:rgb(187, 187, 187);
 }
 
 .sangria{
@@ -146,10 +148,14 @@ button:focus-visible {
     --colordetailp:rgb(29, 28, 28);
 
 
+    --bgqueryclient:rgb(187, 187, 187);
+
     color: var(--fontcolor);
     background-color: var(--bgprimary);
 
     transition: background-color .5s ease-out;
+
+
   }
   a:hover {
     color: #ff6464;

@@ -1,0 +1,128 @@
+.section-dash{
+    width:100%;
+    min-height: 90vh;
+}
+
+.content-dash{
+    width: 100%;
+    
+    padding:1em 2em 2em 2em ;
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items: center;
+    color: var(--fontcolor);
+    gap: 2em;
+}
+.content-dash h1{
+    margin-bottom:.5em;
+    color: var(--fontcolor);
+}
+
+.stats-flex{
+    background-color: var(--bgItem);
+    display: flex;
+    width: 54%;
+    justify-content:center;
+    align-items: center;
+    gap: 6em;
+    padding: 1em;
+    border-radius:8px;
+}
+
+.stat-card{
+    padding: .5em;
+}
+.stat-card h3{
+    font-size: 20px;
+}
+
+.stat-card span{
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.container-table{
+    
+    width: 54%;
+    height: 40vh;
+    border-radius: 8px;
+    padding: 1.5em;
+    height: 70vh;
+    overflow:hidden;
+    
+    
+    gap: 1.5em;
+}
+
+
+
+.container-table h2{
+    font-size: 26px;
+    margin-left:.5em;
+    text-align:left;
+}
+
+.content-table .table-admin{
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    
+} 
+
+.content-table{
+    background-color:var(--bgItem);
+    width:100%;
+    height: 85%;
+    border-radius: 8px;
+    padding: 0 .5em .5em .5em;
+
+    overflow-y: scroll;
+}
+
+.content-table::-webkit-scrollbar{
+    background-color: transparent;
+}
+.content-table::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: 5px;
+}
+
+
+.table-admin thead{
+
+    width: 100%;
+    
+    position: sticky;
+    top: 0;
+    background-color: var(--bgItem);
+    height: 6.5vh;
+    
+}
+
+.table-admin thead tr{
+    font-size:20px;
+    height: 100%;
+    width:100%;
+    padding: .6em 0;
+
+
+    
+}
+
+.table-admin thead tr th{
+    border-bottom: 2px solid var(--fontcolor);
+    
+}
+
+.table-admin tbody .row-item{
+    height: 10vh;
+    margin: 1.5em 0;
+}
+
+.table-admin tbody .row-item td{
+    border-bottom: .5px solid rgba(211, 211, 211, 0.555);
+}
+.table-admin tbody .row-item:last-child td{
+    border:none;
+}

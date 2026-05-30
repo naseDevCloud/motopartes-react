@@ -1,0 +1,388 @@
+/* seguimiento.css */
+
+.seguimiento-section{
+  width: 100%;
+  min-height: 90vh;
+}
+
+.seguimiento-container {
+  max-width: 48%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.seguimiento-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.seguimiento-header h2 {
+  font-size: 2rem;
+  color: var(--fontcolor);
+  margin-bottom: 8px;
+}
+
+.seguimiento-header p {
+  color: var(--colordetailp);
+}
+
+/* Tarjeta de búsqueda */
+.busqueda-card {
+  background: var(--bgItem);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.tipo-busqueda {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-tipo {
+  flex: 1;
+  padding: 12px;
+  color: var(--fontcolor);
+  outline: none;
+  background: var(--bgprimary);
+  border-color:var(--fontcolor);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+
+  &&:hover{
+    border: 1px solid #e0e0e0;
+  }
+}
+
+.btn-tipo.active {
+  background: var(--stepbg);
+  
+  border-color:var(--stepbg);
+  outline: none;
+}
+
+.input-busqueda {
+  display: flex;
+  gap: 10px;
+}
+
+.input-busqueda input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--fontcolor);
+  outline: none;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.btn-buscar {
+  padding: 12px 30px;
+  background: #28a745;
+  color: var(--fontcolor);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.btn-buscar:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Alertas */
+.alert {
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.alert-error {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  color: #856404;
+}
+
+/* Resultados */
+.resultados-container {
+  background: var(--bgItem);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.resultados-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--fontcolor);
+}
+
+.total-badge {
+  background: var(--stepbg);
+  
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Resumen agrupado */
+.resumen-agrupado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.grupo-card {
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid;
+  color:#000000;
+}
+
+.grupo-pendiente {
+  background: #fff3cd;
+  border-color: #ffc107;
+  
+}
+
+.grupo-enviado {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+.grupo-error {
+  background: #f8d7da;
+  border-color: #dc3545;
+}
+
+/* Tarjetas de cotización */
+.cotizaciones-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cotizacion-card {
+  border: 2px solid var(--fontcolor);
+  border-radius: 8px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cotizacion-card:hover {
+  border-color: var(--stepbg);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.15);
+}
+
+.cotizacion-card.selected {
+  border-color: var(--stepbg);
+  background: var(--bgqueryclient);
+}
+
+.cotizacion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.referencia {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fecha {
+  font-size: 0.85rem;
+  color: var(--fontcolor);
+}
+
+/* Badges de estado */
+.estado-badge {
+  display: flex;
+  align-items: center;
+  width: 7rem;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.badge-pendiente {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.badge-enviado {
+  background: #d4edda;
+  color: #155724;
+}
+
+.badge-error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.badge-reintentando {
+  background: #cce5ff;
+  color: #004085;
+}
+
+/* Detalles expandidos */
+.cotizacion-detalles {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--fontcolor);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detalles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.detalle-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.label {
+ 
+  font-size: 0.9rem;
+}
+
+/* Acciones */
+.cotizacion-acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn-reenviar,
+.btn-whatsapp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.btn-reenviar {
+  background: #007bff;
+  color: white;
+}
+
+.btn-reenviar:hover {
+  background: #0056b3;
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: white;
+}
+
+.btn-whatsapp:hover {
+  background: #128c7e;
+}
+
+.btn-reenviar:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media screen and (max-width:40rem){
+  .seguimiento-container{
+    max-width: 100%;
+    min-height: 80vh;
+  }
+
+  .seguimiento-header h2{
+    font-size: 1.65rem;
+  }
+  .seguimiento-header p{
+    text-align: left;
+    
+  }
+  .resultados-header{
+    flex-direction: column;
+    gap: .5em;
+  }
+
+  .resultados-header h3{
+    font-size: 18px;
+    text-align: left;
+  }
+
+  .total-badge{
+    font-size: 14px;
+  }
+
+  .tipo-busqueda {
+    flex-direction: column;
+  }
+  
+  .input-busqueda {
+    flex-direction: column;
+  }
+  
+  .cotizacion-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .cotizacion-acciones {
+    flex-direction: column;
+  }
+
+  .detalles-grid{
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      grid-template-rows: repeat(5,minmax(80px, 1fr));
+      gap: .5em;
+
+  }
+  .cotizacion-detalles h4{
+    margin-bottom: 1em;
+  }
+
+  .detalle-item{
+    font-size: 14px;
+    gap: 2.5px;
+  }
+}

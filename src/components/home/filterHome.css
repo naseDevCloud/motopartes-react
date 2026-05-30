@@ -11,23 +11,26 @@
 }
 
 .effect-gradient_filter{
-    width: 90%;
+    width: 100%;
     height: 100%;
     
     background: linear-gradient(90deg,rgba(0, 0, 0, 0.87) 22%, rgba(107, 107, 107, 0.19) 59%, rgba(255, 255, 255, 0) 100%);
-    padding: 5em;
+    padding: 2.5em;
     margin: 0;
     display: flex;
     flex-direction: column;
     justify-content: end;
     align-items: start;
+    gap:10%;
 }
 
 .title_home{
     margin-top: .5em;
-    font-size: 3rem;
+    
+    font-size: clamp(1rem, 4vw, 3rem);
     text-align: left;
     color: var(--textfilterh);
+    max-height:40% ;
     
 }
 .text_rojo{
@@ -41,6 +44,7 @@
     text-align: left;
     margin-bottom:auto ;
     color: var(--textfilterh);
+    font-size: clamp(1rem, 1.1rem, 2rem);
 }
 
 
@@ -49,35 +53,41 @@
     backdrop-filter: blur(10px);
     padding: 1em;
     color: var(--textfilterh);
+
+    display:flex;
+    flex-direction:column;
+    justify-content: space-between;
     
-    width: 60%;
-    height: 40%;
+    min-width: 45%;
+    min-height: 30%;
     border-radius: 8px;
     border: 1px solid #fdfffda1;
     overflow: hidden;
     
 }
 .text_filter-select{
-    font-size: 22px;
+    font-size: 1.3em;
+    font-size: clamp(.4rem, 1.2em, 1.9em);
     margin-bottom: .3em;
+    max-height: 20%;
 }
 
 .select-section_filter{
 
     width: 100%;
-    height: 70%;
+    min-height: 60%;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap:wrap;
     gap: 1em;
 }
 .select_option{
-    width: 45%;
-    height: 45%;
+    width: 40%;
+    height: 40%;
     border-radius: 8px;
     padding: .5em;
 }
 .button_select{
-    height: 45%;
+    height: 40%;
     
     width: 20%;
     padding: 0;
@@ -101,8 +111,17 @@
 
 @media screen and (max-width:40rem){
 
+    .title_home{
+        
+        font-size: clamp(1em, 1.8em, 2.4em);
+    }
+    .text_home{
+        font-size: clamp(.7em, 1.1em, 1.9em);
+        margin-top:.8em;
+    }
+
     .filter-base_home{
-        height: 95vh;
+        height: 80vh;
         background-image: url('/images_home/background-filter-mobile.png');
         
     }
@@ -111,13 +130,13 @@
         background: linear-gradient(90deg,rgba(0, 0, 0, 0.774) 33%, rgba(107, 107, 107, 0.19) 68%, rgba(255, 255, 255, 0) 80%);
     
         width: 100%;
-        padding:1em;
+        padding:1.5em;
     }
 
 
     .filter-select{
         width: 100%;
-        height: 30%;
+        height: 25%;
     }
  
 
@@ -126,12 +145,13 @@
     }
 
     .select_option{
+        font-size: .9em;
         width: 45%;
-        height: 30%;
+        height: 40%;
     }
     .button_select{
-        width: 50%;
-        height: 30%;
+        width: 35%;
+        height: 35%;
     }
     
   

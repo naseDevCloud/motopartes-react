@@ -16,7 +16,7 @@
     display: flex;
     justify-content: center;
     padding: .8em 0;
-    gap: .2em;
+    gap: .5em;
 }
 .pagination-controls button{
 
@@ -26,4 +26,28 @@
             background-color: var(--bglphome);
             border: 1px solid var(--bordercategoryd);
         }
+}
+
+
+
+@media screen and (max-width:40rem){
+    .pagination-wrapper .pagination-controls{
+    
+    justify-content: center;
+}
+
+    .pagination-page{
+        font-size:14px;
+        max-width: 30%;
+    }
+
+    .pagination-pages{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    }
+
+    .pagination-btn{
+        font-size: 14px;
+    }
 }

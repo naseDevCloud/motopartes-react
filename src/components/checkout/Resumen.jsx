@@ -38,6 +38,8 @@ const Resumen = () => {
       metodo_envio: customerData.metodo_envio,
       codigo_carrito: cartData.cart_code,
       captcha: captchaToken,         // ← token para backend
+      total_bs: totalBs.toFixed(2),      // NUEVO
+      tasa_bcv: vesRate.toString()  
     };
 
     try {
@@ -73,9 +75,11 @@ const Resumen = () => {
           <h2>¡Cotización enviada!</h2>
           <p>Referencia: <strong>{respuesta.referencia}</strong></p>
           <p>{respuesta.mensaje}</p>
-          <a href={respuesta.whatsapp_link} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-            Ir a WhatsApp
-          </a>
+          <button>
+            <a href={respuesta.whatsapp_link} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
+              Ir a WhatsApp
+            </a>
+          </button>
         </div>
       </section>
     );
@@ -130,11 +134,11 @@ const Resumen = () => {
               {/* Datos del cliente */}
             <div className="datos-personales">
               <h3>Datos Personales</h3>
-              <p><strong>Nombre:</strong> {nombreCompleto}</p>
-              <p><strong>Cédula:</strong> {customerData.cedula_carrito}</p>
-              <p><strong>Teléfono:</strong>+58 {customerData.telefono_carrito}</p>
-              <p><strong>Método de pago:</strong> {customerData.metodo_pago}</p>
-              <p><strong>Método de envío:</strong> {customerData.metodo_envio}</p>
+              <p className='nombre'><strong>Nombre:</strong> <br />{nombreCompleto}</p>
+              <p className='cedula'><strong>Cédula:</strong> <br />{customerData.cedula_carrito}</p>
+              <p className='tlf'><strong>Teléfono:</strong> <br />{customerData.telefono_carrito}</p>
+              <p className='meth_pago'><strong>Método de pago:</strong> <br />{customerData.metodo_pago}</p>
+              <p className='meth_del'><strong>Método de envío:</strong> <br />{customerData.metodo_envio}</p>
             </div>
           </div>
         </div>
@@ -142,7 +146,7 @@ const Resumen = () => {
 
 
         {/* CAPTCHA y botón de envío */}
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className='form-resumen'>
           <ReCAPTCHA
             sitekey="6LdtxM0sAAAAAJ-HCfaYz9t8MmGdonwEm_fMOvrG" // clave de prueba
             onChange={onChangeCaptcha}

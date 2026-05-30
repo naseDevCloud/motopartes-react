@@ -1,10 +1,17 @@
+import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import './containerProducts.css';
 import ItemProduct from './ItemProduct';
 import { IoMdOptions } from "react-icons/io";
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { BASE_URL } from '../../../endpoint/api';
 import Pagination from './Pagination';
+
 const ContainerProducts = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isFirstRender = useRef(true); // Para controlar el primer renderizado
+  
   // Estados para productos y paginación
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,31 +31,100 @@ const ContainerProducts = () => {
     precios: { min: 0, max: 1000 }
   });
   
-  const [activeFilters, setActiveFilters] = useState({
-    categoria: '',
-    marca: '',
-    modelo: '',
-    precio_min: '',
-    precio_max: '',
-    search: '',
-    orden: 'nombre'
+  // Estado de filtros - Inicializado UNA SOLA VEZ desde URL
+  const [activeFilters, setActiveFilters] = useState(() => {
+    return {
+      categoria: searchParams.get('categoria') || '',
+      marca: searchParams.get('marca') || '',
+      modelo: searchParams.get('modelo') || '',
+      precio_min: searchParams.get('precio_min') || '',
+      precio_max: searchParams.get('precio_max') || '',
+      search: searchParams.get('search') || '',
+      orden: searchParams.get('orden') || 'nombre'
+    };
   });
 
-  // Cargar opciones de filtros
+  // Control de navegación para evitar loops infinitos
+  const isUpdatingFromURL = useRef(false);
+
+  // Efecto para detectar cambios en la URL (SOLO cuando cambia la URL externamente)
+  useEffect(() => {
+    if (isUpdatingFromURL.current) {
+      isUpdatingFromURL.current = false;
+      return;
+    }
+
+    const newFilters = {
+      categoria: searchParams.get('categoria') || '',
+      marca: searchParams.get('marca') || '',
+      modelo: searchParams.get('modelo') || '',
+      precio_min: searchParams.get('precio_min') || '',
+      precio_max: searchParams.get('precio_max') || '',
+      search: searchParams.get('search') || '',
+      orden: searchParams.get('orden') || 'nombre'
+    };
+    
+    // Solo actualizar si realmente hay cambios
+    const hasChanges = JSON.stringify(newFilters) !== JSON.stringify(activeFilters);
+    
+    if (hasChanges && !isFirstRender.current) {
+      console.log('URL cambiada externamente, actualizando filtros:', newFilters);
+      setActiveFilters(newFilters);
+      
+      const page = searchParams.get('page');
+      if (page && parseInt(page) !== currentPage) {
+        setCurrentPage(parseInt(page));
+      } else if (!page && currentPage !== 1) {
+        setCurrentPage(1);
+      }
+    }
+    
+    isFirstRender.current = false;
+  }, [location.search]);
+
+  // Sincronizar URL cuando cambian los filtros (sin causar ciclos)
+  const updateURL = useCallback((filters, page) => {
+    const params = new URLSearchParams();
+    
+    if (filters.categoria) params.set('categoria', filters.categoria);
+    if (filters.marca) params.set('marca', filters.marca);
+    if (filters.modelo) params.set('modelo', filters.modelo);
+    if (filters.search) params.set('search', filters.search);
+    if (filters.precio_min) params.set('precio_min', filters.precio_min);
+    if (filters.precio_max) params.set('precio_max', filters.precio_max);
+    if (filters.orden && filters.orden !== 'nombre') params.set('orden', filters.orden);
+    if (page && page !== 1) params.set('page', page);
+    
+    const newUrl = `${location.pathname}?${params.toString()}`;
+    const currentUrl = `${location.pathname}${location.search}`;
+    
+    if (newUrl !== currentUrl) {
+      isUpdatingFromURL.current = true;
+      navigate(newUrl, { replace: true });
+    }
+  }, [location.pathname, location.search, navigate]);
+
+  // Actualizar URL cuando cambian filtros o página (pero no en primer render)
+  useEffect(() => {
+    if (isFirstRender.current) return;
+    updateURL(activeFilters, currentPage);
+  }, [activeFilters, currentPage, updateURL]);
+
+  // Cargar opciones de filtros (solo una vez)
   useEffect(() => {
     const loadFilterOptions = async () => {
       try {
         const response = await fetch(`${BASE_URL}/tienda/opciones-filtros/`);
         const data = await response.json();
         
-        if (data.status !== 'success') return;
-        
-        setFilterOptions({
-          categorias: Array.isArray(data.data.categorias) ? data.data.categorias : [],
-          marcas: Array.isArray(data.data.marcas) ? data.data.marcas : [],
-          modelos: data.data.modelos_por_marca || {},
-          precios: data.data.precios || { min: 0, max: 1000 }
-        });
+        if (data.status === 'success') {
+          setFilterOptions({
+            categorias: Array.isArray(data.data.categorias) ? data.data.categorias : [],
+            marcas: Array.isArray(data.data.marcas) ? data.data.marcas : [],
+            modelos: data.data.modelos_por_marca || {},
+            precios: data.data.precios || { min: 0, max: 1000 }
+          });
+        }
       } catch (error) {
         console.error('Error loading filter options:', error);
       }
@@ -57,16 +133,14 @@ const ContainerProducts = () => {
     loadFilterOptions();
   }, []);
 
-  // Función para cargar productos desde el API
-  const loadProducts = async () => {
+  // Función para cargar productos (memoizada)
+  const loadProducts = useCallback(async () => {
     setLoading(true);
     setError(null);
     
     try {
-      // Construir URL con filtros y paginación
       const params = new URLSearchParams();
       
-      // Filtros
       if (activeFilters.categoria) params.append('categoria', activeFilters.categoria);
       if (activeFilters.marca) params.append('marca', activeFilters.marca);
       if (activeFilters.modelo) params.append('modelo', activeFilters.modelo);
@@ -75,39 +149,23 @@ const ContainerProducts = () => {
       if (activeFilters.precio_max) params.append('precio_max', activeFilters.precio_max);
       if (activeFilters.orden) params.append('orden', activeFilters.orden);
       
-      // Paginación
       params.append('page', currentPage);
       params.append('page_size', itemsPerPage);
       
       const url = `${BASE_URL}/tienda/productos/?${params.toString()}`;
+      console.log('Consultando API:', url);
       const response = await fetch(url);
       const data = await response.json();
       
-      console.log('Respuesta del API:', data); // Para debug
-      
-      // CORRECCIÓN: Verificar la estructura correcta de tu API
-      // Tu API devuelve: { status, count, next, previous, results: { data: [...] }, stats }
       if (data && data.results && data.results.data && Array.isArray(data.results.data)) {
-        // Los productos están en results.data
         setProducts(data.results.data);
         setTotalItems(data.count || 0);
         setTotalPages(Math.ceil((data.count || 0) / itemsPerPage));
-        console.log('✅ Productos cargados correctamente:', data.results.data.length);
-      } 
-      // Si la respuesta tiene estructura alternativa con data directo
-      else if (data && data.data && Array.isArray(data.data)) {
+      } else if (data && data.data && Array.isArray(data.data)) {
         setProducts(data.data);
         setTotalItems(data.data.length);
         setTotalPages(Math.ceil(data.data.length / itemsPerPage));
-      }
-      // Si la respuesta tiene results directamente como array
-      else if (data && data.results && Array.isArray(data.results)) {
-        setProducts(data.results);
-        setTotalItems(data.count || data.results.length);
-        setTotalPages(Math.ceil((data.count || data.results.length) / itemsPerPage));
-      }
-      else {
-        console.error('Estructura de respuesta inesperada:', data);
+      } else {
         setProducts([]);
         setTotalItems(0);
         setTotalPages(1);
@@ -120,17 +178,15 @@ const ContainerProducts = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [activeFilters, currentPage, itemsPerPage]);
 
   // Cargar productos cuando cambian los filtros o la página
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+    }
     loadProducts();
-  }, [activeFilters, currentPage, itemsPerPage]);
-
-  // Resetear página cuando cambian los filtros
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeFilters]);
+  }, [loadProducts]);
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
@@ -139,7 +195,7 @@ const ContainerProducts = () => {
       setActiveFilters(prev => ({
         ...prev,
         marca: value,
-        modelo: '' // Reset modelo cuando cambia la marca
+        modelo: ''
       }));
     } else {
       setActiveFilters(prev => ({
@@ -162,16 +218,13 @@ const ContainerProducts = () => {
     setCurrentPage(1);
   };
 
-  // Manejar cambio de página
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
       setCurrentPage(newPage);
-      // Scroll suave al top
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  // Manejar cambio de items por página
   const handleItemsPerPageChange = (newSize) => {
     setItemsPerPage(newSize);
     setCurrentPage(1);
@@ -185,48 +238,16 @@ const ContainerProducts = () => {
     return Array.isArray(modelos) ? modelos : [];
   };
 
-  // Generar números de página para el paginador
-  const getPageNumbers = () => {
-    const pages = [];
-    const maxVisible = 5;
-    
-    if (totalPages <= maxVisible) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(i);
-      }
-    } else {
-      if (currentPage <= 3) {
-        for (let i = 1; i <= 4; i++) pages.push(i);
-        pages.push('...');
-        pages.push(totalPages);
-      } else if (currentPage >= totalPages - 2) {
-        pages.push(1);
-        pages.push('...');
-        for (let i = totalPages - 3; i <= totalPages; i++) pages.push(i);
-      } else {
-        pages.push(1);
-        pages.push('...');
-        for (let i = currentPage - 1; i <= currentPage + 1; i++) pages.push(i);
-        pages.push('...');
-        pages.push(totalPages);
-      }
-    }
-    
-    return pages;
+  // Obtener nombre de categoría para mostrar
+  const getCategoriaNombre = () => {
+    if (!activeFilters.categoria) return null;
+    const categoria = filterOptions.categorias.find(c => c.id === parseInt(activeFilters.categoria));
+    return categoria ? categoria.nombre_categoria : activeFilters.categoria;
   };
 
-  // Calcular el rango de items mostrados
-  const startItem = (currentPage - 1) * itemsPerPage + 1;
-  const endItem = Math.min(currentPage * itemsPerPage, totalItems);
-
-  // Función para renderizar productos
   const renderProducts = () => {
     if (loading) {
-      return (
-        <div className="loading-placeholder">
-          Cargando productos...
-        </div>
-      );
+      return <div className="loading-placeholder">Cargando productos...</div>;
     }
     
     if (error) {
@@ -257,10 +278,13 @@ const ContainerProducts = () => {
     ));
   };
 
+  const categoriaNombre = getCategoriaNombre();
+
   return (
     <>
+      
+
       <div className="container-filter_product">
-        
         {/* FILTROS PARA PC */}
         <div className="filter-product_pc">
           <div className="filters-header">
@@ -268,12 +292,11 @@ const ContainerProducts = () => {
             {(activeFilters.categoria || activeFilters.marca || activeFilters.modelo || 
               activeFilters.precio_min || activeFilters.precio_max || activeFilters.search) && (
               <button onClick={resetFilters} className="reset-filters-btn">
-                Limpiar
+                Limpiar todo
               </button>
             )}
           </div>
 
-          {/* Búsqueda */}
           <div className="filter-group">
             <label htmlFor="search-pc">Buscar producto:</label>
             <input
@@ -287,7 +310,6 @@ const ContainerProducts = () => {
             />
           </div>
 
-          {/* Categoría */}
           <div className="filter-group">
             <label htmlFor="categoria-pc">Categoría:</label>
             <select
@@ -306,7 +328,6 @@ const ContainerProducts = () => {
             </select>
           </div>
 
-          {/* Marca */}
           <div className="filter-group">
             <label htmlFor="marca-pc">Marca de moto:</label>
             <select
@@ -323,7 +344,6 @@ const ContainerProducts = () => {
             </select>
           </div>
 
-          {/* Modelo */}
           {activeFilters.marca && getModelosDisponibles().length > 0 && (
             <div className="filter-group">
               <label htmlFor="modelo-pc">Modelo:</label>
@@ -342,7 +362,6 @@ const ContainerProducts = () => {
             </div>
           )}
 
-          {/* Precio */}
           <div className="filter-group price-group">
             <label>Rango de precio:</label>
             <div className="price-inputs">
@@ -370,7 +389,6 @@ const ContainerProducts = () => {
             </div>
           </div>
 
-          {/* Ordenamiento */}
           <div className="filter-group">
             <label>Ordenar por:</label>
             <select
@@ -387,7 +405,6 @@ const ContainerProducts = () => {
             </select>
           </div>
 
-          {/* Contador */}
           <div className="filter-results">
             <p>{totalItems} productos encontrados</p>
           </div>
@@ -412,7 +429,6 @@ const ContainerProducts = () => {
                 <label htmlFor="filter-check" className="close-filters">✕</label>
               </div>
 
-              {/* Búsqueda móvil */}
               <div className="filter-group">
                 <label htmlFor="search-mobile">Buscar:</label>
                 <input
@@ -426,7 +442,6 @@ const ContainerProducts = () => {
                 />
               </div>
 
-              {/* Categoría móvil */}
               <div className="filter-group">
                 <label htmlFor="categoria-mobile">Categoría:</label>
                 <select
@@ -443,7 +458,6 @@ const ContainerProducts = () => {
                 </select>
               </div>
 
-              {/* Marca móvil */}
               <div className="filter-group">
                 <label htmlFor="marca-mobile">Marca moto:</label>
                 <select
@@ -460,7 +474,6 @@ const ContainerProducts = () => {
                 </select>
               </div>
 
-              {/* Modelo móvil */}
               {activeFilters.marca && getModelosDisponibles().length > 0 && (
                 <div className="filter-group">
                   <label htmlFor="modelo-mobile">Modelo:</label>
@@ -479,7 +492,6 @@ const ContainerProducts = () => {
                 </div>
               )}
 
-              {/* Ordenamiento móvil */}
               <div className="filter-group">
                 <label>Ordenar por:</label>
                 <select
@@ -496,7 +508,6 @@ const ContainerProducts = () => {
                 </select>
               </div>
 
-              {/* Precio móvil */}
               <div className="filter-group">
                 <label>Precio mínimo:</label>
                 <input
@@ -521,12 +532,10 @@ const ContainerProducts = () => {
                 />
               </div>
 
-              {/* Resultados móvil */}
               <div className="mobile-results">
                 <p>{totalItems} productos</p>
               </div>
 
-              {/* Acciones móvil */}
               <div className="mobile-actions">
                 <button onClick={resetFilters} className="mobile-reset-btn">
                   Limpiar
@@ -541,13 +550,10 @@ const ContainerProducts = () => {
       </div>
 
       <div className='base-container_product'>
-        {/* CONTENEDOR DE PRODUCTOS */}
         <div className="container-all_product">
           {renderProducts()}
         </div>
 
-        
-        {/* PAGINADOR - Usando el componente Pagination */}
         {!loading && totalItems > 0 && (
           <div className='paginator-all_product'>
             <Pagination
@@ -562,7 +568,7 @@ const ContainerProducts = () => {
         )}
       </div>
     </>
-  )
-}
+  );
+};
 
 export default ContainerProducts;

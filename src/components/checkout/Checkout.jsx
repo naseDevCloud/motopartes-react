@@ -165,6 +165,7 @@ const Checkout = () => {
                 <option value="binance">Binance</option>
                 <option value="paypal">Paypal</option>
                 <option value="zinli">Zinli</option>
+                <option value="zelle">Zelle</option>
                 <option value="punto_venta">Punto de venta (solo retiro en tienda)</option>
               </select>
             </div>

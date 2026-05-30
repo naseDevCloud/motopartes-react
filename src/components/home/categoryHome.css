@@ -12,11 +12,12 @@
     width: 100%;
     display: flex;
     justify-content: space-between;
+    align-items: end;
     
 }
 .category-title h3{
     font-size: 1.5rem;
-    color: var(--fontColor);
+    color: var(--fontcolor);
 }
 .category-title h5{
     font-size: 1rem;
@@ -39,7 +40,7 @@
     border-radius: 8px;
     align-content: center;
     transition: all .2s ease-out;
-    border: 2px solid rgb(167, 167, 167);
+    border: 2px solid var(--fontcolor);
     
 }
 .item_category:hover svg, .item_category:hover{
@@ -64,7 +65,7 @@
     .item_category{
         background-color: var(--bgicategory);
         font-size: 12px;
-        border: 2px solid rgb(71, 71, 71);
+        
     }
 
     .item_category svg{
@@ -74,5 +75,28 @@
 
     .item_category:hover svg, .item_category:hover{
     color: rgb(184, 27, 27);
+    }
+}
+
+@media screen and (max-width:40rem){
+    .category_home-submenu{
+        height: 25vh;
+        padding: .5em;
+    }
+
+    .category-title h3{
+        font-size: 1.2rem;
+    }
+    .category-title h5{
+        font-size: .8rem;
+    }
+    .carrete_category{
+        height: 70%;
+        justify-content: space-between;
+    }
+
+    .item_category{
+        font-size: .9rem;
+        width: 23.5%;
     }
 }
