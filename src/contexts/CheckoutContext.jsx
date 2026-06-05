@@ -1,4 +1,5 @@
-// src/contexts/CheckoutContext.jsx
+// contexts/CheckoutContext.jsx
+
 import { createContext, useContext, useState, useEffect } from 'react';
 
 const CheckoutContext = createContext();
@@ -64,7 +65,7 @@ export const CheckoutProvider = ({ children }) => {
     localStorage.setItem('checkout_step', JSON.stringify(currentStep));
   }, [currentStep]);
 
-  // Función para actualizar todo el carrito (llamada desde useCartData)
+  // Función para actualizar todo el carrito
   const updateFullCart = (items, totalUSD, totalVES, exchangeRate, cart_code) => {
     setCartData({
       items: items,
@@ -115,7 +116,6 @@ export const CheckoutProvider = ({ children }) => {
     localStorage.removeItem('checkout_cart');
     localStorage.removeItem('checkout_customer');
     localStorage.removeItem('checkout_step');
-    localStorage.removeItem('cart_code')
     setCartData({
       items: [],
       totalUSD: 0,

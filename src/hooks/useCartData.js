@@ -1,20 +1,24 @@
+// hooks/useCartData.js
+
 import { useState, useEffect, useCallback } from "react";
 import api from "../../endpoint/api";
 import { useCheckout } from "../contexts/CheckoutContext";
 import useVESPrice from "./useVESPrice";
+import { toast } from 'react-toastify';
 
 const useCartData = () => {
   const { cartData, updateFullCart, updateCartItem, removeCartItem } = useCheckout();
   const { vesRate } = useVESPrice();
 
-  const [loading, setLoading] = useState(cartData.loading);
-  const [cartItem, setCartItem] = useState(cartData.items);
-  const [cartTotal, setCartTotal] = useState(cartData.totalUSD);
+  const [loading, setLoading] = useState(false);
+  const [cartItem, setCartItem] = useState([]);
+  const [cartTotal, setCartTotal] = useState(0);
   const cart_code = localStorage.getItem('cart_code');
 
-  // 👇 FUNCIÓN PARA REFRESCAR EL CARRITO (AGREGAR ESTO)
-  const refreshCart = useCallback(async () => {
-    if (!cart_code || vesRate === 0) return;
+  const fetchCartData = useCallback(async () => {
+    if (!cart_code || vesRate <= 0) {
+      return;
+    }
     
     setLoading(true);
     try {
@@ -22,65 +26,52 @@ const useCartData = () => {
       const items = response.data.items;
       const totalUSD = response.data.sum_total;
       const totalVES = totalUSD * vesRate;
-      
+
       setCartItem(items);
       setCartTotal(totalUSD);
+
+      if (response.data.productos_removidos && response.data.productos_removidos.length > 0) {
+        const cantidad = response.data.productos_removidos.length;
+        const nombres = response.data.productos_removidos.map(p => p.nombre).join(', ');
+        toast.warning(
+          `Se removió ${cantidad} producto(s): ${nombres}`,
+          { autoClose: 6000, pauseOnHover: true }
+        );
+      }
+
       updateFullCart(items, totalUSD, totalVES, vesRate, cart_code);
-      
-      return { success: true, items, totalUSD };
     } catch (error) {
-      console.error('Error al refrescar carrito:', error);
-      return { success: false, error };
+      console.error('Error al cargar el carrito:', error.message);
     } finally {
       setLoading(false);
     }
   }, [cart_code, vesRate, updateFullCart]);
 
+  // ✅ Cargar siempre que cambie cart_code o vesRate
   useEffect(() => {
-    // Si ya tenemos datos y la tasa no ha cambiado, usar contexto
-    if (cartData.items.length > 0 && !cartData.loading && cartData.exchangeRate === vesRate) {
-      setCartItem(cartData.items);
-      setCartTotal(cartData.totalUSD);
-      setLoading(false);
-      return;
-    }
-
-    const fetchCartData = async () => {
-    setLoading(true);
-    try {
-        const response = await api.get(`tienda/get_cart?cart_code=${cart_code}`);
-        const items = response.data.items;
-        const totalUSD = response.data.sum_total;
-        const totalVES = totalUSD * vesRate;
-
-        setCartItem(items);
-        setCartTotal(totalUSD);
-        setLoading(false);
-
-        updateFullCart(items, totalUSD, totalVES, vesRate, cart_code);
-    } catch (error) {
-        setLoading(false);
-        
-        // Si el carrito no existe (404), limpiar datos
-        if (error.response && error.response.status === 404) {
-            console.log('Carrito procesado o no encontrado, limpiando...');
-            setCartItem([]);
-            setCartTotal(0);
-            
-            // Redirigir a la tienda si es necesario
-            // window.location.href = '/tienda/todos-los-productos/';
-        } else {
-            console.error('Error fetching cart:', error.message);
-        }
-    }
-};
-
     if (cart_code && vesRate > 0) {
       fetchCartData();
-    } else {
-      setLoading(false);
     }
-  }, [cart_code, vesRate]);
+  }, [cart_code, vesRate]); // Se ejecuta cuando cambia el código o la tasa
+
+  // ✅ Escuchar evento de producto ocultado
+  useEffect(() => {
+    const handleProductoActualizado = (event) => {
+      const { publicado } = event.detail || {};
+      if (!publicado) {
+        fetchCartData();
+      }
+    };
+
+    window.addEventListener('producto-actualizado', handleProductoActualizado);
+    return () => {
+      window.removeEventListener('producto-actualizado', handleProductoActualizado);
+    };
+  }, [fetchCartData]);
+
+  const refreshCart = useCallback(() => {
+    fetchCartData();
+  }, [fetchCartData]);
 
   const handleUpdateCartItem = (itemId, newQuantity, newTotal) => {
     updateCartItem(itemId, newQuantity, newTotal);
@@ -111,9 +102,9 @@ const useCartData = () => {
     setCartTotal,
     loading,
     cart_code,
+    refreshCart,
     updateCartItem: handleUpdateCartItem,
-    removeCartItem: handleRemoveCartItem,
-    refreshCart  // 👈 EXPORTAR LA FUNCIÓN
+    removeCartItem: handleRemoveCartItem
   };
 };
 

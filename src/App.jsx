@@ -1,19 +1,22 @@
-import './App.css'
-import { useState, useEffect } from 'react'
-import {BrowserRouter, Routes, Route} from 'react-router-dom'
-import MainLayout from './layout/MainLayout'
-import HomePage from './components/home/HomePage'
-import AllProducts from './components/products/AllProducts'
-import NotFound from './components/ui/NotFound'
-import ProductPage from './components/product-detail/ProductPage'
-import api from '../endpoint/api'
-import CartPage from './components/cart/CartPage'
-import Checkout from './components/checkout/Checkout'
+import './App.css';
+import { useState, useEffect } from 'react';
+import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import MainLayout from './layout/MainLayout';
+import HomePage from './components/home/HomePage';
+import AllProducts from './components/products/AllProducts';
+import NotFound from './components/ui/NotFound';
+import ProductPage from './components/product-detail/ProductPage';
+import api from '../endpoint/api';
+import CartPage from './components/cart/CartPage';
+import Checkout from './components/checkout/Checkout';
 import { CheckoutProvider } from './contexts/CheckoutContext';
-import Resumen from './components/checkout/Resumen'
-import SeguimientoCotizacion from './components/query-client/SeguimientoCotizacion'
-import AdminDashboard from './components/admin/AdminDashboard'
-
+import Resumen from './components/checkout/Resumen';
+import PrivateRoute from './components/admin/private-route/PrivateRoute';
+import LoginPage from './components/pages/admin/LoginPage';
+import SeguimientoCotizacion from './components/query-client/SeguimientoCotizacion';
+import AdminDashboard from './components/pages/admin/AdminDashboard';
+import CotizacionesPage from './components/pages/admin/CotizacionesPage';
+import ProductosPage from './components/pages/admin/ProductosPage';
 
 function App() {
 
@@ -46,6 +49,7 @@ function App() {
           <Routes>
             <Route path='/' element={<MainLayout numCartItems={numCartItems}/>}>
               <Route index element={<HomePage/>}/>
+              <Route path="/admin/login" element={<LoginPage />} />
               <Route path='tienda/'>
                   <Route path='todos-los-productos/' element={<AllProducts/>}/>
                   {/* O si tienes un layout especial */}
@@ -57,7 +61,22 @@ function App() {
                 <Route path="/checkout-compras/resumen" element={<Resumen />} ></Route>
 
               <Route path='consulta-cotizacion/' element={<SeguimientoCotizacion/>}/>
-              <Route path='panel-admin-main/' element={<AdminDashboard/>}/>
+              {/* Rutas protegidas del admin */}
+              <Route path="/admin/panel-admin-main" element={
+                  <PrivateRoute>
+                      <AdminDashboard />
+                  </PrivateRoute>
+              } />
+              <Route path="/admin/cotizaciones" element={
+                  <PrivateRoute>
+                      <CotizacionesPage />
+                  </PrivateRoute>
+              } />
+              <Route path="/admin/productos" element={
+                  <PrivateRoute>
+                      <ProductosPage />
+                  </PrivateRoute>
+              } />
               <Route path='*' element={<NotFound/>}></Route>
 
             </Route>

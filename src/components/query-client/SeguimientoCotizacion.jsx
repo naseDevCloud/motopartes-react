@@ -4,6 +4,8 @@ import { FaSearch, FaRedo, FaWhatsapp, FaExclamationTriangle, FaClock, FaCheckCi
 import './seguimiento.css';
 import { FormatDate, FormatDateOnly, FormatRelativeDate } from '../../hooks/FormatDate';
 
+import { BASE_URL } from '../../../endpoint/api';
+
 const SeguimientoCotizacion = () => {
   const [tipoBusqueda, setTipoBusqueda] = useState('cedula');
   const [valorBusqueda, setValorBusqueda] = useState('');
@@ -31,7 +33,7 @@ const SeguimientoCotizacion = () => {
       params.append(tipoBusqueda, valorBusqueda.trim());
       
       const response = await fetch(
-        `http://localhost:8000/tienda/api/buscar-cotizacion/?${params.toString()}`
+        `${BASE_URL}/tienda/api/buscar-cotizacion/?${params.toString()}`
       );
       
       const data = await response.json();

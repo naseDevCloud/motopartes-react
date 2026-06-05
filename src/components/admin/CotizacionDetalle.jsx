@@ -1,0 +1,142 @@
+// components/admin/CotizacionDetalle.jsx
+
+import React from 'react';
+import { FaTimes, FaRedo, FaEdit } from 'react-icons/fa';
+import { FormatDate } from '../../hooks/FormatDate';
+import EstadoBadge from './EstadoBadge';
+import DetalleSeccion from './DetalleSeccion';
+import TablaItems from './TablaItems';
+
+/**
+ * Componente de detalle expandible para una cotización
+ * @param {Object} data - Datos completos de la cotización
+ * @param {boolean} isOpen - Si el detalle está abierto
+ * @param {Function} onClose - Función para cerrar
+ * @param {Function} onReenviar - Función para reenviar
+ * @param {Function} onCambiarEstado - Función para cambiar estado
+ */
+const CotizacionDetalle = ({ data, isOpen, onClose, onReenviar, onCambiarEstado }) => {
+    if (!isOpen || !data) return null;
+
+    // Configuración de columnas para items
+    const columnasItems = [
+        { header: 'Producto', accessor: 'producto' },
+        { header: 'Cantidad', accessor: 'cantidad' },
+        { 
+            header: 'Precio Unit.', 
+            accessor: 'precio_unitario',
+            render: (value) => `$${value}`
+        },
+        { 
+            header: 'Subtotal', 
+            accessor: 'subtotal',
+            render: (value) => <strong>${value}</strong>
+        },
+    ];
+
+    // Configuración de secciones de detalle
+    const seccionCliente = {
+        title: 'Información del Cliente',
+        fields: [
+            { label: 'Nombre', value: data.nombre_carrito },
+            { label: 'Cédula', value: data.cedula_carrito },
+            { label: 'Teléfono', value: data.telefono_carrito },
+            { label: 'Método de pago', value: data.metodo_pago },
+            { label: 'Método de envío', value: data.metodo_envio },
+        ]
+    };
+
+    const seccionFinanciera = {
+        title: 'Información Financiera',
+        fields: [
+            { label: 'Total USD', value: `$${data.total_pagar}` },
+            { label: 'Total Bs', value: `Bs. ${data.total_pagar_bs || '0'}` },
+            { label: 'Tasa BCV', value: data.tasa_bcv || '0' },
+        ]
+    };
+
+    const seccionEstado = {
+        title: 'Estado y Envío',
+        fields: [
+            { 
+                label: 'Estado', 
+                value: data.estado_mensaje,
+                render: (value) => <EstadoBadge estado={value} display={data.estado_display} />
+            },
+            { 
+                label: 'Enviado a n8n', 
+                value: data.enviado_n8n ? '✅ Sí' : '❌ No' 
+            },
+            { label: 'Intentos', value: data.intentos_envio || 0 },
+            { label: 'Fecha creación', value: FormatDate(data.creado_el) },
+            ...(data.fecha_envio_n8n 
+                ? [{ label: 'Fecha envío', value: FormatDate(data.fecha_envio_n8n) }] 
+                : []
+            ),
+        ]
+    };
+
+    return (
+        <tr className="expanded-row">
+            <td colSpan="9">
+                <div className="detalle-expandido">
+                    <div className="detalle-header">
+                        <h3>Detalle de Cotización {data.ref_mensaje}</h3>
+                        <button className="btn-cerrar" onClick={onClose}>
+                            <FaTimes />
+                        </button>
+                    </div>
+
+                    <div className="detalle-grid">
+                        <DetalleSeccion {...seccionCliente} />
+                        <DetalleSeccion {...seccionFinanciera} />
+                        <DetalleSeccion {...seccionEstado} />
+                    </div>
+
+                    {/* Items del carrito */}
+                    {data.items && data.items.length > 0 && (
+                        <div className="detalle-items">
+                            <h4>Productos ({data.items.length})</h4>
+                            <TablaItems 
+                                items={data.items} 
+                                columns={columnasItems}
+                                emptyMessage="No hay productos en esta cotización"
+                            />
+                        </div>
+                    )}
+
+                    {/* Error */}
+                    {data.ultimo_error && (
+                        <div className="error-box">
+                            <strong>⚠️ Último Error:</strong>
+                            <p>{data.ultimo_error}</p>
+                            {data.fecha_ultimo_intento && (
+                                <small>{FormatDate(data.fecha_ultimo_intento)}</small>
+                            )}
+                        </div>
+                    )}
+
+                    {/* Acciones */}
+                    <div className="detalle-acciones">
+                        {data.estado_mensaje !== 'enviado' && (
+                            <button 
+                                className="btn-reenviar"
+                                onClick={() => onReenviar(data.id)}
+                            >
+                                <FaRedo /> Reenviar Cotización
+                            </button>
+                        )}
+                        <button 
+                            className="btn-cambiar-estado"
+                            onClick={() => onCambiarEstado(data)}
+                        >
+                            <FaEdit /> Cambiar Estado
+                        </button>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    );
+};
+
+export default React.memo(CotizacionDetalle);

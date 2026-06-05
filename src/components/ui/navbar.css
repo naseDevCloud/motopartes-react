@@ -244,6 +244,7 @@
     .list-navbar{
         flex-direction: column;
         gap: 1em;
+        z-index: 55;
     }
 
     .search-navbar{
