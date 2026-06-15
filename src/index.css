@@ -38,6 +38,10 @@
 
   --bgqueryclient:rgb(70, 69, 69);
 
+  /*Colores lANDING PAGE GARAGE*/
+
+  --textRed:rgb(146, 37, 37);
+
 
   color-scheme: light dark;
   color: var(--fontcolor);
@@ -47,6 +51,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  
 }
 
 

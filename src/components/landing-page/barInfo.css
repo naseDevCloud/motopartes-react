@@ -1,0 +1,89 @@
+.bar-range{
+    width:100%;
+    height:20vh;
+    padding: .5em 10em;
+    
+    display: flex;
+    gap: 15em;
+    justify-content: start;
+    overflow: hidden;
+
+}
+
+.subtitle-bar{
+    width: 25%;
+    height: 100%;
+    text-align: left;
+    align-content: center;
+}
+
+.subtitle-bar .text-red.bar{
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.subtitle-bar h2{
+    font-size: 28px;
+}
+
+.container-icon_bar{
+    width: 75%;
+    height: 100%;
+    display: flex;
+    gap: 5em;
+    
+}
+
+.icon-item_bar{
+    width: 25%;
+    height: 100%;
+
+    text-align: center;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+}
+.icon-item_bar svg{
+    width: 100%;
+    font-size: 38px !important;
+    color: var(--textRed);
+}
+
+.icon-item_bar span{
+    font-weight: 600;
+    font-size: 16px;
+}
+
+@media screen and (max-width: 40rem){
+
+    .bar-range{
+        height:45vh;
+        flex-direction: column;
+        padding: 1.5em 2em;
+        gap: 1em;
+    }
+
+    .subtitle-bar{
+        width: 100%;
+        height: 20%;
+    }
+    .subtitle-bar h2{
+        font-size: 24px;
+    }
+    .subtitle-bar h2 br{
+        display: none;
+    }
+    .container-icon_bar{
+        width: 100%;
+        height: 80%;
+        flex-wrap: wrap;
+        gap: 0em;
+        justify-content: center;
+    }
+    .icon-item_bar{
+        width: 45%;
+        height: 50%;
+    }
+}

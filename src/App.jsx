@@ -17,6 +17,7 @@ import SeguimientoCotizacion from './components/query-client/SeguimientoCotizaci
 import AdminDashboard from './components/pages/admin/AdminDashboard';
 import CotizacionesPage from './components/pages/admin/CotizacionesPage';
 import ProductosPage from './components/pages/admin/ProductosPage';
+import LpGarage from './components/pages/landing-page-garage/LpGarage.jsx';
 
 function App() {
 
@@ -50,6 +51,7 @@ function App() {
             <Route path='/' element={<MainLayout numCartItems={numCartItems}/>}>
               <Route index element={<HomePage/>}/>
               <Route path="/admin/login" element={<LoginPage />} />
+              <Route path='/garage-probiker-VE/' element={<LpGarage/>}/>
               <Route path='tienda/'>
                   <Route path='todos-los-productos/' element={<AllProducts/>}/>
                   {/* O si tienes un layout especial */}
