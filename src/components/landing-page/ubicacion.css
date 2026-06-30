@@ -6,6 +6,33 @@
     display: flex;
     flex-direction: column;
 
+    perspective: 1200px; 
+    overflow: hidden;
+    position: relative;
+    view-timeline-name: --revelarSeccion;
+    view-timeline-axis: block;
+
+}
+
+.content-ubi::before{
+    content:'UBICACIÓN';
+    color: #fff;
+    padding-top: 1em;
+    font-size: 36px;
+    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: var(--bgfooter);
+    position:absolute;
+
+    z-index: 900;
+
+    animation: desplazarCapaProfesional linear forwards;
+    animation-timeline: --revelarSeccion;
+    animation-range: entry 15% contain 45%; 
 }
 
 
@@ -17,6 +44,10 @@
 
     display: flex;
     justify-content: space-between;
+
+    animation: aparecerContenido linear forwards;
+    animation-timeline: --revelarSeccion;
+    animation-range: entry 15% contain 30%;
 }
 
 .maps-ubi, .info-ubi{
@@ -244,11 +275,18 @@
     .content-ubi{
         padding: 4em .5em 1em .5em;
     }
+
+    .content-ubi::before{
+        animation-range: entry 30% contain 50%;
+    }
+
     .flex-content_ubi{
         height: initial;
         padding: .2em;
         flex-direction: column;
         gap: 2em;
+
+        animation-range: entry 30% contain 40%;
         
     }
     .maps-ubi, .info-ubi{
@@ -319,4 +357,35 @@
     .description-geo span{
     font-size: 13px;
 }
+}
+
+@keyframes desplazarCapaProfesional {
+  0% {
+    /* Estado inicial totalmente plano y cubriendo la sección */
+    transform: translate(0, 0) scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+  40% {
+    /* A mitad de camino empieza a encogerse y ganar opacidad sutil */
+    opacity: 0.95;
+  }
+  100% {
+    /* Movimiento compuesto en X e Y, reducción de tamaño (scale) y rotación sutil en 3D */
+    transform: translate(30%, -100%) scale(0.85) rotateX(15deg) rotateY(-5deg);
+    opacity: 0;
+  }
+}
+
+/* Animación de acompañamiento para el texto debajo de la cortina */
+@keyframes aparecerContenido {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+    filter: blur(5px); /* Efecto cinematográfico de desenfoque inicial */
+  }
+  95% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
 }

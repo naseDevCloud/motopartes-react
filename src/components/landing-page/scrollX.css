@@ -3,6 +3,10 @@
     height: 500vh;
     position: relative;
     background-color: rgba(0, 0, 0, 0.788);
+
+    
+
+    
 }
 
 .content-scroll_x {
@@ -11,7 +15,14 @@
     position: sticky;
     top: 0;
     overflow: hidden;
+
+    animation: showAndDisappear both linear;
+    animation-timeline: view(block);
+    animation-range: entry -15% exit 110%;
+    
 }
+
+
 
 .desplace-scroll_x {
     height: 100vh;
@@ -269,9 +280,13 @@
 }
 
 /* Media queries */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 40rem) {
     .base-scroll_x {
         height: 400vh;
+    }
+
+    .content-scroll_x{
+        animation-range: cover 5% cover 98%;
     }
 
     .desplace-scroll_x {
@@ -318,6 +333,74 @@
     .card-indicator span {
         font-size: 1em;
     }
+
+    .desplace-scroll_x {
+        gap: 1em;
+        padding: 3em 1em;
+        padding-right: 4em;
+    }
+
+    .desplace-scroll_x.mobile {
+        gap: 0.8em;
+        padding: 3em 0.8em;
+        padding-right: 3em;
+    }
+
+    .item-scroll {
+        width: 80vw;
+        min-width: 260px;
+        max-width: none;
+        height: 50vh;
+        border-radius: 10px;
+    }
+
+    .item-scroll.title {
+        width: 85vw;
+        min-width: 240px;
+        padding: 1.5em;
+    }
+
+    .item-scroll.title h2 {
+        font-size: 1.8em;
+    }
+
+    .item-scroll.title p {
+        font-size: 1em;
+    }
+
+    .front-item h3 {
+        font-size: 1.8em;
+    }
+
+    .back-item {
+        padding: 1.5em;
+    }
+
+    .back-item h3 {
+        font-size: 1.4em;
+    }
+    
+    .back-item p {
+        font-size: 0.95em;
+        margin-bottom: 1em;
+    }
+
+    .card-indicator {
+        width: 30px;
+        height: 30px;
+        bottom: 0.8em;
+        right: 0.8em;
+    }
+
+    .card-indicator span {
+        font-size: 1em;
+    }
+
+    .service-list li {
+        font-size: 0.85em;
+        padding: 0.4em 0.8em;
+    }
+
 }
 
 @media screen and (max-width: 480px) {
@@ -336,3 +419,5 @@
         padding: 0.4em 0.8em;
     }
 }
+
+

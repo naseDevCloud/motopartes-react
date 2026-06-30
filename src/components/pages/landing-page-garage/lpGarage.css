@@ -16,3 +16,46 @@
         padding: 0 !important;
     }
 }
+
+@keyframes disappear{
+    from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden; /* Blocks mouse interactions after disappearing */
+   
+  }
+}
+
+
+@keyframes show{
+    from{
+        opacity:0;
+        visibility: hidden;
+    }
+    to{
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+
+
+@keyframes showAndDisappear {
+    /* 1. Fase de Entrada (Equivale a tu 'show') */
+    0% {
+        opacity: 0;
+        visibility: hidden;
+    }
+    /* Mantiene total visibilidad durante el trayecto medio */
+    25%, 80% {
+        opacity: 1;
+        visibility: visible;
+    }
+    /* 2. Fase de Salida (Equivale a tu 'disappear') */
+    95%,100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}

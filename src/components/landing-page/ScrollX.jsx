@@ -7,6 +7,19 @@ const ScrollX = () => {
   const itemRefs = useRef([]);
   const [activeCardIndex, setActiveCardIndex] = useState(-1);
   const [isScrollComplete, setIsScrollComplete] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Detectar si es dispositivo móvil
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 640); // 40rem = 640px
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Función para verificar qué tarjeta está en el rango visual
   const checkVisibleCards = useCallback(() => {
@@ -14,8 +27,12 @@ const ScrollX = () => {
 
     const viewportWidth = window.innerWidth;
     
-    // Rango visual: lado izquierdo de la pantalla (primeros 40% del viewport)
-    const visualRange = viewportWidth * 0.4;
+    // Rango visual adaptable:
+    // PC: primeros 40% del viewport
+    // Móvil: primeros 60% del viewport
+    const visualRange = isMobile 
+      ? viewportWidth * 0.6  // 60% para móviles
+      : viewportWidth * 0.4; // 40% para PC
 
     let cardFlipped = false;
 
@@ -41,7 +58,7 @@ const ScrollX = () => {
       setActiveCardIndex(-1);
       resetAllCards();
     }
-  }, [isScrollComplete]);
+  }, [isScrollComplete, isMobile]);
 
   // Función para voltear una tarjeta específica
   const flipCard = (item, shouldFlip) => {
@@ -69,7 +86,7 @@ const ScrollX = () => {
   // Voltear las últimas tarjetas cuando el scroll termina
   const flipLastCards = () => {
     const totalCards = itemRefs.current.length - 1; // Excluir título
-    const lastCardsToFlip = 2; // Número de últimas tarjetas a voltear
+    const lastCardsToFlip = isMobile ? 1 : 2; // En móvil solo voltear la última
     
     // Voltear las últimas tarjetas
     for (let i = totalCards; i > totalCards - lastCardsToFlip; i--) {
@@ -127,7 +144,7 @@ const ScrollX = () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, [checkVisibleCards]);
+  }, [checkVisibleCards, isMobile]);
 
   // Manejar hover manual
   const handleMouseEnter = (index) => {
@@ -148,6 +165,21 @@ const ScrollX = () => {
     }
   };
 
+  // Manejar touch para móviles
+  const handleTouchStart = (index) => {
+    if (isMobile && index !== 0 && index !== activeCardIndex) {
+      const item = itemRefs.current[index];
+      if (item) {
+        // Si la tarjeta no está activa, voltearla
+        const shadowBg = item.querySelector('.shadow-item_bg');
+        if (shadowBg && shadowBg.style.transform !== 'rotateY(180deg)') {
+          flipCard(item, true);
+          setActiveCardIndex(index);
+        }
+      }
+    }
+  };
+
   // Función para agregar referencia a los items
   const addToRefs = (el, index) => {
     if (el && !itemRefs.current.includes(el)) {
@@ -158,7 +190,7 @@ const ScrollX = () => {
   return (
     <div className='base-scroll_x' ref={sectionRef}>
       <div className='content-scroll_x'>
-        <div className='desplace-scroll_x' ref={scrollContainerRef}>
+        <div className={`desplace-scroll_x ${isMobile ? 'mobile' : 'desktop'}`} ref={scrollContainerRef}>
           
           {/* Título (índice 0) */}
           <div 
@@ -168,7 +200,7 @@ const ScrollX = () => {
             <div>
               <h2>Nuestros</h2>
               <h2 className="text-red">Servicios</h2>
-              <p>Desliza para explorar</p>
+              <p>{isMobile ? 'Toca para explorar' : 'Desliza para explorar'}</p>
             </div>
           </div>
 
@@ -178,6 +210,7 @@ const ScrollX = () => {
             ref={(el) => addToRefs(el, 1)}
             onMouseEnter={() => handleMouseEnter(1)}
             onMouseLeave={() => handleMouseLeave(1)}
+            onTouchStart={() => handleTouchStart(1)}
           >
             <div className="shadow-item_bg">
               <div className='front-item'>
@@ -204,6 +237,7 @@ const ScrollX = () => {
             ref={(el) => addToRefs(el, 2)}
             onMouseEnter={() => handleMouseEnter(2)}
             onMouseLeave={() => handleMouseLeave(2)}
+            onTouchStart={() => handleTouchStart(2)}
           >
             <div className="shadow-item_bg">
               <div className='front-item'>
@@ -230,6 +264,7 @@ const ScrollX = () => {
             ref={(el) => addToRefs(el, 3)}
             onMouseEnter={() => handleMouseEnter(3)}
             onMouseLeave={() => handleMouseLeave(3)}
+            onTouchStart={() => handleTouchStart(3)}
           >
             <div className="shadow-item_bg">
               <div className='front-item'>
@@ -256,6 +291,7 @@ const ScrollX = () => {
             ref={(el) => addToRefs(el, 4)}
             onMouseEnter={() => handleMouseEnter(4)}
             onMouseLeave={() => handleMouseLeave(4)}
+            onTouchStart={() => handleTouchStart(4)}
           >
             <div className="shadow-item_bg">
               <div className='front-item'>
