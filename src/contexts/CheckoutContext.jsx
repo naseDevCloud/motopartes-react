@@ -1,6 +1,7 @@
 // contexts/CheckoutContext.jsx
 
 import { createContext, useContext, useState, useEffect } from 'react';
+import { sanitizeCartForStorage, sanitizeCustomerForStorage} from '../utils/sanatizeStorage';
 
 const CheckoutContext = createContext();
 
@@ -13,7 +14,6 @@ export const useCheckout = () => {
 };
 
 export const CheckoutProvider = ({ children }) => {
-  // Datos del carrito (Paso 1)
   const [cartData, setCartData] = useState({
     items: [],
     totalUSD: 0,
@@ -24,7 +24,6 @@ export const CheckoutProvider = ({ children }) => {
     cart_code: null
   });
 
-  // Datos del cliente (Paso 2)
   const [customerData, setCustomerData] = useState({
     nombre_carrito: '',
     apellido_carrito: '',
@@ -36,6 +35,7 @@ export const CheckoutProvider = ({ children }) => {
   });
 
   const [currentStep, setCurrentStep] = useState(1);
+  const [isCheckoutComplete, setIsCheckoutComplete] = useState(false); // ✅ Nuevo
 
   // Cargar desde localStorage
   useEffect(() => {
@@ -43,29 +43,77 @@ export const CheckoutProvider = ({ children }) => {
     const savedCustomer = localStorage.getItem('checkout_customer');
     const savedStep = localStorage.getItem('checkout_step');
 
-    if (savedCart) setCartData(JSON.parse(savedCart));
-    if (savedCustomer) setCustomerData(JSON.parse(savedCustomer));
-    if (savedStep) setCurrentStep(JSON.parse(savedStep));
+    if (savedCart) {
+      try {
+        setCartData(JSON.parse(savedCart));
+      } catch (e) {
+        console.error('Error al cargar carrito:', e);
+      }
+    }
+    if (savedCustomer) {
+      try {
+        setCustomerData(JSON.parse(savedCustomer));
+      } catch (e) {
+        console.error('Error al cargar cliente:', e);
+      }
+    }
+    if (savedStep) {
+      try {
+        setCurrentStep(JSON.parse(savedStep));
+      } catch (e) {
+        console.error('Error al cargar paso:', e);
+      }
+    }
   }, []);
 
-  // Guardar en localStorage
+  // ✅ Guardar en localStorage - SIEMPRE SANITIZADO
   useEffect(() => {
-    if (cartData.items.length > 0 || cartData.cart_code) {
-      localStorage.setItem('checkout_cart', JSON.stringify(cartData));
+    if (cartData.items && cartData.items.length > 0 && !isCheckoutComplete) {
+      const sanitized = sanitizeCartForStorage(cartData);
+      localStorage.setItem('checkout_cart', JSON.stringify(sanitized));
     }
-  }, [cartData]);
+  }, [cartData, isCheckoutComplete]);
 
   useEffect(() => {
-    if (customerData.nombre_carrito || customerData.telefono_carrito) {
-      localStorage.setItem('checkout_customer', JSON.stringify(customerData));
+    if ((customerData.nombre_carrito || customerData.telefono_carrito) && !isCheckoutComplete) {
+      const sanitized = sanitizeCustomerForStorage(customerData);
+      localStorage.setItem('checkout_customer', JSON.stringify(sanitized));
     }
-  }, [customerData]);
+  }, [customerData, isCheckoutComplete]);
 
   useEffect(() => {
-    localStorage.setItem('checkout_step', JSON.stringify(currentStep));
-  }, [currentStep]);
+    if (!isCheckoutComplete) {
+      localStorage.setItem('checkout_step', JSON.stringify(currentStep));
+    }
+  }, [currentStep, isCheckoutComplete]);
 
-  // Función para actualizar todo el carrito
+  const canAccessStep = (step) => {
+    switch (step) {
+      case 1:
+        return true;
+      case 2:
+        return cartData.items && cartData.items.length > 0 && cartData.totalUSD > 0;
+      case 3:
+        return (
+          cartData.items && cartData.items.length > 0 && 
+          cartData.totalUSD > 0 &&
+          customerData.nombre_carrito &&
+          customerData.cedula_carrito &&
+          customerData.telefono_carrito &&
+          customerData.metodo_pago &&
+          customerData.metodo_envio
+        );
+      default:
+        return false;
+    }
+  };
+
+  const getValidCurrentStep = () => {
+    if (canAccessStep(3)) return 3;
+    if (canAccessStep(2)) return 2;
+    return 1;
+  };
+
   const updateFullCart = (items, totalUSD, totalVES, exchangeRate, cart_code) => {
     setCartData({
       items: items,
@@ -78,7 +126,6 @@ export const CheckoutProvider = ({ children }) => {
     });
   };
 
-  // Actualizar un item específico
   const updateCartItem = (itemId, newQuantity, newTotal) => {
     setCartData(prev => {
       const updatedItems = prev.items.map(item =>
@@ -96,7 +143,6 @@ export const CheckoutProvider = ({ children }) => {
     });
   };
 
-  // Eliminar un item
   const removeCartItem = (itemId) => {
     setCartData(prev => {
       const updatedItems = prev.items.filter(item => item.id !== itemId);
@@ -112,7 +158,10 @@ export const CheckoutProvider = ({ children }) => {
     });
   };
 
+  // ✅ clearCheckoutData - Marca como completo para evitar redirección
   const clearCheckoutData = () => {
+    setIsCheckoutComplete(true); // ← IMPORTANTE: Evita que el useStepValidation redirija
+    localStorage.removeItem('cart_code');
     localStorage.removeItem('checkout_cart');
     localStorage.removeItem('checkout_customer');
     localStorage.removeItem('checkout_step');
@@ -145,7 +194,10 @@ export const CheckoutProvider = ({ children }) => {
       customerData, setCustomerData,
       currentStep, setCurrentStep,
       updateFullCart, updateCartItem, removeCartItem,
-      clearCheckoutData, isCartEmpty
+      clearCheckoutData, isCartEmpty,
+      canAccessStep,
+      getValidCurrentStep,
+      isCheckoutComplete, // ✅ Expuesto para que el hook lo use
     }}>
       {children}
     </CheckoutContext.Provider>

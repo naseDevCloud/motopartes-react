@@ -32,7 +32,7 @@
 
     animation: desplazarCapaProfesional linear forwards;
     animation-timeline: --revelarSeccion;
-    animation-range: entry 15% contain 45%; 
+    animation-range: entry 22% contain 47%; 
 }
 
 
@@ -47,7 +47,7 @@
 
     animation: aparecerContenido linear forwards;
     animation-timeline: --revelarSeccion;
-    animation-range: entry 15% contain 30%;
+    animation-range: entry 10% contain 30%;
 }
 
 .maps-ubi, .info-ubi{
@@ -100,6 +100,7 @@
     justify-content: center;
     align-items: center;
     gap: .5em;
+    cursor: pointer;
 }
 
 .icon-geolocation svg{
@@ -383,7 +384,7 @@
     transform: scale(0.9) translateY(20px);
     filter: blur(5px); /* Efecto cinematográfico de desenfoque inicial */
   }
-  95% {
+  90% {
     opacity: 1;
     transform: scale(1) translateY(0);
     filter: blur(0);

@@ -27,7 +27,25 @@ const useCartData = () => {
       const totalUSD = response.data.sum_total;
       const totalVES = totalUSD * vesRate;
 
-      setCartItem(items);
+      // ✅ Sanitizar items antes de guardar en estado/contexto
+      const sanitizedItems = items.map(item => ({
+          id: item.id,
+          cantidad: item.cantidad,
+          total: item.total,
+          producto: {
+              id: item.producto?.id,
+              nombre_producto: item.producto?.nombre_producto,
+              precio_producto: item.producto?.precio_producto,
+              image_producto: item.producto?.image_producto,
+              slug_producto: item.producto?.slug_producto,
+              publicado_producto: item.producto?.publicado_producto,
+              categoria_id: item.producto?.categoria_id,
+              categoria_nombre: item.producto?.categoria_nombre,
+          },
+          disponible: item.disponible,
+      }));
+
+      setCartItem(sanitizedItems);
       setCartTotal(totalUSD);
 
       if (response.data.productos_removidos && response.data.productos_removidos.length > 0) {

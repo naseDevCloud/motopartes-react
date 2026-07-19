@@ -18,6 +18,13 @@ import TablaItems from './TablaItems';
 const CotizacionDetalle = ({ data, isOpen, onClose, onReenviar, onCambiarEstado }) => {
     if (!isOpen || !data) return null;
 
+    // DEBUG - Agrega esto:
+    console.log('📦 CotizacionDetalle - data recibida:', data);
+    console.log('📦 metodo_envio:', data.metodo_envio);
+    console.log('📦 metodo_pago:', data.cotizacion?.metodo_envio);
+    console.log('📦 Todas las keys:', Object.keys(data));
+
+
     // Configuración de columnas para items
     const columnasItems = [
         { header: 'Producto', accessor: 'producto' },
@@ -42,7 +49,7 @@ const CotizacionDetalle = ({ data, isOpen, onClose, onReenviar, onCambiarEstado 
             { label: 'Cédula', value: data.cedula_carrito },
             { label: 'Teléfono', value: data.telefono_carrito },
             { label: 'Método de pago', value: data.metodo_pago },
-            { label: 'Método de envío', value: data.metodo_envio },
+            { label: 'Método de envio', value: data.metodo_envio },
         ]
     };
 

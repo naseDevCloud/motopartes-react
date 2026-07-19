@@ -67,6 +67,71 @@
     
 }
 
+/*DIALOG DE HORARIO DE ATENCIÓN*/
+
+.section-cart_shop .modal-horario{
+    margin: 0 auto;
+    top: 30%;
+    width: 55%;
+    height: 40vh;
+    background-color: #747474;
+
+
+    outline: none;
+    border: 1px solid var(--fontcolor);
+    border-radius: 4px;
+
+    z-index: 20000;
+}
+
+.section-cart_shop .modal-horario::backdrop{
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(5px); 
+}
+
+.modal-content_horario{
+    width:100%;
+    height:100%;
+    padding: 1.5em;
+    gap: .2em;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+    
+}
+
+.modal-content_horario h3{
+    font-size: 23px;
+}
+
+.modal-content_horario p{
+    font-size: 18px;
+    text-align: left;
+}
+.modal-content_horario ul{
+    list-style:none;
+    margin-bottom: 2em;
+}
+.modal-content_horario ul li{
+    text-align: left;
+    font-size: 17px;
+    
+}
+.btn-close-modal{
+    width: 25%;
+    margin: 0 auto;
+    transition: background-color .2s ease-out,
+                transform .2s ease-out,
+                border .2s ease-out;
+    &&:hover{
+        background-color: var(--stepbg);
+        transform: scale(1.08);
+        border: 1px solid var(--fontcolor);
+    }
+}
+
 
 .step_container{
     grid-area: 1/1/2/4;
@@ -271,6 +336,32 @@
         width: 100%;
         height: 100%;
         
+    }
+
+    /*DIALOG DE HORARIO DE ATENCIÓN*/
+
+    .section-cart_shop .modal-horario{
+        width: 90%;
+        height: 50vh;
+        top:15%;
+    }
+
+    .modal-content_horario{
+        gap: .8em;
+    }
+
+    .modal-content_horario h3{
+    font-size: 22px;
+    }
+    .modal-content_horario p{
+    font-size: 17px;}
+
+    .modal-content_horario ul li{
+        font-size: 16px;
+    }
+
+    .btn-close-modal{
+        width: 38%;
     }
 
     .step_container{

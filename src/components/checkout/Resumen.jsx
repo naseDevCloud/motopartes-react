@@ -1,13 +1,19 @@
+// pages/Resumen.jsx
+
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useCheckout } from '../../contexts/CheckoutContext';
+import { useStepValidation } from '../../hooks/useStepValidation';
 import useVESPrice from '../../hooks/useVESPrice';
 import StepShop from '../ui/StepShop';
 import Spinner from '../ui/Spinner';
 import './resumen.css'; 
 
-const Resumen = () => {
+const Resumen = ({setNumCartItems}) => {
+  // ✅ Validar que puede estar en este paso (requiere carrito + datos personales)
+  useStepValidation(3);
+  
   const navigate = useNavigate();
   const { cartData, customerData, clearCheckoutData } = useCheckout();
   const { vesRate } = useVESPrice();
@@ -15,10 +21,7 @@ const Resumen = () => {
   const [enviando, setEnviando] = useState(false);
   const [respuesta, setRespuesta] = useState(null);
 
-  // Concatenar nombre completo (como lo espera el backend)
   const nombreCompleto = `${customerData.nombre_carrito} ${customerData.apellido_carrito}`.trim();
-
-  // Total en Bs usando la tasa BCV del contexto
   const totalBs = cartData.totalUSD * vesRate;
 
   const handleSubmit = async (e) => {
@@ -29,7 +32,6 @@ const Resumen = () => {
     }
     setEnviando(true);
 
-    // Construir payload para el backend
     const payload = {
       nombre_carrito: nombreCompleto,
       telefono_carrito: customerData.telefono_carrito,
@@ -37,8 +39,8 @@ const Resumen = () => {
       metodo_pago: customerData.metodo_pago,
       metodo_envio: customerData.metodo_envio,
       codigo_carrito: cartData.cart_code,
-      captcha: captchaToken,         // ← token para backend
-      total_bs: totalBs.toFixed(2),      // NUEVO
+      captcha: captchaToken,
+      total_bs: totalBs.toFixed(2),
       tasa_bcv: vesRate.toString()  
     };
 
@@ -50,8 +52,9 @@ const Resumen = () => {
       });
       const data = await response.json();
       if (response.ok) {
-        setRespuesta(data);         // guardamos la respuesta (whatsapp_link, referencia)
-        clearCheckoutData();        // limpia contexto y localStorage
+        setRespuesta(data);
+        setNumCartItems(0);
+        clearCheckoutData();
       } else {
         alert(data?.error || 'Error al procesar la cotización');
       }
@@ -64,10 +67,9 @@ const Resumen = () => {
   };
 
   const onChangeCaptcha = (value) => {
-    setCaptchaToken(value); // token que devuelve Google
+    setCaptchaToken(value);
   };
 
-  // Si ya se envió, mostrar pantalla de éxito
   if (respuesta) {
     return (
       <section className="section-resumen">
@@ -75,7 +77,7 @@ const Resumen = () => {
           <h2>¡Cotización enviada!</h2>
           <p>Referencia: <strong>{respuesta.referencia}</strong></p>
           <p>{respuesta.mensaje}</p>
-          <button>
+          <button className='link-ws'>
             <a href={respuesta.whatsapp_link} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
               Ir a WhatsApp
             </a>
@@ -85,10 +87,8 @@ const Resumen = () => {
     );
   }
 
-  // Mientras se envía
   if (enviando) return <Spinner loading={true} />;
 
-  // Vista normal del resumen
   return (
     <section className="section-resumen">
       <div className="content-resumen">
@@ -96,23 +96,14 @@ const Resumen = () => {
         <div className="detail-resumen">
            <h2>Resumen del Pedido</h2>
 
-          {/* Resumen del carrito */}
           <div className="box-resumen">
-            
-
             <div className='product-text'>
               <h3>Productos</h3>
-
-
-
               {cartData.items.map((item, idx) => (
-
                   <div className='div-product_detail' key={idx}>
                     <p className='detail-product_text'><span className='quantity-text'>{item.cantidad}</span> x {item.producto?.nombre_producto || 'Producto'}  <span className='price-text'>${item.producto?.precio_producto}</span></p>
-                    
                   </div>  
               ))}
-
             </div>
             
             <div className="totales">
@@ -126,12 +117,8 @@ const Resumen = () => {
               <div className='flex-price'>
                   <p><strong>Total Bs:</strong></p><span className='total-span'>Bs. {totalBs.toFixed(2)}</span>
               </div>
-              
-              
-              
             </div>
 
-              {/* Datos del cliente */}
             <div className="datos-personales">
               <h3>Datos Personales</h3>
               <p className='nombre'><strong>Nombre:</strong> <br />{nombreCompleto}</p>
@@ -142,22 +129,16 @@ const Resumen = () => {
             </div>
           </div>
         </div>
-       
 
-
-        {/* CAPTCHA y botón de envío */}
         <form onSubmit={handleSubmit} className='form-resumen'>
           <ReCAPTCHA
-            sitekey="6LdtxM0sAAAAAJ-HCfaYz9t8MmGdonwEm_fMOvrG" // clave de prueba
+            sitekey="6LdtxM0sAAAAAJ-HCfaYz9t8MmGdonwEm_fMOvrG"
             onChange={onChangeCaptcha}
           />
           <button type="submit" className="btn-continuar" disabled={!captchaToken}>
             Enviar Cotización
           </button>
         </form>
-        
-
-        
       </div>
     </section>
   );

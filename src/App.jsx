@@ -60,7 +60,7 @@ function App() {
               </Route>
                 <Route path='carrito-compras/' element={<CartPage updateCartCount={updateCartCount}/>}></Route>
                 <Route path='checkout-compras/' element={<Checkout/>}></Route>
-                <Route path="/checkout-compras/resumen" element={<Resumen />} ></Route>
+                <Route path="/checkout-compras/resumen" element={<Resumen setNumCartItems={setNumCartItems} />} ></Route>
 
               <Route path='consulta-cotizacion/' element={<SeguimientoCotizacion/>}/>
               {/* Rutas protegidas del admin */}

@@ -50,31 +50,32 @@ const SeguimientoCotizacion = () => {
     }
   };
 
-  const reenviarCotizacion = async (referencia, telefono) => {
-    setLoading(true);
-    
-    try {
-      const response = await fetch('http://localhost:8000/tienda/api/reenviar-cliente/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ referencia, telefono })
-      });
-      
-      const data = await response.json();
-      
-      if (response.ok) {
-        alert(data.message || 'Cotización reenviada exitosamente');
-        // Recargar búsqueda para actualizar estados
-        buscarCotizaciones({ preventDefault: () => {} });
-      } else {
-        alert(data.error || 'Error al reenviar');
-      }
-    } catch (err) {
-      alert('Error de conexión: ' + err.message);
-    } finally {
-      setLoading(false);
-    }
-  };
+  const abrirWhatsApp = async (referencia, telefono) => {
+        setLoading(true);
+
+        try {
+            const response = await fetch(`${BASE_URL}/tienda/api/reenviar-cliente/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ referencia, telefono })
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.whatsapp_link) {
+                // Abrir WhatsApp en una nueva pestaña
+                window.open(data.whatsapp_link, '_blank');
+            } else {
+                alert(data.error || 'Error al generar el enlace');
+            }
+        } catch (err) {
+            alert('Error de conexión: ' + err.message);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+
 
   const getEstadoIcon = (estado) => {
     switch (estado) {
@@ -259,28 +260,17 @@ const SeguimientoCotizacion = () => {
                 <div className="cotizacion-acciones">
                   {cotizacion.estado_mensaje !== 'enviado' && (
                     <button
-                      className="btn-reenviar"
-                      onClick={(e) => {
+                    className="btn-whatsapp"
+                    onClick={(e) => {
                         e.stopPropagation();
-                        reenviarCotizacion(cotizacion.ref_mensaje, cotizacion.telefono_carrito);
-                      }}
-                      disabled={loading}
-                    >
-                      <FaRedo /> Reenviar
-                    </button>
-                  )}
+                        abrirWhatsApp(cotizacion.ref_mensaje, cotizacion.telefono_carrito);
+                    }}
+                    disabled={loading}
+                >
+                    <FaWhatsapp /> Consultar por WhatsApp
+                </button>)}
                   
-                  {cotizacion.whatsapp_link && (
-                    <a
-                      href={cotizacion.whatsapp_link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-whatsapp"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <FaWhatsapp /> Ir a WhatsApp
-                    </a>
-                  )}
+                  
                 </div>
 
                 {/* Detalles expandidos */}

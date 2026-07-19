@@ -188,7 +188,7 @@ const ScrollX = () => {
   };
 
   return (
-    <div className='base-scroll_x' ref={sectionRef}>
+    <div className='base-scroll_x' ref={sectionRef} id='base-scroll'>
       <div className='content-scroll_x'>
         <div className={`desplace-scroll_x ${isMobile ? 'mobile' : 'desktop'}`} ref={scrollContainerRef}>
           
@@ -225,7 +225,7 @@ const ScrollX = () => {
                 <ul className="service-list">
                   <li>Reparación de motor</li>
                   <li>Ajuste de válvulas</li>
-                  <li>Diagnóstico computarizado</li>
+                  <li>Anillado de motor</li>
                 </ul>
               </div>
             </div>
@@ -252,7 +252,7 @@ const ScrollX = () => {
                 <ul className="service-list">
                   <li>Sistema de arranque</li>
                   <li>Arneses eléctricos</li>
-                  <li>Componentes electrónicos</li>
+                  <li>Adaptaciones de componentes eléctricos</li>
                 </ul>
               </div>
             </div>
@@ -278,7 +278,8 @@ const ScrollX = () => {
                 <p>Calibración, cambio de retenedores y mantenimiento de suspensión.</p>
                 <ul className="service-list">
                   <li>Calibración</li>
-                  <li>Cambio de retenedores</li>
+                  <li>Cambio de pastillas</li>
+                  <li>Cambio de bandas</li>
                   <li>Frenos ABS</li>
                 </ul>
               </div>

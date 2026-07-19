@@ -1,12 +1,18 @@
+// pages/Checkout.jsx
+
 import './checkout.css';
 import StepShop from '../ui/StepShop';
 import useCartData from '../../hooks/useCartData';
 import { useCheckout } from '../../contexts/CheckoutContext';
+import { useStepValidation } from '../../hooks/useStepValidation';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Spinner from '../ui/Spinner';
 
 const Checkout = () => {
+  // ✅ Validar que puede estar en este paso (requiere carrito con items)
+  useStepValidation(2);
+  
   const navigate = useNavigate();
   const { cart_code, loading: cartLoading } = useCartData();
   const { customerData, setCustomerData, setCurrentStep, cartData } = useCheckout();
@@ -23,57 +29,28 @@ const Checkout = () => {
     metodo_envio: customerData.metodo_envio || '',
     codigo_carrito: customerData.codigo_carrito || cart_code
   });
-/*
-  // JSON de validación: se muestra cada vez que cambian los datos
-  useEffect(() => {
-    if (!cartLoading && !isInitializing) {
-      // Usamos directamente los totales del contexto (deberían estar correctos)
-      const totalUSD = cartData.totalUSD;
-      const totalVES = cartData.totalVES;
-      const exchangeRate = cartData.exchangeRate;
 
-      console.log('💰 Total USD:', totalUSD);
-      console.log('💹 Tasa BCV:', exchangeRate);
-      console.log('🇻🇪 Total VES (desde contexto):', totalVES);
-
-      const jsonCompleto = {
-        cliente: {
-          nombre: rawFormData.nombre_carrito,
-          apellido: rawFormData.apellido_carrito,
-          cedula: `${rawFormData.tipo_documento}${rawFormData.numero_documento}`,
-          telefono: `${rawFormData.codigo_telefono}${rawFormData.numero_telefono}`,
-          metodo_pago: rawFormData.metodo_pago,
-          metodo_envio: rawFormData.metodo_envio,
-        },
-        carrito: {
-          items: cartData.items.map(item => ({
-            nombre: item.producto?.nombre_producto,
-            cantidad: item.cantidad,
-            precio_unitario: item.producto?.precio,
-            subtotal: item.total
-          })),
-          total_usd: totalUSD,
-          total_bs: totalVES,
-          tasa_bcv: exchangeRate
-        }
-      };
-
-      console.log('📦 JSON COMPLETO:', jsonCompleto);
-    }
-  }, [rawFormData, cartData, cartLoading, isInitializing]);
-*/ 
   // Inicialización y validación de carrito
   useEffect(() => {
     setCurrentStep(2);
     if (!cartLoading) {
       if (cartData.items.length === 0) {
-        alert('No hay productos en tu carrito.');
-        navigate('/carrito-compras');
+        navigate('/carrito-compras', { replace: true });
       } else {
         setIsInitializing(false);
       }
     }
   }, [cartLoading, cartData.items.length, navigate, setCurrentStep]);
+
+  // Efecto para manejar la lógica de método de pago y envío
+  useEffect(() => {
+    if (rawFormData.metodo_pago === 'punto_venta') {
+      setRawFormData(prev => ({
+        ...prev,
+        metodo_envio: 'retiro'
+      }));
+    }
+  }, [rawFormData.metodo_pago]);
 
   // Combinar datos del formulario y guardar en customerData
   useEffect(() => {
@@ -96,7 +73,6 @@ const Checkout = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Validaciones
     if (!rawFormData.nombre_carrito || !rawFormData.apellido_carrito || !rawFormData.numero_documento ||
         !rawFormData.numero_telefono || !rawFormData.metodo_pago || !rawFormData.metodo_envio) {
       alert('Por favor completa todos los campos');
@@ -110,12 +86,20 @@ const Checkout = () => {
       alert('La cédula debe tener al menos 6 dígitos');
       return;
     }
+    
+    if (rawFormData.metodo_pago === 'punto_venta' && rawFormData.metodo_envio !== 'retiro') {
+      alert('El método de pago "Punto de venta" solo permite "Retiro en tienda" como método de entrega');
+      return;
+    }
+    
     setCurrentStep(3);
     navigate('/checkout-compras/resumen');
   };
 
   if (cartLoading || isInitializing) return <Spinner loading={true} />;
   if (cartData.items.length === 0) return null;
+
+  const isDeliveryDisabled = rawFormData.metodo_pago === 'punto_venta';
 
   return (
     <section className='section-checkout'>
@@ -164,21 +148,31 @@ const Checkout = () => {
                 <option value="pago_movil">Pago Móvil</option>
                 <option value="binance">Binance</option>
                 <option value="paypal">Paypal</option>
-                <option value="zinli">Zinli</option>
-                <option value="zelle">Zelle</option>
                 <option value="punto_venta">Punto de venta (solo retiro en tienda)</option>
               </select>
             </div>
             {/* Método de envío */}
             <div className="container-form_checkout box_delivery">
               <label htmlFor="method-delivery">Método de Entrega:</label>
-              <select name="metodo_envio" id="method-delivery" onChange={handleChange} value={rawFormData.metodo_envio} required>
+              <select 
+                name="metodo_envio" 
+                id="method-delivery" 
+                onChange={handleChange} 
+                value={rawFormData.metodo_envio} 
+                required
+                disabled={isDeliveryDisabled}
+              >
                 <option value="">Seleccione un método</option>
                 <option value="delivery">Delivery</option>
                 <option value="retiro">Retiro en tienda</option>
                 <option value="coordinar">Coordinar con la tienda</option>
               </select>
             </div>
+            {isDeliveryDisabled && (
+                <p className='texto_informativo-retiro' style={{ color: '#ffffff', fontSize: '0.9rem', marginTop: '5px' }}>
+                  * Método de entrega fijado a "Retiro en tienda" para pago con punto de venta*
+                </p>
+              )}
             <div className="container-form_checkout box_submit">
               <button type="submit">Continuar al Resumen →</button>
             </div>

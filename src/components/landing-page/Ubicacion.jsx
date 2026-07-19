@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 import './ubicacion.css';
 import { LuClock2 } from "react-icons/lu";
 import { IoIosPhonePortrait } from "react-icons/io";
@@ -8,24 +8,39 @@ import { BsGeoAltFill } from "react-icons/bs";
 const Ubicacion = () => {
 
     const [localizacion, setLocalizacion] = useState(true);
+    const [showMap, setShowMap] = useState(false);
+   
+    
 
+    useEffect(()=>{
+
+        if(showMap){
+            resetValue()
+        }
+
+    },[localizacion]);
+
+    const resetValue = ()=>{
+        setShowMap(false)
+    };
 
   return (
-    <div className='content-ubi'>
+    <div className='content-ubi' id='content-ubi'>
         
         <div className='flex-content_ubi'>
 
             <div className="maps-ubi">
 
-                <div className="div-map">
+                <div className="div-map" >
 
                     {localizacion
                     ?<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1212.3641727126212!2d-66.89325732699939!3d10.476999786134584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c2a59a67d4d0949%3A0x10eb8992dc7b55d7!2sProBiker%20Taller!5e0!3m2!1ses!2sve!4v1781743120372!5m2!1ses!2sve" allowfullscreen="false" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     :<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1079.8914395928016!2d-66.8760295909673!3d10.492040780230823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c2a592066a036d1%3A0x7510ce9002d32f4d!2sPROBIKER%20VENEZUELA!5e0!3m2!1ses!2sve!4v1781804546018!5m2!1ses!2sve" allowfullscreen="false" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     }
 
-                    <div className='bg-darkgray'>
-                        <div className='icon-geolocation'>
+                    {!showMap &&(
+                        <div className='bg-darkgray' >
+                        <div className='icon-geolocation' onClick={()=>setShowMap(true)}>
                             <BsGeoAltFill/>
                             <div className="description-geo">
                                 {localizacion
@@ -44,7 +59,9 @@ const Ubicacion = () => {
 
                         </div>
 
-                    </div>
+                        </div>
+                    )}
+                    
                 </div>
 
             </div>
@@ -103,7 +120,7 @@ const Ubicacion = () => {
 
                     <div className="item-detail_ubi boton">
                         <button className='boton-link whatsapp'>Contactanos</button>
-                        <button className='boton-link maps'>Como llegar</button>
+                        <button className='boton-link maps' onClick={()=>setShowMap(true)}>Como llegar</button>
                     </div>
                 </div>
             </div>
