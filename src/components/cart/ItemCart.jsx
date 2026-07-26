@@ -1,7 +1,7 @@
 import './itemCart.css'
 import { MdDelete } from "react-icons/md";
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { BASE_URL } from '../../../endpoint/api';
+import { BASE_URL,URL_IMG } from '../../../endpoint/api';
 import { toast } from 'react-toastify';
 import api from '../../../endpoint/api';
 import { useCheckout } from '../../contexts/CheckoutContext'; // Importar Context
@@ -34,7 +34,7 @@ const ItemCart = ({item, setCartTotal, cartItem, setCartItem, updateCartCount}) 
         let itemId = { item_id: item.id }
 
         if (confirmDelete) {
-            api.post('tienda/delete_cartitem/', itemId)
+            api.post('/delete_cartitem/', itemId)
                 .then(res => {
                     console.log(res.data);
                     toast.info('El articulo fue eliminado correctamente')
@@ -57,7 +57,7 @@ const ItemCart = ({item, setCartTotal, cartItem, setCartItem, updateCartCount}) 
         
         setLoading(true);
         
-        api.patch('tienda/update_quantity/', itemData)
+        api.patch('/update_quantity/', itemData)
             .then(res => {
                 console.log('API actualizada:', res.data);
                 
@@ -149,7 +149,7 @@ const ItemCart = ({item, setCartTotal, cartItem, setCartItem, updateCartCount}) 
             <tr className='row-item'>
                 <td className='cell-flex'>
                     <div className="container-img_item">
-                        <img src={`${BASE_URL}${item.producto.image_producto}`} alt="" />
+                        <img src={`${URL_IMG}${item.producto.image_producto}`} alt="" />
                     </div>
                     <div className='container-info_item'>
                         <h5>{item.producto.nombre_producto}</h5>

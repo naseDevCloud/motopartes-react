@@ -114,7 +114,7 @@ const ContainerProducts = () => {
   useEffect(() => {
     const loadFilterOptions = async () => {
       try {
-        const response = await fetch(`${BASE_URL}/tienda/opciones-filtros/`);
+        const response = await fetch(`${BASE_URL}/opciones-filtros/`);
         const data = await response.json();
         
         if (data.status === 'success') {
@@ -152,7 +152,7 @@ const ContainerProducts = () => {
       params.append('page', currentPage);
       params.append('page_size', itemsPerPage);
       
-      const url = `${BASE_URL}/tienda/productos/?${params.toString()}`;
+      const url = `${BASE_URL}/productos/?${params.toString()}`;
       console.log('Consultando API:', url);
       const response = await fetch(url);
       const data = await response.json();

@@ -2,7 +2,9 @@ import axios from 'axios'
 //import {jwtDecode} from 'jwt-decode'
 
 
-export const BASE_URL = 'http://127.0.0.1:8000';
+export const BASE_URL = 'http://127.0.0.1:8000/api';
+
+export const URL_IMG=  'http://127.0.0.1:8000';
 
 const api = axios.create({
     baseURL: BASE_URL,
@@ -30,7 +32,7 @@ export const productAPI = {
             params.append('page', page);
             params.append('page_size', pageSize);
             
-            const url = `${BASE_URL}/tienda/productos/?${params.toString()}`;
+            const url = `${BASE_URL}/productos/?${params.toString()}`;
             
             try {
             const response = await fetch(url);

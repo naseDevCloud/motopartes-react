@@ -27,7 +27,7 @@ function App() {
     /*FUNCION DE ACTUALIZACION DE CONTADOR DE REACT*/
   const updateCartCount = ()=>{
       if(cart_code){
-        api.get(`tienda/get_cart_stat?cart_code=${cart_code}`)
+        api.get(`/get_cart_stat?cart_code=${cart_code}`)
         .then(res=>{
           console.log(res.data);
           setNumCartItems(res.data.num_of_items)

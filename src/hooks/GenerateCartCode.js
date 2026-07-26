@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import axios from 'axios';
+import api from '../../endpoint/api';
 
 const generateRandomAlphanumeric = (length = 15) => {
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
@@ -18,7 +18,7 @@ export const useCartCode = () => {
 
     const verifyCode = async (code) => {
         try {
-            const response = await axios.get(`/api/verificar-carrito/?codigo=${code}`);
+            const response = await api.get(`/verificar-carrito/?codigo=${code}`);
             return response.data.existe;
         } catch (err) {
             console.error('Error al verificar código:', err);
@@ -41,7 +41,7 @@ export const useCartCode = () => {
                 attempts++;
 
                 if (attempts >= maxAttempts) {
-                    throw new Error('No se pudo generar un código único después de varios intentos');
+                    throw new Error('No se pudo generar un código único');
                 }
             }
 
@@ -57,20 +57,29 @@ export const useCartCode = () => {
     }, []);
 
     const getOrCreateCartCode = useCallback(async () => {
+        // ✅ PRIMERO verificar si ya hay código en localStorage
         const existingCode = localStorage.getItem('cart_code');
         
         if (existingCode) {
+            // Verificar que no esté procesado
             try {
                 const exists = await verifyCode(existingCode);
                 if (!exists) {
+                    // No existe en BD, está disponible para usar
                     setCartCode(existingCode);
                     return existingCode;
                 }
+                // Si existe en BD, ya fue procesado, generar nuevo
+                console.log('Código existente ya procesado, generando nuevo...');
             } catch (err) {
-                console.error('Error al verificar código existente:', err);
+                // Si hay error de red, usar el código local
+                console.error('Error al verificar, usando código local:', err);
+                setCartCode(existingCode);
+                return existingCode;
             }
         }
 
+        // Solo generar nuevo si no hay código o está procesado
         return await generateUniqueCode();
     }, [generateUniqueCode]);
 

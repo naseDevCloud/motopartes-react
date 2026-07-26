@@ -2,7 +2,7 @@ import { redirect, useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import {useState,useEffect} from 'react'
 import api from "../../../endpoint/api";
-import { BASE_URL } from "../../../endpoint/api";
+import { BASE_URL, URL_IMG } from "../../../endpoint/api";
 import RelatedProducts from "./RelatedProducts";
 import './productpage.css'
 import PlaceHolderProduct from "./PlaceHolderProduct";
@@ -27,7 +27,7 @@ const ProductPage = ({setNumCartItems}) => {
 
     useEffect(()=>{
         if(product.id){
-            api.get(`tienda/product_in_cart?cart_code=${cart_code}&product_id=${product.id}`)
+            api.get(`/product_in_cart?cart_code=${cart_code}&product_id=${product.id}`)
             .then(res=>{
                 console.log(res.data); 
                 setInCart(res.data.product_in_cart);
@@ -46,7 +46,7 @@ const ProductPage = ({setNumCartItems}) => {
         };
 
         try {
-            const res = await api.post('tienda/add_producto/', newItem);
+            const res = await api.post('/add_producto/', newItem);
             console.log(res.data);
             
             // Actualizar contador del navbar
@@ -64,7 +64,7 @@ const ProductPage = ({setNumCartItems}) => {
     };
 
     useEffect(()=>{
-        api.get(`tienda/producto-detallado/${slug}`)
+        api.get(`/producto-detallado/${slug}`)
         .then(res =>{
             setProduct(res.data.data);
             console.log(res.data)
@@ -90,7 +90,7 @@ const ProductPage = ({setNumCartItems}) => {
     return (
         <section className="container-product_detail">
             <div className="image-product">
-                <img src={`${BASE_URL}${product.image_producto}`} alt="" />
+                <img src={`${URL_IMG}${product.image_producto}`} alt="" />
             </div>
 
             <div className="content-product_detail">

@@ -8,6 +8,7 @@ import { useStepValidation } from '../../hooks/useStepValidation';
 import useVESPrice from '../../hooks/useVESPrice';
 import StepShop from '../ui/StepShop';
 import Spinner from '../ui/Spinner';
+import api from '../../../endpoint/api';
 import './resumen.css'; 
 
 const Resumen = ({setNumCartItems}) => {
@@ -45,8 +46,7 @@ const Resumen = ({setNumCartItems}) => {
     };
 
     try {
-      const response = await fetch('http://localhost:8000/tienda/api/checkout/', {
-        method: 'POST',
+      const response = await api.post('/checkout/', {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });

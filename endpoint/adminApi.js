@@ -44,7 +44,7 @@ const refreshAccessToken = async () => {
     }
 
     try {
-        const response = await fetch(`${BASE_URL}/tienda/api/auth/refresh/`, {
+        const response = await fetch(`${BASE_URL}/auth/refresh/`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ refresh })
@@ -155,7 +155,7 @@ export const adminApi = {
      * Obtener estadísticas del dashboard
      */
     async getDashboardStats() {
-        const response = await authFetch(`${BASE_URL}/tienda/api/dashboard/`);
+        const response = await authFetch(`${BASE_URL}/admin/dashboard/`);
         if (!response.ok) throw new Error('Error al cargar estadísticas');
         const data = await response.json();
         return data.stats;
@@ -165,7 +165,7 @@ export const adminApi = {
      * Obtener listado de cotizaciones
      */
     async getCotizaciones() {
-        const response = await authFetch(`${BASE_URL}/tienda/api/cotizaciones/`);
+        const response = await authFetch(`${BASE_URL}/admin/cotizaciones/`);
         if (!response.ok) throw new Error('Error al cargar cotizaciones');
         return response.json();
     },
@@ -174,7 +174,7 @@ export const adminApi = {
      * Obtener detalle de una cotización específica
      */
     async getCotizacionDetalle(id) {
-        const response = await authFetch(`${BASE_URL}/tienda/api/cotizaciones/${id}/`);
+        const response = await authFetch(`${BASE_URL}/admin/cotizaciones/${id}/`);
         if (!response.ok) throw new Error('Error al cargar detalle');
         return response.json();
     },
@@ -183,7 +183,7 @@ export const adminApi = {
      * Reenviar una cotización
      */
     async reenviarCotizacion(id) {
-        const response = await authFetch(`${BASE_URL}/tienda/api/cotizacion/${id}/reenviar/`, {
+        const response = await authFetch(`${BASE_URL}/admin/cotizacion/${id}/reenviar/`, {
             method: 'POST'
         });
         const data = await response.json();
@@ -195,7 +195,7 @@ export const adminApi = {
      * Cambiar estado de una cotización
      */
     async cambiarEstadoCotizacion(id, estado) {
-        const response = await authFetch(`${BASE_URL}/tienda/api/cotizacion/${id}/cambiar-estado/`, {
+        const response = await authFetch(`${BASE_URL}/admin/cotizacion/${id}/cambiar-estado/`, {
             method: 'POST',
             body: JSON.stringify({ estado })
         });
@@ -208,7 +208,7 @@ export const adminApi = {
      * Obtener lista de productos (admin)
      */
     async getProductos() {
-        const response = await authFetch(`${BASE_URL}/tienda/api/productos-admin/`);
+        const response = await authFetch(`${BASE_URL}/admin/productos-admin/`);
         if (!response.ok) throw new Error('Error al cargar productos');
         return response.json();
     },
@@ -219,7 +219,7 @@ export const adminApi = {
      */
     async crearProducto(productoData) {
         const response = await authFetch(
-            `${BASE_URL}/tienda/api/productos-admin/crear/`,
+            `${BASE_URL}/admin/productos-admin/crear/`,
             { method: 'POST', body: productoData },
             true // isFormData = true
         );
@@ -234,7 +234,7 @@ export const adminApi = {
      */
     async actualizarProducto(id, productoData) {
         const response = await authFetch(
-            `${BASE_URL}/tienda/api/productos-admin/${id}/`,
+            `${BASE_URL}/productos-admin/${id}/`,
             { method: 'PUT', body: productoData },
             true // isFormData = true
         );
@@ -249,7 +249,7 @@ export const adminApi = {
      */
     async buscarCotizacionesAdmin(params) {
         const queryString = new URLSearchParams(params).toString();
-        const response = await authFetch(`${BASE_URL}/tienda/api/admin/buscar-cotizacion/?${queryString}`);
+        const response = await authFetch(`${BASE_URL}/admin/buscar-cotizacion/?${queryString}`);
         if (!response.ok) {
             const error = await response.json();
             throw new Error(error.message || 'Error al buscar cotizaciones');
@@ -263,7 +263,7 @@ export const adminApi = {
      */
     async buscarCotizacionesPublicas(params) {
         const queryString = new URLSearchParams(params).toString();
-        const response = await fetch(`${BASE_URL}/tienda/api/buscar-cotizacion/?${queryString}`);
+        const response = await fetch(`${BASE_URL}/admin/buscar-cotizacion/?${queryString}`);
         if (!response.ok) {
             const error = await response.json();
             throw new Error(error.message || 'Error al buscar cotizaciones');
@@ -280,7 +280,7 @@ export const authService = {
      * Iniciar sesión
      */
     async login(username, password) {
-        const response = await fetch(`${BASE_URL}/tienda/api/auth/login/`, {
+        const response = await fetch(`${BASE_URL}/auth/login/`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username, password })
@@ -317,7 +317,7 @@ export const authService = {
         try {
             const refresh = getRefreshToken();
             if (refresh) {
-                await fetch(`${BASE_URL}/tienda/api/auth/logout/`, {
+                await fetch(`${BASE_URL}/auth/logout/`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ refresh })
@@ -369,7 +369,7 @@ export const authService = {
             const token = getAccessToken();
             if (!token) return false;
 
-            const response = await fetch(`${BASE_URL}/tienda/api/auth/verify/`, {
+            const response = await fetch(`${BASE_URL}/auth/verify/`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token })
@@ -385,7 +385,7 @@ export const authService = {
      * Obtener perfil del usuario
      */
     async getProfile() {
-        const response = await authFetch(`${BASE_URL}/tienda/api/auth/profile/`);
+        const response = await authFetch(`${BASE_URL}/auth/profile/`);
         if (!response.ok) throw new Error('Error al obtener perfil');
         return response.json();
     }

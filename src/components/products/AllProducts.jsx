@@ -8,8 +8,6 @@ const AllProducts = () => {
     const [loading, setLoading] = useState(true);
     const { 
         cartCode, 
-        isLoading: cartLoading, 
-        error: cartError,
         getOrCreateCartCode 
     } = useCartCode();
 
@@ -21,23 +19,26 @@ const AllProducts = () => {
         return () => clearTimeout(timer);
     }, []);
     
+    // ✅ SOLO generar código si no existe en localStorage
     useEffect(() => {
-        const initializeCart = async () => {
-            try {
-                const code = await getOrCreateCartCode();
-                console.log('✅ Código de carrito inicializado:', code);
-            } catch (error) {
-                console.error('❌ Error al inicializar carrito:', error);
-            }
-        };
-
-        initializeCart();
-    }, [getOrCreateCartCode]);
+        const existingCode = localStorage.getItem('cart_code');
+        
+        if (!existingCode) {
+            // Solo crear nuevo si no hay código guardado
+            getOrCreateCartCode().then(code => {
+                console.log('✅ Nuevo código de carrito:', code);
+            }).catch(error => {
+                console.error('❌ Error:', error);
+            });
+        } else {
+            console.log('✅ Usando código existente:', existingCode);
+        }
+    }, []); // ✅ SOLO se ejecuta al montar el componente
 
     return (
         <section className='section-all_products'>
             {loading && <PlaceHolderContainerProducts />}
-            {!loading && <ContainerProducts cartCode={cartCode} />}
+            {!loading && <ContainerProducts />}
         </section>
     );
 }

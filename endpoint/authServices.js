@@ -3,7 +3,7 @@
 import axios from 'axios';
 import { BASE_URL } from './api'; 
 
-const API_URL = `${BASE_URL}/tienda/api/auth`;
+const API_URL = `${BASE_URL}/auth`;
 
 // Crear instancia de axios
 const authApi = axios.create({

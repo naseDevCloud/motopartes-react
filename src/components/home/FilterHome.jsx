@@ -20,7 +20,7 @@ const FilterHome = () => {
   useEffect(() => {
     const loadMarcas = async () => {
       try {
-        const response = await fetch(`${BASE_URL}/tienda/opciones-filtros/`);
+        const response = await fetch(`${BASE_URL}/opciones-filtros/`);
         const data = await response.json();
         
         if (data.status === 'success' && data.data.marcas) {
@@ -46,7 +46,7 @@ const FilterHome = () => {
     const loadModelos = async () => {
       setLoadingModelos(true);
       try {
-        const response = await fetch(`${BASE_URL}/tienda/opciones-filtros/`);
+        const response = await fetch(`${BASE_URL}/opciones-filtros/`);
         const data = await response.json();
         
         if (data.status === 'success' && data.data.modelos_por_marca) {

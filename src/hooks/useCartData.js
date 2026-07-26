@@ -1,5 +1,4 @@
-// hooks/useCartData.js
-
+// hooks/useCartData.js - MANTENER COMO ESTABA
 import { useState, useEffect, useCallback } from "react";
 import api from "../../endpoint/api";
 import { useCheckout } from "../contexts/CheckoutContext";
@@ -13,7 +12,7 @@ const useCartData = () => {
   const [loading, setLoading] = useState(false);
   const [cartItem, setCartItem] = useState([]);
   const [cartTotal, setCartTotal] = useState(0);
-  const cart_code = localStorage.getItem('cart_code');
+  const cart_code = localStorage.getItem('cart_code');  // ✅ DEJAR COMO ESTABA
 
   const fetchCartData = useCallback(async () => {
     if (!cart_code || vesRate <= 0) {
@@ -22,12 +21,11 @@ const useCartData = () => {
     
     setLoading(true);
     try {
-      const response = await api.get(`tienda/get_cart?cart_code=${cart_code}`);
+      const response = await api.get(`/get_cart/?cart_code=${cart_code}`);  // ✅ URL CORRECTA
       const items = response.data.items;
       const totalUSD = response.data.sum_total;
       const totalVES = totalUSD * vesRate;
 
-      // ✅ Sanitizar items antes de guardar en estado/contexto
       const sanitizedItems = items.map(item => ({
           id: item.id,
           cantidad: item.cantidad,
@@ -65,14 +63,12 @@ const useCartData = () => {
     }
   }, [cart_code, vesRate, updateFullCart]);
 
-  // ✅ Cargar siempre que cambie cart_code o vesRate
   useEffect(() => {
     if (cart_code && vesRate > 0) {
       fetchCartData();
     }
-  }, [cart_code, vesRate]); // Se ejecuta cuando cambia el código o la tasa
+  }, [cart_code, vesRate]);
 
-  // ✅ Escuchar evento de producto ocultado
   useEffect(() => {
     const handleProductoActualizado = (event) => {
       const { publicado } = event.detail || {};
