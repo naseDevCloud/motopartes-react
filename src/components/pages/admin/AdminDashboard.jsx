@@ -5,6 +5,7 @@ import AdminLayout from '../../admin/AdminLayout';
 import { useAdminDashboard } from '../../../hooks/useAdminDashboard';
 import { useCotizaciones } from '../../../hooks/useCotizaciones';
 import StatsGrid from '../../admin/StatsGrid';
+import { toast } from 'react-toastify';
 import SearchFilters from '../../admin/SearchFilters';
 import CotizacionesTable from '../../admin/CotizacionesTable';
 import CambiarEstadoModal from '../../admin/CambiarEstadoModal';

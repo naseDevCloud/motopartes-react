@@ -6,6 +6,7 @@ import AdminLayout from '../../admin/AdminLayout';
 import EstadoBadge from '../../admin/EstadoBadge';
 import DetalleSeccion from '../../admin/DetalleSeccion';
 import TablaItems from '../../admin/TablaItems';
+import { toast } from 'react-toastify';
 import CambiarEstadoModal from '../../admin/CambiarEstadoModal';
 import { FormatDate } from '../../../hooks/FormatDate';
 import { adminApi } from '../../../../endpoint/adminApi';
@@ -55,9 +56,9 @@ const CotizacionesPage = () => {
         if (!confirm('¿Reenviar esta cotización?')) return;
         try {
             await adminApi.reenviarCotizacion(id);
-            alert('Cotización reenviada');
+            toast.success('Cotización reenviada');
         } catch (err) {
-            alert('Error: ' + err.message);
+            toast.error('Error: ' + err.message);
         }
     };
 
@@ -73,7 +74,7 @@ const CotizacionesPage = () => {
             // Refrescar resultados
             buscarCotizaciones({ preventDefault: () => {} });
         } catch (err) {
-            alert('Error: ' + err.message);
+            toast.alert('Error: ' + err.message);
         }
     };
 

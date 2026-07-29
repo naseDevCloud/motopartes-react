@@ -153,7 +153,19 @@ const ItemCart = ({item, setCartTotal, cartItem, setCartItem, updateCartCount}) 
                     </div>
                     <div className='container-info_item'>
                         <h5>{item.producto.nombre_producto}</h5>
-                        <span>{item.producto.precio_formateado}</span>
+                        {/* ✅ Mostrar si tiene descuento */}
+                        {item.producto.tiene_descuento ? (
+                            <div className="precios-carrito">
+                                <span className="precio-original-carrito">
+                                    ${parseFloat(item.producto.precio_producto).toFixed(2)}
+                                </span>
+                                <span className="precio-oferta-carrito">
+                                    ${parseFloat(item.producto.precio_actual).toFixed(2)}
+                                </span>
+                            </div>
+                        ) : (
+                            <span>{item.producto.precio_formateado}</span>
+                        )}
                     </div>
                 </td>
                 <td className='cell-quantity'>

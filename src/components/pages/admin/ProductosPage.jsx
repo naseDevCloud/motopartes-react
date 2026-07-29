@@ -6,6 +6,8 @@ import ProductoCard from '../../admin/ProductoCard';
 import { useProductos } from '../../../hooks/useProductos';
 import Spinner from '../../ui/Spinner';
 import { toast } from 'react-toastify';
+import { BASE_URL } from '../../../../endpoint/api';
+
 
 const ProductosPage = () => {
     const { productos, loading, error, cargarProductos, crearProducto, actualizarProducto } = useProductos();
@@ -28,8 +30,8 @@ const ProductosPage = () => {
     const cargarCategoriasYMotos = async () => {
         try {
             const [catRes, motoRes] = await Promise.all([
-                fetch('http://localhost:8000/tienda/categorias/'),
-                fetch('http://localhost:8000/tienda/motos/')
+                fetch(`${BASE_URL}/categorias/`),
+                fetch(`${BASE_URL}/motos/`)
             ]);
             const catData = await catRes.json();
             const motoData = await motoRes.json();
@@ -72,13 +74,15 @@ const ProductosPage = () => {
         setSaving(false);
 
         if (result.success) {
-            alert(editingProducto ? 'Producto actualizado' : 'Producto creado');
+            // ✅ Cambiar alert por toast
+            toast.success(editingProducto ? '✅ Producto actualizado exitosamente' : '🎉 Producto creado exitosamente',{ autoClose: 3000 });
             setShowForm(false);
             setEditingProducto(null);
-        } else {
-            toast.error('Error: ' + result.error);
+        }else {
+            // ✅ Cambiar alert por toast
+            toast.error(`❌ Error: ${result.error}`, { autoClose: 5000 });
         }
-    };
+        };
 
     const handleEdit = (producto) => {
         setEditingProducto(producto);

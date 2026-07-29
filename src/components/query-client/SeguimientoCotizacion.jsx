@@ -33,7 +33,7 @@ const SeguimientoCotizacion = () => {
       params.append(tipoBusqueda, valorBusqueda.trim());
       
       const response = await fetch(
-        `${BASE_URL}/tienda/api/buscar-cotizacion/?${params.toString()}`
+        `${BASE_URL}/buscar-cotizacion/?${params.toString()}`
       );
       
       const data = await response.json();
@@ -54,7 +54,7 @@ const SeguimientoCotizacion = () => {
         setLoading(true);
 
         try {
-            const response = await fetch(`${BASE_URL}/tienda/api/reenviar-cliente/`, {
+            const response = await fetch(`${BASE_URL}/reenviar-cliente/`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ referencia, telefono })

@@ -46,25 +46,27 @@ const Resumen = ({setNumCartItems}) => {
     };
 
     try {
-      const response = await api.post('/checkout/', {
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = await response.json();
-      if (response.ok) {
-        setRespuesta(data);
-        setNumCartItems(0);
-        clearCheckoutData();
-      } else {
-        alert(data?.error || 'Error al procesar la cotización');
-      }
+      const response = await api.post('/checkout/', payload);
+      const data = response.data;  // ← axios ya parsea el JSON
+      
+      // ✅ Éxito: mostrar confirmación
+      setRespuesta(data);
+      setNumCartItems(0);
+      clearCheckoutData();
+      
     } catch (error) {
-      alert('Error de conexión con el servidor');
+      // ✅ Si el servidor respondió con error (4xx, 5xx)
+      if (error.response && error.response.data) {
+        alert(error.response.data.error || 'Error al procesar la cotización');
+      } else {
+        // ✅ Si hay warning en la respuesta pero fue exitosa
+        alert('Error de conexión. Intenta de nuevo.');
+      }
       console.error(error);
     } finally {
       setEnviando(false);
     }
-  };
+};
 
   const onChangeCaptcha = (value) => {
     setCaptchaToken(value);
@@ -77,6 +79,8 @@ const Resumen = ({setNumCartItems}) => {
           <h2>¡Cotización enviada!</h2>
           <p>Referencia: <strong>{respuesta.referencia}</strong></p>
           <p>{respuesta.mensaje}</p>
+
+          <p><strong>¿No te llego el mensaje de Whatsapp?</strong> Haz click en boton!</p>
           <button className='link-ws'>
             <a href={respuesta.whatsapp_link} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
               Ir a WhatsApp
@@ -101,7 +105,7 @@ const Resumen = ({setNumCartItems}) => {
               <h3>Productos</h3>
               {cartData.items.map((item, idx) => (
                   <div className='div-product_detail' key={idx}>
-                    <p className='detail-product_text'><span className='quantity-text'>{item.cantidad}</span> x {item.producto?.nombre_producto || 'Producto'}  <span className='price-text'>${item.producto?.precio_producto}</span></p>
+                    <p className='detail-product_text'><span className='quantity-text'>{item.cantidad}</span> x {item.producto?.nombre_producto || 'Producto'}  <span className='price-text'>${item.producto?.precio_actual}</span></p>
                   </div>  
               ))}
             </div>

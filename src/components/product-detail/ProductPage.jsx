@@ -96,14 +96,33 @@ const ProductPage = ({setNumCartItems}) => {
             <div className="content-product_detail">
                 <span className="category-product">{`${product.categoria_nombre}`}</span>
                 <h3 className="title-product">{product.nombre_producto}</h3>
-                <p className="details-product">
+
+                {motosNombres ?<p className="details-product">
                     Motos compatibles con el repuesto: <br /> 
                     <span className="product-motocompa">{motosNombres}</span>
-                </p>
+                </p>:(
+                    <span hidden={true}></span>
+                )}
+                
             </div>
 
             <div className="container-add">
-                <span className="price-product">{`Precio: ${product.precio_formateado}`}</span>
+                {/* ✅ Precios con descuento */}
+                {product.tiene_descuento ? (
+                    <div className="precios-detalle">
+                        <span className="price-original-detalle">
+                           USD ${parseFloat(product.precio_producto).toFixed(2)}
+                        </span>
+                        <span className="price-oferta-detalle">
+                           Precio: USD ${parseFloat(product.precio_actual).toFixed(2)}
+                        </span>
+                        <span className="ahorro-detalle">
+                            Ahorras ${parseFloat(product.ahorro).toFixed(2)} ({product.porcentaje_descuento}% OFF)
+                        </span>
+                    </div>
+                ) : (
+                    <span className="price-product">{`Precio: ${product.precio_formateado}`}</span>
+                )}
                 <div className="button-add">
                     <input 
                         type='number' 
@@ -120,21 +139,23 @@ const ProductPage = ({setNumCartItems}) => {
                 </div>
             </div>
 
-            <div className="container-product primary">
-                <h3 className="title-related_product">Otros productos de la misma categoría.</h3>
-                {!!relatedCategory.length
-                    ? <RelatedProducts classDiv={'productos-relacionados categoria'} products={relatedCategory}/>
-                    : <PlaceHolderRelated/> 
-                }
-            </div>
+            {!!relatedCategory.length?(
+                <div className="container-product primary">
+                    <h3 className="title-related_product">Otros productos de la misma categoría.</h3>
+                    <RelatedProducts classDiv={'productos-relacionados categoria'} products={relatedCategory}/>
+                </div>
 
-            <div className="container-product secundary">
-                <h3 className="title-related_product">Otros productos compatibles con tu moto.</h3>
-                {!!relatedMoto.length
-                    ? <RelatedProducts classDiv={'otros-productos moto'} products={relatedMoto}/>
-                    : <PlaceHolderRelated/>
-                }
-            </div>
+            ):(
+            <div style={{visibility:'hidden', display:'none'}}></div>)}
+
+            {!!relatedMoto.length?(
+                <div className="container-product secundary">
+                    <h3 className="title-related_product">Otros productos compatibles con tu moto.</h3>
+                    <RelatedProducts classDiv={'otros-productos moto'} products={relatedMoto}/>
+                </div>):(
+                    <div style={{visibility:'hidden', display:'none'}}></div>)}
+
+            
         </section>
     )
 }

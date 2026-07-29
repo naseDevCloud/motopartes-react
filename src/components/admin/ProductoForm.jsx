@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FaSave, FaTimes, FaImage } from 'react-icons/fa';
 
-import { BASE_URL } from '../../../endpoint/api';
+import { URL_IMG } from '../../../endpoint/api';
 
 /**
  * Formulario reutilizable para crear/editar productos
@@ -18,6 +18,8 @@ const ProductoForm = ({
         nombre_producto: '',
         categoria_producto: '',
         precio_producto: '',
+        precio_descuento: '',
+        activar_descuento: false,
         publicado_producto: true,
         moto_compatible_producto: [],
         image_producto: null
@@ -26,17 +28,45 @@ const ProductoForm = ({
 
     useEffect(() => {
         if (producto) {
+            // ✅ Extraer ID de categoría correctamente
+            const categoriaId = typeof producto.categoria_producto === 'object' 
+                ? producto.categoria_producto?.id || producto.categoria_id || ''
+                : producto.categoria_producto || producto.categoria_id || '';
+
+            // ✅ Extraer IDs de motos correctamente
+            const motosIds = producto.moto_compatible_producto 
+                ? (Array.isArray(producto.moto_compatible_producto) 
+                    ? producto.moto_compatible_producto.map(m => typeof m === 'object' ? m.id : m)
+                    : [])
+                : (producto.motos_ids || []);
+
             setFormData({
                 nombre_producto: producto.nombre_producto || '',
-                categoria_producto: producto.categoria_producto || '',
+                categoria_producto: categoriaId,
                 precio_producto: producto.precio_producto || '',
+                precio_descuento: producto.precio_descuento || '',
+                activar_descuento: producto.activar_descuento || false,
                 publicado_producto: producto.publicado_producto ?? true,
-                moto_compatible_producto: producto.moto_compatible_producto || [],
+                moto_compatible_producto: motosIds,
                 image_producto: null
             });
+
             if (producto.image_producto) {
                 setPreviewImage(producto.image_producto);
             }
+        } else {
+            // Resetear formulario para nuevo producto
+            setFormData({
+                nombre_producto: '',
+                categoria_producto: '',
+                precio_producto: '',
+                precio_descuento: '',
+                activar_descuento: false,
+                publicado_producto: true,
+                moto_compatible_producto: [],
+                image_producto: null
+            });
+            setPreviewImage(null);
         }
     }, [producto]);
 
@@ -65,14 +95,33 @@ const ProductoForm = ({
         });
     };
 
+    // ✅ Validación: el precio de descuento debe ser menor al precio original
+    const isDescuentoValido = () => {
+        if (!formData.activar_descuento) return true;
+        if (!formData.precio_descuento || !formData.precio_producto) return true;
+        return parseFloat(formData.precio_descuento) < parseFloat(formData.precio_producto);
+    };
+
     const handleSubmit = (e) => {
         e.preventDefault();
+        
+        // Validar descuento
+        if (!isDescuentoValido()) {
+            alert('El precio de oferta debe ser menor al precio original');
+            return;
+        }
         
         const data = new FormData();
         data.append('nombre_producto', formData.nombre_producto);
         data.append('categoria_producto', formData.categoria_producto);
         data.append('precio_producto', formData.precio_producto);
         data.append('publicado_producto', formData.publicado_producto);
+        
+        // ✅ Campos de descuento
+        data.append('activar_descuento', formData.activar_descuento);
+        if (formData.activar_descuento && formData.precio_descuento) {
+            data.append('precio_descuento', formData.precio_descuento);
+        }
         
         formData.moto_compatible_producto.forEach(motoId => {
             data.append('moto_compatible_producto', motoId);
@@ -121,7 +170,7 @@ const ProductoForm = ({
                     </select>
                 </div>
 
-                {/* Precio */}
+                {/* Precio Original */}
                 <div className="form-group">
                     <label htmlFor="precio_producto">Precio USD *</label>
                     <input
@@ -137,6 +186,49 @@ const ProductoForm = ({
                     />
                 </div>
 
+                {/* ✅ Activar Descuento */}
+                <div className="form-group checkbox-group">
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="activar_descuento"
+                            checked={formData.activar_descuento}
+                            onChange={handleChange}
+                        />
+                        <span>🏷️ Activar precio de oferta</span>
+                    </label>
+                </div>
+
+                {/* ✅ Precio de Oferta */}
+                {formData.activar_descuento && (
+                    <div className="form-group">
+                        <label htmlFor="precio_descuento">Precio de Oferta USD *</label>
+                        <input
+                            type="number"
+                            id="precio_descuento"
+                            name="precio_descuento"
+                            value={formData.precio_descuento}
+                            onChange={handleChange}
+                            required={formData.activar_descuento}
+                            min="0"
+                            step="0.01"
+                            placeholder="Debe ser menor al precio original"
+                            className={!isDescuentoValido() ? 'input-error' : ''}
+                        />
+                        {!isDescuentoValido() && (
+                            <small style={{ color: '#e74c3c', display: 'block', marginTop: '4px' }}>
+                                ⚠️ El precio de oferta debe ser menor al precio original (${formData.precio_producto})
+                            </small>
+                        )}
+                        {isDescuentoValido() && formData.precio_descuento && formData.precio_producto && (
+                            <small style={{ color: '#27ae60', display: 'block', marginTop: '4px' }}>
+                                ✅ Ahorro: ${(parseFloat(formData.precio_producto) - parseFloat(formData.precio_descuento)).toFixed(2)} 
+                                ({Math.round((1 - parseFloat(formData.precio_descuento) / parseFloat(formData.precio_producto)) * 100)}% OFF)
+                            </small>
+                        )}
+                    </div>
+                )}
+
                 {/* Imagen */}
                 <div className="form-group">
                     <label htmlFor="image_producto">Imagen</label>
@@ -150,7 +242,7 @@ const ProductoForm = ({
                         />
                         <label htmlFor="image_producto" className="image-label">
                             {previewImage ? (
-                                <img src={`${BASE_URL}${previewImage}`} alt="Preview" className="image-preview" />
+                                <img src={`${URL_IMG}${previewImage}`} alt="Preview" className="image-preview" />
 
                                 
                             ) : (

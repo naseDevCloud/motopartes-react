@@ -49,7 +49,7 @@ const SummaryBox = ({ cartTotal, bcv }) => {
 
             let storeOpen = false;
 
-            if (day >= 1 && day <= 5) { // Lunes a Viernes
+            if (day >= 0 && day <= 5) { // Lunes a Viernes
                 storeOpen = currentTimeInMinutes >= weekdayOpen && currentTimeInMinutes < weekdayClose;
             } else if (day === 6) { // Sábado
                 storeOpen = currentTimeInMinutes >= saturdayOpen && currentTimeInMinutes < saturdayClose;

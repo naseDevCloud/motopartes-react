@@ -278,7 +278,7 @@
     }
 
     .content-ubi::before{
-        animation-range: entry 30% contain 50%;
+        animation-range: entry 37.5% contain 40%;
     }
 
     .flex-content_ubi{
@@ -308,7 +308,7 @@
 
     .horario-descripcion_ubi{
         width: 100%;
-
+        height: 380px;
         gap: 1em;
     }
 

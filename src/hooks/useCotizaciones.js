@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from 'react';
 import {adminApi} from '../../endpoint/adminApi';
+import { toast } from 'react-toastify';
 
 /**
  * Hook para manejar operaciones con cotizaciones
@@ -28,7 +29,7 @@ export const useCotizaciones = (onSuccess) => {
             setExpandedId(id);
         } catch (err) {
             console.error('Error cargando detalle:', err);
-            alert('Error al cargar el detalle de la cotización');
+            toast.error('Error al cargar el detalle de la cotización');
         } finally {
             setLoadingDetalle(false);
         }
@@ -42,10 +43,10 @@ export const useCotizaciones = (onSuccess) => {
         
         try {
             const data = await adminApi.reenviarCotizacion(id);
-            alert(data.message);
+            toast.succes(data.message);
             if (onSuccess) onSuccess();
         } catch (err) {
-            alert('Error: ' + err.message);
+            toast.error('Error: ' + err.message);
         }
     }, [onSuccess]);
 
@@ -55,7 +56,7 @@ export const useCotizaciones = (onSuccess) => {
     const cambiarEstado = useCallback(async (id, nuevoEstado) => {
         try {
             const data = await adminApi.cambiarEstadoCotizacion(id, nuevoEstado);
-            alert(data.message);
+            toast.success(data.message);
             
             // Actualizar detalle si está abierto
             if (expandedId === id) {
@@ -66,7 +67,7 @@ export const useCotizaciones = (onSuccess) => {
             if (onSuccess) onSuccess();
             return true;
         } catch (err) {
-            alert('Error: ' + err.message);
+            toast.error('Error: ' + err.message);
             return false;
         }
     }, [expandedId, onSuccess]);

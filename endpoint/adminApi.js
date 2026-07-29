@@ -234,7 +234,7 @@ export const adminApi = {
      */
     async actualizarProducto(id, productoData) {
         const response = await authFetch(
-            `${BASE_URL}/productos-admin/${id}/`,
+            `${BASE_URL}/admin/productos-admin/${id}/`,
             { method: 'PUT', body: productoData },
             true // isFormData = true
         );

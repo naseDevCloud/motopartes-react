@@ -1157,6 +1157,7 @@
     height: 180px;
     overflow: hidden;
     background: rgba(0, 0, 0, 0.2);
+    position: relative;
 }
 
 .producto-imagen img {
@@ -1173,6 +1174,19 @@
     justify-content: center;
     color: var(--fontcolor);
     opacity: 0.5;
+}
+
+.badge-descuento-admin{
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #e74c3c;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 2;
 }
 
 .producto-info {
@@ -1195,12 +1209,25 @@
 .producto-categoria {
     font-size: 0.8rem;
     opacity: 0.7;
+    font-weight: 600;
 }
 
-.producto-precio {
+.producto-precio,.precio-oferta-admin {
     font-weight: 700;
     font-size: 1.1rem;
     color: var(--stepbg);
+}
+
+.producto-precios-admin{
+    width: 60%;
+    display: flex;
+    justify-content: right;
+    gap: .5em;
+}
+.precio-original-admin{
+    opacity: 0.7;
+    font-weight: 600;
+    text-decoration: line-through;
 }
 
 .producto-estado {

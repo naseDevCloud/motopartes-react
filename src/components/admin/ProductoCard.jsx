@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaEdit, FaEye, FaEyeSlash } from 'react-icons/fa';
 import EstadoBadge from './EstadoBadge';
-import { BASE_URL } from '../../../endpoint/api';
+import { URL_IMG } from '../../../endpoint/api';
 
 /**
  * Tarjeta de producto para la vista de administración
@@ -11,10 +11,14 @@ const ProductoCard = ({ producto, onEdit, onTogglePublicado }) => {
         <div className={`producto-card ${!producto.publicado_producto ? 'no-publicado' : ''}`}>
             <div className="producto-imagen">
                 {producto.image_producto ? (
-                    <img src={`${BASE_URL}${producto.image_producto}`} alt={producto.nombre_producto} />
+                    <img src={`${URL_IMG}${producto.image_producto}`} alt={producto.nombre_producto} />
                 ) : (
                     <div className="no-imagen">Sin imagen</div>
                 )}
+
+                {producto.activar_descuento && producto.precio_descuento ?(
+                    <span className="badge-descuento-admin">-{producto.porcentaje_descuento}%</span>):
+                    <span className="badge-descuento-admin" style={{visibility:'hidden', display:'none'}}></span>}
             </div>
             
             <div className="producto-info">
@@ -24,9 +28,23 @@ const ProductoCard = ({ producto, onEdit, onTogglePublicado }) => {
                     <span className="producto-categoria">
                         {producto.categoria_nombre || `Cat. ${producto.categoria_producto}`}
                     </span>
-                    <span className="producto-precio">
-                        ${producto.precio_producto}
-                    </span>
+                    <div className="producto-precios-admin">
+                        {producto.activar_descuento && producto.precio_descuento ? (
+                            <>
+                                <span className="precio-original-admin">
+                                    ${parseFloat(producto.precio_producto).toFixed(2)}
+                                </span>
+                                <span className="precio-oferta-admin">
+                                    ${parseFloat(producto.precio_descuento).toFixed(2)}
+                                </span>
+                                
+                            </>
+                        ) : (
+                            <span className="producto-precio">
+                                ${parseFloat(producto.precio_producto).toFixed(2)}
+                            </span>
+                        )}
+                    </div>
                 </div>
                 
                 <div className="producto-estado">
