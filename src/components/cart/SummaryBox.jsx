@@ -1,66 +1,19 @@
 import { MdSecurity } from "react-icons/md";
 import { TbTruckDelivery } from "react-icons/tb";
-import { Link, useNavigate } from 'react-router-dom'
-import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useStoreSchedule } from '../../hooks/useStoreSchedule';
 
 const SummaryBox = ({ cartTotal, bcv }) => {
-    const totalUsd = (cartTotal).toFixed(2)
-    const totalBcv = (cartTotal * bcv).toFixed(2)
+    const totalUsd = (cartTotal).toFixed(2);
+    const totalBcv = (cartTotal * bcv).toFixed(2);
     const navigate = useNavigate();
-    const [isOpen, setIsOpen] = useState(false);
-    const [currentTime, setCurrentTime] = useState(new Date());
+    const { isOpen, currentStatus, loading } = useStoreSchedule();
 
-    // Verificar si la tienda está abierta según horario de Venezuela
-    useEffect(() => {
-        
-
-        // Verificar inmediatamente
-        checkStoreHours();
-
-        // Actualizar cada minuto
-        const interval = setInterval(checkStoreHours, 60000);
-
-        return () => clearInterval(interval);
-    }, []);
-
-
-    // Formatear la hora actual de Venezuela
-    const formattedTime = currentTime.toLocaleTimeString('es-VE', {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: 'America/Caracas'
-    });
-
-    const checkStoreHours = () => {
-            // Obtener la hora actual de Venezuela (UTC-4)
-            const now = new Date();
-            const venezuelaTime = new Date(now.toLocaleString("en-US", { timeZone: "America/Caracas" }));
-            
-            const day = venezuelaTime.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
-            const hours = venezuelaTime.getHours();
-            const minutes = venezuelaTime.getMinutes();
-            const currentTimeInMinutes = hours * 60 + minutes;
-
-            // Definir horarios de atención
-            const weekdayOpen = 8 * 60; // 8:00 AM en minutos
-            const weekdayClose = 18 * 60; // 6:00 PM en minutos
-            const saturdayOpen = 8 * 60; // 8:00 AM en minutos
-            const saturdayClose = 14 * 60; // 2:00 PM en minutos
-
-            let storeOpen = false;
-
-            if (day >= 0 && day <= 5) { // Lunes a Viernes
-                storeOpen = currentTimeInMinutes >= weekdayOpen && currentTimeInMinutes < weekdayClose;
-            } else if (day === 6) { // Sábado
-                storeOpen = currentTimeInMinutes >= saturdayOpen && currentTimeInMinutes < saturdayClose;
-            }
-            // Domingo (day === 0) permanece cerrado
-
-            setIsOpen(storeOpen);
-            setCurrentTime(venezuelaTime);
-        };
-
-    
+    if (loading) {
+        return( <div className='summary-box'>
+                <div className="content-summary">Cargando...</div>
+            </div>);
+    }
 
     return (
         <div className='summary-box'>
@@ -79,7 +32,20 @@ const SummaryBox = ({ cartTotal, bcv }) => {
                     <p>Total:</p><span>Bs. {totalBcv}</span>
                 </div>
 
-
+                {/* Estado de la tienda */}
+                <div className={`store-status ${isOpen ? 'open' : 'closed'}`}>
+                    <p className="store-message">
+                        {isOpen 
+                            ? `✅ Tienda abierta - Cierra a las ${currentStatus?.closing_time || ''}`
+                            : `⏰ ${currentStatus?.reason || 'Tienda cerrada'}`
+                        }
+                    </p>
+                    {!isOpen && currentStatus?.next_opening && (
+                        <p className="next-opening">
+                            Próxima apertura: {currentStatus.next_opening.day_name}
+                        </p>
+                    )}
+                </div>
 
                 <button 
                     type="submit" 
@@ -103,7 +69,7 @@ const SummaryBox = ({ cartTotal, bcv }) => {
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default SummaryBox
+export default SummaryBox;

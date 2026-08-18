@@ -4,7 +4,7 @@ import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { 
     FaChartBar, FaBox, FaEdit, FaCog, FaSignOutAlt, 
-    FaChevronLeft, FaChevronRight, FaBars, FaTimes 
+    FaChevronLeft, FaChevronRight, FaBars, FaTimes,FaClock 
 } from 'react-icons/fa';
 
 import { authService } from '../../../endpoint/authServices';
@@ -13,6 +13,7 @@ const ICON_MAP = {
     FaChartBar: FaChartBar,
     FaBox: FaBox,
     FaEdit: FaEdit,
+    FaClock : FaClock,
     FaCog: FaCog,
 };
 
@@ -41,6 +42,7 @@ const AdminSidebar = ({
         if (path === '/admin') return 'dashboard';
         if (path.includes('/admin/cotizaciones')) return 'cotizaciones';
         if (path.includes('/admin/productos')) return 'productos';
+        if (path.includes('/admin/horarios')) return 'horarios';
         if (path.includes('/admin/configuracion')) return 'configuracion';
         return 'dashboard';
     };
@@ -52,6 +54,7 @@ const AdminSidebar = ({
         { id: 'dashboard', label: 'Dashboard', icon: 'FaChartBar', route: '/admin/panel-admin-main/' },
         { id: 'cotizaciones', label: 'Cotizaciones', icon: 'FaBox', route: '/admin/cotizaciones' },
         { id: 'productos', label: 'Productos', icon: 'FaEdit', route: '/admin/productos' },
+        { id: 'horarios', label: 'Horarios', icon: 'FaClock', route: '/admin/horarios' },
         { id: 'configuracion', label: 'Configuración', icon: 'FaCog', route: '/admin/configuracion' },
     ];
 

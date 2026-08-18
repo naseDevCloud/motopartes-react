@@ -269,8 +269,35 @@ export const adminApi = {
             throw new Error(error.message || 'Error al buscar cotizaciones');
         }
         return response.json();
+    },
+    async getStoreSchedule() {
+        const response = await authFetch(`${BASE_URL}/admin/schedule/`);
+        if (!response.ok) throw new Error('Error al cargar horarios');
+        return response.json();
+    },
+
+    /**
+     * Actualizar horario de un día específico
+     */
+    async updateStoreSchedule(scheduleId, scheduleData) {
+        const response = await authFetch(`${BASE_URL}/admin/schedule/${scheduleId}/`, {
+            method: 'PUT',
+            body: JSON.stringify(scheduleData)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al actualizar horario');
+        return data;
+    },
+
+    /**
+     * Obtener horario público (sin autenticación)
+     */
+    async getPublicSchedule() {
+        const response = await fetch(`${BASE_URL}/public/schedule/`);
+        if (!response.ok) throw new Error('Error al cargar horario');
+        return response.json();
     }
-};
+    };
 
 /**
  * Servicio de autenticación

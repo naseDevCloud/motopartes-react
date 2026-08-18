@@ -15,9 +15,11 @@ import PrivateRoute from './components/admin/private-route/PrivateRoute';
 import LoginPage from './components/pages/admin/LoginPage';
 import SeguimientoCotizacion from './components/query-client/SeguimientoCotizacion';
 import AdminDashboard from './components/pages/admin/AdminDashboard';
+import StoreScheduleManager from './components/admin/StoreScheduleManager';
 import CotizacionesPage from './components/pages/admin/CotizacionesPage';
 import ProductosPage from './components/pages/admin/ProductosPage';
 import LpGarage from './components/pages/landing-page-garage/LpGarage.jsx';
+
 
 function App() {
 
@@ -74,6 +76,13 @@ function App() {
                       <CotizacionesPage />
                   </PrivateRoute>
               } />
+
+              <Route path="/admin/horarios" element={
+                <PrivateRoute>
+                    <StoreScheduleManager />
+                </PrivateRoute>
+              } />
+
               <Route path="/admin/productos" element={
                   <PrivateRoute>
                       <ProductosPage />
