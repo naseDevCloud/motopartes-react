@@ -1,12 +1,12 @@
 import React from 'react';
-import { FaEdit, FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaEdit, FaEye, FaEyeSlash, FaTrash } from 'react-icons/fa';
 import EstadoBadge from './EstadoBadge';
 import { URL_IMG } from '../../../endpoint/api';
 
 /**
  * Tarjeta de producto para la vista de administración
  */
-const ProductoCard = ({ producto, onEdit, onTogglePublicado }) => {
+const ProductoCard = ({ producto, onEdit, onTogglePublicado, onDelete}) => {
     return (
         <div className={`producto-card ${!producto.publicado_producto ? 'no-publicado' : ''}`}>
             <div className="producto-imagen">
@@ -23,7 +23,7 @@ const ProductoCard = ({ producto, onEdit, onTogglePublicado }) => {
             
             <div className="producto-info">
                 <h3>{producto.nombre_producto}</h3>
-                
+                <h5>{producto.codigo_producto}</h5>
                 <div className="producto-detalles">
                     <span className="producto-categoria">
                         {producto.categoria_nombre || `Cat. ${producto.categoria_producto}`}
@@ -75,6 +75,10 @@ const ProductoCard = ({ producto, onEdit, onTogglePublicado }) => {
                         {producto.publicado_producto ? <FaEyeSlash /> : <FaEye />}
                         {producto.publicado_producto ? 'Ocultar' : 'Publicar'}
                     </button>
+                    <button className="btn-accion btn-eliminar-producto" onClick={() => onDelete(producto)} title="Eliminar producto">
+                        <FaTrash /> Eliminar
+                    </button>
+
                 </div>
             </div>
         </div>

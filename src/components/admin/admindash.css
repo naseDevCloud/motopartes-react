@@ -514,6 +514,31 @@
     font-size: 1.2rem;
 }
 
+.detalle-header .detalle-actions{
+    display: flex;
+    gap: 8px;
+}
+
+.btn-copiar-mensaje {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    background: rgba(39, 174, 96, 0.2);
+    color: #27ae60;
+    border: 1px solid rgba(39, 174, 96, 0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-copiar-mensaje:hover {
+    background: #27ae60;
+    color: white;
+}
+
 .btn-cerrar {
     background: none;
     border: none;
@@ -628,6 +653,13 @@
     font-size: 1rem;
     height: 6vh;
     text-align: center;
+}
+
+.tabla-items .codigo_producto {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: #3498db;
+    font-size: 1rem;
 }
 
 .error-box {
@@ -1198,7 +1230,12 @@
     font-size: 1rem;
     color: var(--fontcolor);
 }
-
+.producto-info h5{
+    margin: 0 0 0.5em 0;
+    font-size: 0.95rem;
+    color: var(--fontcolor);
+    text-align: left;;
+}
 .producto-detalles {
     display: flex;
     justify-content: space-between;
@@ -1470,6 +1507,172 @@
     background: #3498db;
     color: white;
 }
+/* ========== CONFIGURACIÓN ========== */
+
+.config-section {
+    width: 100%;
+    background-color: var(--bgItem);
+    border-radius: 10px;
+    padding: 1.5em;
+    margin-bottom: 1.5em;
+}
+
+.config-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em;
+    padding-bottom: 0.8em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.config-section-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fontcolor);
+}
+
+.config-count {
+    background: var(--stepbg);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.config-add-row {
+    display: flex;
+    gap: 0.8em;
+    margin-bottom: 1em;
+    flex-wrap: wrap;
+}
+
+.config-add-row input,
+.config-add-row select {
+    flex: 1;
+    min-width: 150px;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    color: var(--fontcolor);
+    font-size: 0.9rem;
+}
+
+.config-add-row select option {
+    background: var(--bgprimary);
+    color: var(--fontcolor);
+}
+
+.marcas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.8em;
+}
+
+.marca-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8em 1em;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.marca-nombre {
+    font-weight: 600;
+    color: var(--fontcolor);
+}
+
+.btn-eliminar {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-eliminar:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* Limpieza de carritos */
+.limpieza-card {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 1.2em;
+    background: rgba(243, 156, 18, 0.08);
+    border: 1px solid rgba(243, 156, 18, 0.2);
+    border-radius: 8px;
+    flex-wrap: wrap;
+}
+
+.icon-warning {
+    font-size: 2rem;
+    color: #f39c12;
+}
+
+.limpieza-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.limpieza-info p {
+    margin: 0;
+    color: var(--fontcolor);
+}
+
+.limpieza-info strong {
+    color: #f39c12;
+}
+
+.limpieza-info small {
+    opacity: 0.6;
+}
+
+.btn-limpiar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.3s;
+}
+
+.btn-limpiar:hover {
+    opacity: 0.85;
+}
+
+.btn-limpiar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Botón eliminar producto */
+.btn-eliminar-producto {
+    flex: 1;
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+.btn-eliminar-producto:hover {
+    background: #e74c3c;
+    color: white;
+}
+
 
 /* Display de horario */
 .schedule-display {
@@ -1780,6 +1983,12 @@
         font-size: 0.7rem;
     }
 
+    .tabla-items .codigo_producto {
+    
+        
+        font-size: .75rem;
+    }
+    
     .detalle-acciones {
         flex-direction: column;
         gap: 0.5em;

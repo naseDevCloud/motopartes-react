@@ -9,65 +9,12 @@ const SummaryBox = ({ cartTotal, bcv }) => {
     const navigate = useNavigate();
     const { isOpen, currentStatus, loading } = useStoreSchedule();
 
-<<<<<<< Updated upstream
+
     if (loading) {
         return( <div className='summary-box'>
                 <div className="content-summary">Cargando...</div>
             </div>);
     }
-=======
-    // Verificar si la tienda está abierta según horario de Venezuela
-    useEffect(() => {
-        
-
-        // Verificar inmediatamente
-        checkStoreHours();
-
-        // Actualizar cada minuto
-        const interval = setInterval(checkStoreHours, 60000);
-
-        return () => clearInterval(interval);
-    }, []);
-
-
-    // Formatear la hora actual de Venezuela
-    const formattedTime = currentTime.toLocaleTimeString('es-VE', {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: 'America/Caracas'
-    });
-
-    const checkStoreHours = () => {
-            // Obtener la hora actual de Venezuela (UTC-4)
-            const now = new Date();
-            const venezuelaTime = new Date(now.toLocaleString("en-US", { timeZone: "America/Caracas" }));
-            
-            const day = venezuelaTime.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
-            const hours = venezuelaTime.getHours();
-            const minutes = venezuelaTime.getMinutes();
-            const currentTimeInMinutes = hours * 60 + minutes;
-
-            // Definir horarios de atención
-            const weekdayOpen = 8 * 60; // 8:00 AM en minutos
-            const weekdayClose = 18 * 60; // 6:00 PM en minutos
-            const saturdayOpen = 8 * 60; // 8:00 AM en minutos
-            const saturdayClose = 15 * 60; // 2:00 PM en minutos
-
-            let storeOpen = false;
-
-            if (day >= 0 && day <= 5) { // Lunes a Viernes
-                storeOpen = currentTimeInMinutes >= weekdayOpen && currentTimeInMinutes < weekdayClose;
-            } else if (day === 6) { // Sábado
-                storeOpen = currentTimeInMinutes >= saturdayOpen && currentTimeInMinutes < saturdayClose;
-            }
-            // Domingo (day === 0) permanece cerrado
-
-            setIsOpen(storeOpen);
-            setCurrentTime(venezuelaTime);
-        };
-
-    
->>>>>>> Stashed changes
 
     return (
         <div className='summary-box'>

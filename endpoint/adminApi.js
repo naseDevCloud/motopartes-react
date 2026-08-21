@@ -270,6 +270,74 @@ export const adminApi = {
         }
         return response.json();
     },
+
+        async getMarcas() {
+        const response = await authFetch(`${BASE_URL}/admin/marcas/`);
+        if (!response.ok) throw new Error('Error al cargar marcas');
+        return response.json();
+    },
+
+    async crearMarca(marca) {
+        const response = await authFetch(`${BASE_URL}/admin/marcas/crear/`, {
+            method: 'POST',
+            body: JSON.stringify({ marca })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al crear marca');
+        return data;
+    },
+
+    async eliminarMarca(marca) {
+        const response = await authFetch(`${BASE_URL}/admin/marcas/${encodeURIComponent(marca)}/eliminar/`, {
+            method: 'DELETE'
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al eliminar marca');
+        return data;
+    },
+
+    async crearModelo(marca, modelo, año) {
+        const response = await authFetch(`${BASE_URL}/admin/modelos/crear/`, {
+            method: 'POST',
+            body: JSON.stringify({ marca, modelo, año })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al crear modelo');
+        return data;
+    },
+
+    async eliminarModelo(motoId) {
+        const response = await authFetch(`${BASE_URL}/admin/modelos/${motoId}/eliminar/`, {
+            method: 'DELETE'
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al eliminar modelo');
+        return data;
+    },
+
+    async getCarritosAntiguos() {
+        const response = await authFetch(`${BASE_URL}/admin/carritos/limpiar/`);
+        if (!response.ok) throw new Error('Error al obtener carritos antiguos');
+        return response.json();
+    },
+
+    async limpiarCarritos() {
+        const response = await authFetch(`${BASE_URL}/admin/carritos/limpiar/`, {
+            method: 'DELETE'
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al limpiar carritos');
+        return data;
+    },
+
+    async eliminarProducto(id) {
+        const response = await authFetch(`${BASE_URL}/admin/productos/${id}/eliminar/`, {
+            method: 'DELETE'
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al eliminar producto');
+        return data;
+    },
     async getStoreSchedule() {
         const response = await authFetch(`${BASE_URL}/admin/schedule/`);
         if (!response.ok) throw new Error('Error al cargar horarios');

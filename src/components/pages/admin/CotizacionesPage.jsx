@@ -82,10 +82,23 @@ const CotizacionesPage = () => {
     const cotizacionExpandida = resultados?.cotizaciones?.find(c => c.id === expandedId);
 
     const columnasItems = [
-        { header: 'Producto', accessor: 'producto' },
-        { header: 'Cant.', accessor: 'cantidad', style: { textAlign: 'center', width: '60px' } },
         { 
-            header: 'Precio Unit.', 
+            header: 'Código', 
+            accessor: 'codigo_producto',
+            render: (value) => value ? (
+                <span className="codigo_producto" >
+                    {value}
+                </span>
+            ) : '—'
+        },
+        { 
+            header: 'Producto', 
+            accessor: 'producto',
+            render: (value) => <span style={{ fontWeight: '500' }}>{value}</span>
+        },
+        { header: 'Cant.', accessor: 'cantidad', style: { textAlign: 'center' } },
+        { 
+            header: 'Precio', 
             accessor: 'precio_unitario', 
             render: (v) => `$${v}`,
             style: { textAlign: 'right' }

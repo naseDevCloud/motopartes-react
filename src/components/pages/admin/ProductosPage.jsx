@@ -7,6 +7,7 @@ import { useProductos } from '../../../hooks/useProductos';
 import Spinner from '../../ui/Spinner';
 import { toast } from 'react-toastify';
 import { BASE_URL } from '../../../../endpoint/api';
+import { adminApi } from '../../../../endpoint/adminApi';
 
 
 const ProductosPage = () => {
@@ -47,7 +48,8 @@ const ProductosPage = () => {
         return productos.filter(producto => {
             // Filtro por texto (nombre)
             const matchBusqueda = !busqueda || 
-                producto.nombre_producto?.toLowerCase().includes(busqueda.toLowerCase());
+                producto.nombre_producto?.toLowerCase().includes(busqueda.toLowerCase()) || 
+                producto.codigo_producto?.toLowerCase().includes(busqueda.toLowerCase());
             
             // Filtro por categoría
             const matchCategoria = filtroCategoria === 'todas' || 
@@ -127,6 +129,19 @@ const ProductosPage = () => {
             toast.error(`Error al ${action} producto: ${err.message}`);
         }
     };
+
+    const handleDelete = async (producto) => {
+        if (!confirm(`¿Eliminar definitivamente "${producto.nombre_producto}"?\n\nEsta acción también lo eliminará de todos los carritos activos.`)) return;
+        
+        try {
+            await adminApi.eliminarProducto(producto.id);
+            toast.success(`✅ Producto "${producto.nombre_producto}" eliminado`);
+            cargarProductos();
+        } catch (err) {
+            toast.error(`❌ Error: ${err.message}`);
+    }
+    };
+
     const handleCloseForm = () => {
         setShowForm(false);
         setEditingProducto(null);
@@ -278,6 +293,7 @@ const ProductosPage = () => {
                                         producto={producto}
                                         onEdit={handleEdit}
                                         onTogglePublicado={handleTogglePublicado}
+                                        onDelete={handleDelete}
                                     />
                                 ))}
                             </div>
