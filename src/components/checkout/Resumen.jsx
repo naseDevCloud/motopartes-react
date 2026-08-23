@@ -8,8 +8,8 @@ import { useStepValidation } from '../../hooks/useStepValidation';
 import useVESPrice from '../../hooks/useVESPrice';
 import StepShop from '../ui/StepShop';
 import Spinner from '../ui/Spinner';
-import api from '../../../endpoint/api';
-import './resumen.css'; 
+import api from '../../services/api';
+import '../../styles/checkout/resumen.css'; 
 
 const Resumen = ({setNumCartItems}) => {
   // ✅ Validar que puede estar en este paso (requiere carrito + datos personales)

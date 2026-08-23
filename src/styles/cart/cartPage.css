@@ -1,0 +1,449 @@
+/* ============================================
+   CART PAGE - ESTILOS PRINCIPALES
+   ============================================ */
+
+.section-cart_shop {
+    width: 100%;
+    min-height: 88vh;
+    color: var(--fontcolor);
+    display: flex;
+    align-items: center;
+}
+
+/* ========== ALERTA CARRITO VACÍO ========== */
+.alert-cart_shop {
+    background-color: var(--bglphome);
+    width: 100%;
+    height: 35vh;
+    align-content: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.alert-cart_shop p {
+    font-size: var(--text-2xl);
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.alert-cart_shop svg {
+    font-size: var(--text-2xl);
+    transform: scale(1.8);
+}
+
+.alert-cart_shop .boton-not_cart {
+    background-color: var(--bgprimary);
+    color: var(--fontcolor);
+    transition: background-color var(--transition-base),
+                transform var(--transition-slow);
+}
+
+.alert-cart_shop .boton-not_cart:hover {
+    background-color: var(--bgItem);
+    transform: scale(1.1);
+}
+
+.boton-not_cart a {
+    color: inherit;
+}
+
+.boton-not_cart a:link {
+    color: var(--fontcolor);
+}
+
+/* ========== CONTENEDOR PRINCIPAL ========== */
+.content-cart_shop {
+    width: 100%;
+    height: 88vh;
+    padding: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr) 0.8fr;
+    grid-template-rows: 0.8fr repeat(2, 1.6fr) 0.6fr;
+}
+
+/* ========== MODAL DE HORARIO ========== */
+.section-cart_shop .modal-horario {
+    margin: 0 auto;
+    top: 30%;
+    width: 55%;
+    height: 40vh;
+    background-color: #747474;
+    outline: none;
+    border: 1px solid var(--fontcolor);
+    border-radius: var(--radius-sm);
+    z-index: var(--z-modal);
+}
+
+.section-cart_shop .modal-horario::backdrop {
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content_horario {
+    width: 100%;
+    height: 100%;
+    padding: var(--space-5);
+    gap: var(--space-1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #fff;
+}
+
+.modal-content_horario h3 {
+    font-size: var(--text-2xl);
+}
+
+.modal-content_horario p {
+    font-size: var(--text-lg);
+    text-align: left;
+}
+
+.modal-content_horario ul {
+    list-style: none;
+    margin-bottom: var(--space-6);
+}
+
+.modal-content_horario ul li {
+    text-align: left;
+    font-size: var(--text-base);
+}
+
+.btn-close-modal {
+    width: 25%;
+    margin: 0 auto;
+    transition: background-color var(--transition-base),
+                transform var(--transition-base),
+                border var(--transition-base);
+}
+
+.btn-close-modal:hover {
+    background-color: var(--stepbg);
+    transform: scale(1.08);
+    border: 1px solid var(--fontcolor);
+}
+
+/* ========== GRID LAYOUT ========== */
+.step_container {
+    grid-area: 1/1/2/4;
+}
+
+.cart-box {
+    grid-area: 2/1/4/3;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.summary-box {
+    grid-area: 2/3/4/4;
+    padding: var(--space-4);
+    align-content: center;
+}
+
+.text_cart {
+    width: 100%;
+    height: 10%;
+    padding: 0 var(--space-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+/* ========== TABLA DEL CARRITO ========== */
+.content-box_cart {
+    width: 100%;
+    height: 90%;
+    background-color: var(--bgItem);
+    border-radius: var(--radius-md);
+    padding: 0 var(--space-2) var(--space-2) var(--space-2);
+    overflow-y: scroll;
+}
+
+.table-box_cart {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    border-collapse: collapse;
+}
+
+.content-box_cart::-webkit-scrollbar {
+    background-color: transparent;
+}
+
+.content-box_cart::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 5px;
+}
+
+.table-box_cart thead {
+    width: 100%;
+    height: 15%;
+    margin: var(--space-2) 0;
+    position: sticky;
+    top: 0;
+    background-color: var(--bgItem);
+}
+
+.table-box_cart > thead,
+.table-box_cart > tbody {
+    width: 100%;
+}
+
+.description-row {
+    width: 100%;
+    height: 100%;
+    padding: var(--space-2) 0;
+}
+
+.table-box_cart tbody hr {
+    border: 1px solid rgba(151, 151, 151, 0.527);
+    border-radius: 5px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.table-box_cart tr th {
+    border-bottom: 2px solid var(--fontcolor);
+}
+
+.table-box_cart tr {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.table-box_cart tr th,
+.table-box_cart tr td {
+    width: 25%;
+    height: 100%;
+    align-content: center;
+}
+
+.table-box_cart tr td:first-child,
+.table-box_cart tr th:first-child {
+    text-align: left;
+    width: 35%;
+}
+
+/* ========== RESUMEN ========== */
+.content-summary {
+    width: 100%;
+    height: 50%;
+    padding: var(--space-2) var(--space-4) 0 var(--space-4);
+    background-color: var(--bgItem);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    overflow: hidden;
+}
+
+.row-info_summary {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.content-summary .button-check {
+    width: 50%;
+    height: 2.5em;
+    font-size: var(--text-sm);
+    margin: 0 auto;
+    padding: 0;
+    background-color: var(--bgprimary);
+    color: var(--fontcolor);
+    transition: all var(--transition-base);
+    overflow: hidden;
+}
+
+.content-summary .button-check:hover {
+    background-color: var(--stepbg);
+    border: 1px solid var(--bordercategoryd);
+}
+
+.content-summary .button-check a {
+    background-color: initial;
+    color: initial;
+    align-content: center;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.info-summary {
+    width: 100%;
+    height: 50%;
+    background-color: var(--bgItem);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+}
+
+.container-info_user {
+    width: 80%;
+    height: 40%;
+    background-color: var(--bgprimary);
+    box-shadow: 0 0 12px var(--fontcolor);
+    border-radius: var(--radius-md);
+    align-content: center;
+    padding: var(--space-1);
+    display: flex;
+    text-align: left;
+    align-items: center;
+}
+
+.container-info_user svg {
+    width: 20%;
+    height: 70%;
+}
+
+.container-info_user p {
+    height: 100%;
+    width: 80%;
+    font-size: var(--text-sm);
+    margin-left: var(--space-1);
+}
+
+.sangria.litle {
+    font-size: var(--text-base);
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL (hasta 40rem)
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .content-cart_shop {
+        grid-template-columns: 100%;
+        grid-template-rows: 100px repeat(2, minmax(100px, 250px)) 500px;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .section-cart_shop .modal-horario {
+        width: 90%;
+        height: 50vh;
+        top: 15%;
+    }
+
+    .modal-content_horario {
+        gap: var(--space-3);
+    }
+
+    .modal-content_horario h3 {
+        font-size: var(--text-xl);
+    }
+
+    .modal-content_horario p {
+        font-size: var(--text-base);
+    }
+
+    .modal-content_horario ul li {
+        font-size: var(--text-sm);
+    }
+
+    .btn-close-modal {
+        width: 38%;
+    }
+
+    .step_container {
+        grid-area: 1/1/2/2;
+    }
+
+    .cart-box {
+        grid-area: 2/1/4/2;
+    }
+
+    .summary-box {
+        grid-area: 4/1/6/2;
+    }
+
+    .table-box_cart {
+        font-size: var(--text-sm);
+    }
+
+    .table-box_cart tbody hr {
+        width: 85%;
+    }
+
+    .table-box_cart .description-row {
+        margin-bottom: var(--space-4);
+    }
+
+    .table-box_cart .description-row th:first-child {
+        display: block;
+        visibility: visible;
+        width: 100%;
+        font-size: var(--text-lg);
+    }
+
+    .table-box_cart .description-row th {
+        display: none;
+        visibility: hidden;
+    }
+
+    .table-box_cart tr td:first-child,
+    .table-box_cart tr th:first-child {
+        padding-left: 0;
+    }
+
+    .table-box_cart tr th,
+    .table-box_cart tr td {
+        width: auto;
+    }
+
+    .info-summary .container-info_user {
+        height: 45%;
+    }
+
+    .info-summary .container-info_user p {
+        font-size: var(--text-sm);
+        align-content: center;
+        margin-left: var(--space-4);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET (40.01rem a 64rem)
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .content-cart_shop {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto 1fr auto;
+        gap: var(--space-3);
+    }
+
+    .step_container {
+        grid-area: 1/1/2/3;
+    }
+
+    .cart-box {
+        grid-area: 2/1/3/2;
+    }
+
+    .summary-box {
+        grid-area: 2/2/3/3;
+    }
+
+    .section-cart_shop .modal-horario {
+        width: 70%;
+        height: 45vh;
+    }
+
+    .content-summary .button-check {
+        width: 70%;
+    }
+
+    .container-info_user {
+        width: 90%;
+    }
+}

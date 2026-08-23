@@ -1,6 +1,6 @@
-import './itemProduct.css'
+import '../../styles/products/itemProduct.css'
 import { Link } from 'react-router-dom'
-import { URL_IMG } from '../../../endpoint/api'
+import { URL_IMG } from '../../services/api'
 
 const ItemProduct = ({ product }) => {
     const tieneDescuento = product.tiene_descuento;

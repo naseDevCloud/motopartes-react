@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import api from '../../endpoint/api';
+import api from '../services/api';
 
 const generateRandomAlphanumeric = (length = 15) => {
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';

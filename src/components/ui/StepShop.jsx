@@ -1,4 +1,4 @@
-import './stepShop.css'
+import '../../styles/ui/stepShop.css'
 const StepShop = ({paso}) => {
   return (
     <div className='step_container'>

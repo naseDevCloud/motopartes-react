@@ -1,0 +1,195 @@
+/* ============================================
+   ITEM CART - FILA DE PRODUCTO EN CARRITO
+   ============================================ */
+
+.table-box_cart tbody .row-item {
+    width: 100%;
+    height: 10vh;
+    margin: var(--space-4) 0;
+}
+
+.row-item > .cell-flex {
+    display: flex !important;
+    flex-direction: row;
+    gap: var(--space-4);
+}
+
+.container-img_item {
+    background-color: var(--producto-imagen-bg);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    height: 100%;
+    width: 30%;
+}
+
+.container-img_item img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1/1;
+    object-fit: contain;
+}
+
+.container-info_item {
+    width: 70%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.container-info_item h5 {
+    font-size: var(--text-base);
+    width: 100%;
+    height: 70%;
+    overflow: hidden;
+    font-weight: var(--font-weight-normal);
+}
+
+.container-info_item span {
+    font-weight: var(--font-weight-bold);
+    color: rgb(255, 255, 255);
+}
+
+/* Input de cantidad */
+tbody .row-item .cell-quantity .input-value {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-base);
+    text-align: center;
+    outline: none;
+    border: .5px solid var(--fontcolor);
+    background-color: var(--bgprimary);
+    color: var(--fontcolor);
+}
+
+tbody .row-item .cell-quantity .input-value:hover {
+    border: 0.5px solid whitesmoke;
+}
+
+/* Botones de acción */
+.row-item .cell-action {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    align-items: center;
+}
+
+.row-item .cell-action .option-action {
+    width: 40%;
+    height: 60%;
+    font-size: var(--text-2xl);
+    text-align: center;
+    padding: 0;
+    
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--transition-base),
+                border-color var(--transition-base);
+}
+
+.option-action.update:hover {
+    background-color: orange;
+    border-color: 1px solid var(--fontcolor);
+}
+
+.option-action.delete:hover {
+    background-color: red;
+    border-color: 1px solid var(--fontcolor);
+}
+
+.cell-total {
+    text-align: center;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL (hasta 40rem)
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .table-box_cart tbody .row-item {
+        display: grid;
+        grid-template-columns: 33% repeat(2, 16.5%) 33%;
+        grid-template-rows: repeat(3, 33%);
+        height: 20vh;
+    }
+
+    .table-box_cart .row-item .cell-flex {
+        width: 100%;
+        height: 100%;
+        grid-area: 1/1/4/4;
+    }
+
+    .cell-flex .container-img_item {
+        width: 50%;
+        height: 55%;
+    }
+
+    .cell-flex .container-img_item img {
+        width: 100%;
+        height: auto;
+    }
+
+    .cell-flex .container-info_item h5 {
+        font-size: var(--text-sm);
+        height: 65%;
+    }
+
+    .cell-flex .container-info_item span {
+        height: 25%;
+        font-size: var(--text-base);
+        font-weight: 550;
+        color: lightgray;
+    }
+
+    .table-box_cart .row-item .cell-quantity {
+        grid-area: 2/4/3/5;
+    }
+
+    tbody .row-item .cell-quantity .input-value {
+        width: 2em;
+        height: 2em;
+        font-size: var(--text-sm);
+    }
+
+    .table-box_cart .row-item .cell-action {
+        grid-area: 1/4/2/5;
+        align-items: start;
+    }
+
+    .row-item .cell-action .option-action {
+        width: 45%;
+        height: 70%;
+        font-size: var(--text-base);
+    }
+
+    .row-item .cell-total {
+        font-weight: 650;
+        grid-area: 3/4/4/5;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET (40.01rem a 64rem)
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .table-box_cart tbody .row-item {
+        height: 12vh;
+    }
+
+    .container-img_item {
+        width: 25%;
+    }
+
+    .container-info_item h5 {
+        font-size: var(--text-sm);
+    }
+
+    .row-item .cell-action .option-action {
+        width: 45%;
+        font-size: var(--text-xl);
+    }
+
+    .cell-total {
+        font-size: var(--text-base);
+    }
+}

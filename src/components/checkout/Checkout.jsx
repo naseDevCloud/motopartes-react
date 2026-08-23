@@ -1,6 +1,6 @@
 // pages/Checkout.jsx
 
-import './checkout.css';
+import '../../styles/checkout/checkout.css';
 import StepShop from '../ui/StepShop';
 import useCartData from '../../hooks/useCartData';
 import { useCheckout } from '../../contexts/CheckoutContext';

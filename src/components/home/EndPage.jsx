@@ -1,4 +1,4 @@
-import './endPage.css'
+import '../../styles/home/endPage.css'
 import { TbTruckDelivery } from "react-icons/tb";
 import { MdOutlineSecurity } from "react-icons/md";
 import { IoMdSpeedometer } from "react-icons/io";

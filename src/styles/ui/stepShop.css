@@ -1,0 +1,77 @@
+/* ============================================
+   STEP SHOP - INDICADOR DE PASOS
+   ============================================ */
+
+.step_container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.step_container .circle-step {
+    width: 5rem;
+    height: 5rem;
+    border-radius: var(--radius-full);
+    background-color: rgb(65, 65, 65);
+    align-content: center;
+    color: whitesmoke;
+    transition: all var(--transition-base);
+    text-align: center;
+    font-size: var(--text-base);
+}
+
+.step_container .circle-step:hover {
+    border: 1px solid var(--bordercategoryd);
+    transform: scale(1.1);
+}
+
+.step_container .circle-step.primary {
+    background-color: var(--stepbg);
+    color: var(--fontcolor);
+    font-size: var(--text-xl);
+}
+
+.step_container .separador-step {
+    width: 15%;
+    margin: 0 var(--space-4);
+}
+
+.step_container .separador-step hr {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.separador-step .step-finish {
+    border: 1px solid var(--stepbg);
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .step_container .circle-step {
+        width: 3.75rem;
+        height: 3.75rem;
+        font-size: var(--text-sm);
+    }
+
+    .step_container .circle-step.primary {
+        font-size: var(--text-base);
+    }
+
+    .step_container .separador-step {
+        width: 12%;
+        margin: 0 var(--space-2);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .step_container .circle-step {
+        width: 4.375rem;
+        height: 4.375rem;
+    }
+}

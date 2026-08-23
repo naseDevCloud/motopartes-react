@@ -1,0 +1,336 @@
+/* ============================================
+   NAVBAR - BARRA DE NAVEGACIÓN PRINCIPAL
+   ============================================ */
+
+.container-navbar {
+    width: 100%;
+    background-color: var(--bgNavbar);
+    height: 12vh;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.logo-navbar {
+    width: 8em;
+    height: 100%;
+    margin-left: 6em;
+    margin-right: auto;
+    overflow: hidden;
+}
+
+.logo-navbar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.open-menu,
+.label-open_menu {
+    display: none;
+    visibility: hidden;
+}
+
+.main-navbar {
+    min-width: 35%;
+    height: 100%;
+    overflow: hidden;
+    font-size: var(--text-xl);
+    transition: all 0.4s ease-in-out;
+}
+
+.list-navbar {
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    display: flex;
+    flex-wrap: none;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.item-navbar {
+    color: var(--fontcolor);
+    transition: transform var(--transition-base);
+    cursor: pointer;
+}
+
+.item-navbar:hover {
+    transform: translateY(-5px);
+}
+
+.item-navbar a {
+    color: inherit;
+}
+
+.item-navbar.primary {
+    color: red;
+}
+
+/* Buscador */
+.search-navbar {
+    height: 100%;
+    align-content: center;
+    position: relative;
+}
+
+.search-main_navbar {
+    font-size: var(--text-base);
+    padding: var(--space-1);
+    border: none;
+    outline: none;
+    border-bottom: 2px solid #fff;
+    background-color: transparent;
+    color: var(--fontcolor);
+}
+
+.label-main_navbar {
+    position: absolute;
+    font-size: var(--text-base);
+    left: 0;
+    transform: translateY(10px);
+    color: rgba(211, 211, 211, 0.589);
+    transition: transform var(--transition-slow);
+}
+
+/* Label animado */
+.search-main_navbar:focus + .label-main_navbar,
+.search-main_navbar:not(:placeholder-shown) + .label-main_navbar {
+    transform: translateY(-10px) scale(0.8);
+    color: #fff;
+    transform-origin: left top;
+}
+
+.search-button {
+    background-color: transparent;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+}
+
+.search-button:hover {
+    border-color: #ffffff;
+}
+
+.search-button svg {
+    color: white;
+    transform: scale(1.5);
+    transition: color var(--transition-base);
+}
+
+.search-button svg:hover {
+    color: red;
+}
+
+/* Carrito */
+.cart-navbar {
+    height: 100%;
+    width: 5em;
+    align-content: center;
+    margin-right: 2em;
+}
+
+.link-cart {
+    display: block;
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-content: center;
+}
+
+.icon-nav:hover ~ .cart-item {
+    background-color: #fff;
+    color: rgb(184, 13, 13);
+    border: 1.5px solid #000000;
+}
+
+.cart-item {
+    display: block;
+    background-color: rgb(184, 13, 13);
+    width: 1.375rem;
+    height: 1.375rem;
+    color: #fff;
+    border: 1px solid var(--colordetailp);
+    border-radius: var(--radius-full);
+    position: absolute;
+    text-align: center;
+    align-content: center;
+    font-size: var(--text-xs);
+    top: -0.5rem;
+    right: -0.5rem;
+    transition: background-color var(--transition-base),
+                color var(--transition-base),
+                border var(--transition-base);
+}
+
+.cart-navbar .icon-nav {
+    width: 2rem;
+    height: 1.6rem;
+    color: white;
+    cursor: pointer;
+    transition: color var(--transition-slow);
+}
+
+.cart-navbar .icon-nav:hover {
+    color: red;
+}
+
+/* ============================================
+   TEMA CLARO
+   ============================================ */
+@media (prefers-color-scheme: light) {
+    .container-navbar {
+        background-color: var(--bgNavbar);
+    }
+
+    .main-navbar {
+        background-color: var(--bgNavbar);
+    }
+
+    .search-main_navbar {
+        border-bottom: 2px solid black;
+    }
+
+    .search-main_navbar:focus + .label-main_navbar,
+    .search-main_navbar:not(:placeholder-shown) + .label-main_navbar {
+        color: black;
+    }
+
+    .item-navbar,
+    .cart-navbar svg,
+    .search-button svg {
+        color: var(--fontcolor);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .container-navbar {
+        width: 100vw;
+        height: 20vh;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        position: relative;
+        gap: 0;
+    }
+
+    .logo-navbar {
+        order: 1;
+        width: 5rem;
+        height: 50%;
+        margin-left: 0;
+        margin-right: 0;
+        z-index: 50;
+    }
+
+    .main-navbar {
+        left: 0;
+        top: 0;
+        width: 0px;
+        height: 0px;
+        border-radius: 0 0 var(--radius-md) 0;
+        border: none;
+        transform: translateX(-15em) translateY(-5em);
+        font-size: var(--text-base);
+        position: absolute;
+        background-color: inherit;
+        transition: all 0.4s ease-out !important;
+    }
+
+    .list-navbar {
+        flex-direction: column;
+        gap: var(--space-4);
+        z-index: 55;
+    }
+
+    .search-navbar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        order: 5;
+        visibility: visible;
+        width: 100%;
+        height: 50%;
+    }
+
+    .search-main_navbar {
+        border: 2px solid #fff;
+        padding: var(--space-2);
+        border-radius: var(--radius-xl);
+    }
+
+    .label-main_navbar {
+        visibility: hidden;
+        display: none;
+    }
+
+    .open-menu {
+        visibility: visible;
+    }
+
+    .open-menu:checked ~ .main-navbar {
+        display: flex;
+        height: 45vh;
+        width: 10rem;
+        transform: translateX(0) translateY(0);
+        z-index: 50;
+        border-right: 2px solid #303030;
+        border-bottom: 2px solid #303030;
+        box-shadow: 5px 6px 40px #303030;
+    }
+
+    .label-open_menu {
+        order: 0;
+        display: block;
+        visibility: visible;
+        width: 2.5em;
+        height: 50%;
+        align-content: center;
+        margin-left: 0.6em;
+        z-index: 55;
+    }
+
+    .label-open_menu svg {
+        width: 80%;
+        height: 80%;
+    }
+
+    .cart-navbar {
+        order: 2;
+        width: 2.5rem;
+        height: 50%;
+        margin-right: 0.6em;
+    }
+
+    .cart-navbar svg {
+        width: 80%;
+        height: 80%;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .logo-navbar {
+        margin-left: 2em;
+    }
+
+    .main-navbar {
+        min-width: 45%;
+        font-size: var(--text-lg);
+    }
+
+    .list-navbar {
+        gap: var(--space-4);
+    }
+
+    .cart-navbar {
+        margin-right: 1em;
+    }
+}

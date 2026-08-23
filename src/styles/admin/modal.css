@@ -1,0 +1,193 @@
+/* ============================================
+   ADMIN DASHBOARD - MODALES
+   ============================================ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal);
+}
+
+.modal-content {
+    background: var(--bgItem);
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 31.25rem; /* 500px */
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--fontcolor);
+    font-size: var(--text-lg);
+}
+
+.modal-header button {
+    background: none;
+    border: none;
+    color: var(--fontcolor);
+    cursor: pointer;
+    font-size: var(--text-lg);
+    opacity: 0.6;
+    transition: opacity var(--transition-base);
+}
+
+.modal-header button:hover {
+    opacity: 1;
+}
+
+.modal-body {
+    padding: var(--space-5);
+}
+
+.info-actual {
+    margin-bottom: var(--space-5);
+    padding: var(--space-4);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-md);
+}
+
+.info-actual p {
+    margin: var(--space-2) 0;
+    color: var(--fontcolor);
+}
+
+.form-group {
+    margin-top: var(--space-4);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--fontcolor);
+    opacity: 0.8;
+}
+
+.form-group select {
+    width: 100%;
+    padding: var(--space-3);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    color: var(--fontcolor);
+    font-size: var(--text-base);
+    cursor: pointer;
+    outline: none;
+}
+
+.form-group select option {
+    background: var(--bgprimary);
+    color: var(--fontcolor);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-cancelar {
+    padding: var(--space-3) var(--space-5);
+    background: transparent;
+    color: var(--fontcolor);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    transition: background-color var(--transition-slow);
+}
+
+.btn-cancelar:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-guardar {
+    padding: var(--space-3) var(--space-5);
+    background: var(--stepbg);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    transition: opacity var(--transition-slow);
+}
+
+.btn-guardar:hover {
+    opacity: 0.8;
+}
+
+.btn-guardar:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ========== VACÍOS Y ERRORES ========== */
+.no-resultados {
+    padding: var(--space-8);
+    text-align: center;
+    color: var(--fontcolor);
+    opacity: 0.6;
+}
+
+.empty-message {
+    padding: var(--space-6);
+    text-align: center;
+    color: var(--fontcolor);
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.error-container {
+    text-align: center;
+    padding: var(--space-8);
+    background: var(--bgItem);
+    border-radius: var(--radius-lg);
+    max-width: 31.25rem;
+    color: var(--fontcolor);
+}
+
+.error-container h2 {
+    color: #e74c3c;
+    margin-bottom: var(--space-4);
+}
+
+.error-container code {
+    display: block;
+    padding: var(--space-3);
+    margin: var(--space-4) 0;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-sm);
+    color: var(--stepbg);
+}
+
+.btn-reintentar {
+    margin-top: var(--space-5);
+    padding: var(--space-3) var(--space-6);
+    background: var(--stepbg);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-base);
+    transition: opacity var(--transition-slow);
+}
+
+.btn-reintentar:hover {
+    opacity: 0.8;
+}

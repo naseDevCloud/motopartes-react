@@ -1,0 +1,44 @@
+/* ============================================
+   HOME PAGE - CONTENEDOR PRINCIPAL
+   ============================================ */
+
+.container-home {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6) 12.5rem;
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .container-home {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        width: 100%;
+        min-height: 100vh;
+        padding: var(--space-4);
+        gap: var(--space-5);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .container-home {
+        padding: var(--space-5) var(--space-8);
+        gap: var(--space-5);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - LAPTOP
+   ============================================ */
+@media screen and (min-width: 64.01rem) and (max-width: 80rem) {
+    .container-home {
+        padding: var(--space-6) var(--space-10);
+    }
+}

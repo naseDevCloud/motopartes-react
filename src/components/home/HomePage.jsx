@@ -1,4 +1,4 @@
-import './homePage.css'
+import '../../styles/home/homePage.css'
 import  FilterHome  from './FilterHome'
 import CategoryHome from './CategoryHome'
 import MiniLandingPageHome from './MiniLandingPageHome'

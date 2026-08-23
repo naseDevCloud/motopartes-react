@@ -1,0 +1,105 @@
+/* ============================================
+   PAGINATION - CONTROLES DE PAGINACIÓN
+   ============================================ */
+
+.pagination-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.pagination-wrapper .pagination-info,
+.pagination-wrapper .pagination-page-size {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--text-lg);
+    color: var(--fontcolor);
+}
+
+.pagination-page-size select {
+    font-size: var(--text-base);
+    margin-left: var(--space-4);
+    background: var(--bgItem);
+    color: var(--fontcolor);
+    border: 1px solid var(--fontcolor);
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-2);
+    cursor: pointer;
+}
+
+.pagination-wrapper .pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-3) 0;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.pagination-controls button {
+    transition: all var(--transition-base);
+    background: var(--bgItem);
+    color: var(--fontcolor);
+    border: 1px solid transparent;
+    padding: var(--space-2) var(--space-3);
+    min-width: 2.5rem;
+}
+
+.pagination-controls button:hover {
+    transform: scale(1.1);
+    background-color: var(--bglphome);
+    border: 1px solid var(--bordercategoryd);
+}
+
+.pagination-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.pagination-controls button.active {
+    background: var(--stepbg);
+    color: white;
+    border-color: var(--stepbg);
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .pagination-wrapper .pagination-controls {
+        justify-content: center;
+        gap: var(--space-1);
+    }
+
+    .pagination-page {
+        font-size: var(--text-sm);
+        max-width: 30%;
+    }
+
+    .pagination-pages {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-1);
+    }
+
+    .pagination-btn {
+        font-size: var(--text-sm);
+        padding: var(--space-1) var(--space-2);
+        min-width: 2rem;
+    }
+
+    .pagination-wrapper .pagination-info,
+    .pagination-wrapper .pagination-page-size {
+        font-size: var(--text-sm);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .pagination-controls button {
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--text-sm);
+    }
+}

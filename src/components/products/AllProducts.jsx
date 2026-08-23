@@ -2,7 +2,7 @@ import ContainerProducts from "./ContainerProducts"
 import PlaceHolderContainerProducts from "./PlaceHolderContainerProducts"
 import { useEffect, useState } from "react"
 import { useCartCode } from "../../hooks/GenerateCartCode.js"
-import './allProducts.css'
+import '../../styles/products/allProducts.css'
 
 const AllProducts = () => {
     const [loading, setLoading] = useState(true);

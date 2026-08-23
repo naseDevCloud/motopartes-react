@@ -1,0 +1,201 @@
+import React, { useState, useEffect } from 'react';
+import { FaMotorcycle, FaTrash, FaPlus, FaBroom, FaExclamationTriangle } from 'react-icons/fa';
+import { toast } from 'react-toastify';
+import AdminLayout from '../../components/admin/AdminLayout';
+import Spinner from '../../components/ui/Spinner';
+import { adminApi} from '../../services/adminApi';
+
+const ConfiguracionPage = () => {
+    const [marcas, setMarcas] = useState([]);
+    const [modelos, setModelos] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [nuevaMarca, setNuevaMarca] = useState('');
+    const [nuevoModelo, setNuevoModelo] = useState({ marca: '', modelo: '', año: '' });
+    const [carritosAntiguos, setCarritosAntiguos] = useState(0);
+    const [limpiando, setLimpiando] = useState(false);
+
+    useEffect(() => {
+        cargarDatos();
+    }, []);
+
+    const cargarDatos = async () => {
+        try {
+            setLoading(true);
+            const [marcasData, carritosData] = await Promise.all([
+                adminApi.getMarcas(),
+                adminApi.getCarritosAntiguos(),
+            ]);
+            setMarcas(marcasData.marcas || []);
+            setCarritosAntiguos(carritosData.total_carritos_antiguos || 0);
+        } catch (err) {
+            toast.error('Error al cargar datos');
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleCrearMarca = async () => {
+        if (!nuevaMarca.trim()) {
+            toast.warning('Ingresa el nombre de la marca');
+            return;
+        }
+        try {
+            await adminApi.crearMarca(nuevaMarca.trim());
+            toast.success(`✅ Marca "${nuevaMarca}" creada`);
+            setNuevaMarca('');
+            cargarDatos();
+        } catch (err) {
+            toast.error(`❌ ${err.message}`);
+        }
+    };
+
+    const handleEliminarMarca = async (marca) => {
+        if (!confirm(`¿Eliminar la marca "${marca}" y TODOS sus modelos?`)) return;
+        try {
+            await adminApi.eliminarMarca(marca);
+            toast.success(`✅ Marca "${marca}" eliminada`);
+            cargarDatos();
+        } catch (err) {
+            toast.error(`❌ ${err.message}`);
+        }
+    };
+
+    const handleCrearModelo = async () => {
+        if (!nuevoModelo.marca || !nuevoModelo.modelo) {
+            toast.warning('Selecciona marca e ingresa el modelo');
+            return;
+        }
+        try {
+            await adminApi.crearModelo(nuevoModelo.marca, nuevoModelo.modelo, nuevoModelo.año || '2026');
+            toast.success(`✅ Modelo "${nuevoModelo.modelo}" creado`);
+            setNuevoModelo({ marca: '', modelo: '', año: '' });
+            cargarDatos();
+        } catch (err) {
+            toast.error(`❌ ${err.message}`);
+        }
+    };
+
+    const handleLimpiarCarritos = async () => {
+        if (!confirm(`¿Eliminar ${carritosAntiguos} carrito(s) no procesados?`)) return;
+        setLimpiando(true);
+        try {
+            const result = await adminApi.limpiarCarritos();
+            toast.success(`🧹 ${result.message}`);
+            cargarDatos();
+        } catch (err) {
+            toast.error(`❌ ${err.message}`);
+        } finally {
+            setLimpiando(false);
+        }
+    };
+
+    if (loading) return <AdminLayout><Spinner loading={loading} /></AdminLayout>;
+
+    return (
+        <AdminLayout>
+            <div className="dash-header">
+                <h1>Configuración</h1>
+            </div>
+
+            {/* Sección: Marcas de Moto */}
+            <div className="config-section">
+                <div className="config-section-header">
+                    <h2><FaMotorcycle /> Marcas de Moto</h2>
+                    <span className="config-count">{marcas.length} marcas</span>
+                </div>
+
+                {/* Agregar nueva marca */}
+                <div className="config-add-row">
+                    <input
+                        type="text"
+                        placeholder="Nueva marca (ej: Yamaha)"
+                        value={nuevaMarca}
+                        onChange={(e) => setNuevaMarca(e.target.value)}
+                    />
+                    <button className="btn-agregar" onClick={handleCrearMarca}>
+                        <FaPlus /> Agregar
+                    </button>
+                </div>
+
+                {/* Lista de marcas */}
+                <div className="marcas-grid">
+                    {marcas.map((marca) => (
+                        <div key={marca} className="marca-card">
+                            <span className="marca-nombre">{marca}</span>
+                            <button 
+                                className="btn-eliminar"
+                                onClick={() => handleEliminarMarca(marca)}
+                                title={`Eliminar ${marca}`}
+                            >
+                                <FaTrash />
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* Sección: Modelos de Moto */}
+            <div className="config-section">
+                <div className="config-section-header">
+                    <h2><FaMotorcycle /> Modelos de Moto</h2>
+                </div>
+
+                {/* Agregar nuevo modelo */}
+                <div className="config-add-row">
+                    <select
+                        value={nuevoModelo.marca}
+                        onChange={(e) => setNuevoModelo(prev => ({ ...prev, marca: e.target.value }))}
+                    >
+                        <option value="">Seleccionar marca</option>
+                        {marcas.map((marca) => (
+                            <option key={marca} value={marca}>{marca}</option>
+                        ))}
+                    </select>
+                    <input
+                        type="text"
+                        placeholder="Modelo (ej: SBR)"
+                        value={nuevoModelo.modelo}
+                        onChange={(e) => setNuevoModelo(prev => ({ ...prev, modelo: e.target.value }))}
+                    />
+                    <input
+                        type="text"
+                        placeholder="Año (ej: 2020-2026)"
+                        value={nuevoModelo.año}
+                        onChange={(e) => setNuevoModelo(prev => ({ ...prev, año: e.target.value }))}
+                    />
+                    <button className="btn-agregar" onClick={handleCrearModelo}>
+                        <FaPlus /> Agregar
+                    </button>
+                </div>
+            </div>
+
+            {/* Sección: Limpieza de Carritos */}
+            <div className="config-section">
+                <div className="config-section-header">
+                    <h2><FaBroom /> Limpieza de Carritos</h2>
+                </div>
+
+                <div className="limpieza-card">
+                    <FaExclamationTriangle className="icon-warning" />
+                    <div className="limpieza-info">
+                        <p>
+                            Hay <strong>{carritosAntiguos}</strong> carrito(s) no procesados 
+                            con más de 2 días de antigüedad.
+                        </p>
+                        <small>Estos carritos ocupan espacio en la base de datos.</small>
+                    </div>
+                    <button 
+                        className="btn-limpiar"
+                        onClick={handleLimpiarCarritos}
+                        disabled={limpiando || carritosAntiguos === 0}
+                    >
+                        <FaBroom /> {limpiando ? 'Limpiando...' : 'Limpiar Carritos'}
+                    </button>
+                </div>
+            </div>
+        </AdminLayout>
+    );
+};
+
+export default ConfiguracionPage;

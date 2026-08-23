@@ -1,0 +1,360 @@
+/* ============================================
+   SCROLL X - CARRUSEL HORIZONTAL
+   ============================================ */
+
+.base-scroll_x {
+    width: 100%;
+    height: 500vh;
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.788);
+}
+
+.content-scroll_x {
+    height: 100vh;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    animation: showAndDisappear both linear;
+    animation-timeline: view(block);
+    animation-range: entry -15% exit 110%;
+}
+
+.desplace-scroll_x {
+    height: 100vh;
+    display: flex;
+    gap: var(--space-6);
+    padding: 6em 3em;
+    align-items: center;
+    will-change: transform;
+    width: max-content;
+    padding-right: 8em;
+}
+
+.item-scroll {
+    width: 28vw;
+    min-width: 350px;
+    max-width: 450px;
+    height: 60vh;
+    flex-shrink: 0;
+    border-radius: var(--radius-lg);
+    perspective: 1000px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+    position: relative;
+}
+
+.item-scroll:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(255, 0, 0, 0.2);
+}
+
+.card-indicator {
+    position: absolute;
+    bottom: var(--space-4);
+    right: var(--space-4);
+    width: 2.5rem;
+    height: 2.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: rotateIndicator 3s infinite;
+    opacity: 0.7;
+    transition: all var(--transition-slow);
+    z-index: 3;
+}
+
+.card-indicator span {
+    font-size: var(--text-lg);
+    color: #fff;
+}
+
+.item-scroll:hover .card-indicator {
+    opacity: 1;
+    background: rgba(255, 0, 0, 0.2);
+    border-color: rgba(255, 0, 0, 0.5);
+}
+
+.item-scroll.active .card-indicator {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+@keyframes rotateIndicator {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(180deg); }
+}
+
+.item-scroll.active {
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.item-scroll.active::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg,
+        rgba(255, 0, 0, 0.5),
+        transparent,
+        rgba(255, 0, 0, 0.5)
+    );
+    border-radius: 13px;
+    z-index: -1;
+    animation: borderGlow 2s infinite;
+}
+
+@keyframes borderGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.item-scroll.title {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-8);
+    box-shadow: none;
+    backdrop-filter: blur(10px);
+    cursor: default;
+}
+
+.item-scroll.title:hover {
+    transform: none;
+}
+
+.item-scroll.title h2 {
+    font-size: var(--text-5xl);
+    margin: 0;
+    line-height: var(--line-height-tight);
+    color: #fff;
+}
+
+.item-scroll.title .text-red {
+    color: var(--textRed);
+}
+
+.item-scroll.title p {
+    margin-top: var(--space-4);
+    color: #999;
+    font-size: var(--text-lg);
+}
+
+.item-scroll.motor {
+    background-image: url('/images_garage/motorKLR.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.item-scroll.electricidad {
+    background-image: url('/images_garage/cableadoKLR.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.item-scroll.caucho {
+    background-image: url('/images_garage/TrenDel.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.item-scroll.mantenimiento {
+    background-image: url('/images_garage/mantenimiento.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.shadow-item_bg {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    background: linear-gradient(
+        37deg,
+        rgba(0, 0, 0, 0.85) 25%,
+        rgba(107, 107, 107, 0.3) 70%,
+        rgba(212, 199, 199, 0) 100%
+    );
+}
+
+.front-item,
+.back-item {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    padding: var(--space-6);
+    box-sizing: border-box;
+}
+
+.front-item {
+    z-index: 2;
+}
+
+.front-item h3 {
+    font-size: var(--text-4xl);
+    font-weight: var(--font-weight-bold);
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    margin: 0;
+}
+
+.back-item {
+    background: rgba(0, 0, 0, 0.95);
+    transform: rotateY(180deg);
+    z-index: 1;
+    padding: var(--space-6);
+}
+
+.back-item h3 {
+    font-size: var(--text-3xl);
+    color: var(--textRed);
+    margin-bottom: var(--space-2);
+}
+
+.back-item p {
+    font-size: var(--text-lg);
+    color: #ccc;
+    text-align: center;
+    line-height: var(--line-height-normal);
+    margin-bottom: var(--space-5);
+}
+
+.service-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.service-list li {
+    color: #fff;
+    padding: var(--space-2) var(--space-4);
+    margin: var(--space-1) 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--textRed);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    transition: all var(--transition-slow);
+}
+
+.service-list li:hover {
+    background: rgba(255, 0, 0, 0.1);
+    transform: translateX(5px);
+}
+
+.scroll-spacer {
+    width: var(--space-6);
+    flex-shrink: 0;
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .base-scroll_x {
+        height: 400vh;
+    }
+
+    .content-scroll_x {
+        animation-range: cover 5% cover 98%;
+    }
+
+    .desplace-scroll_x {
+        gap: var(--space-4);
+        padding: 4em 1em;
+        padding-right: 4em;
+    }
+
+    .item-scroll {
+        width: 80vw;
+        min-width: 260px;
+        max-width: none;
+        height: 50vh;
+        border-radius: var(--radius-md);
+    }
+
+    .item-scroll.title {
+        width: 85vw;
+        min-width: 240px;
+        padding: var(--space-5);
+    }
+
+    .item-scroll.title h2 {
+        font-size: var(--text-3xl);
+    }
+
+    .item-scroll.title p {
+        font-size: var(--text-base);
+    }
+
+    .front-item h3 {
+        font-size: var(--text-3xl);
+    }
+
+    .back-item {
+        padding: var(--space-5);
+    }
+
+    .back-item h3 {
+        font-size: var(--text-xl);
+    }
+
+    .back-item p {
+        font-size: var(--text-sm);
+        margin-bottom: var(--space-4);
+    }
+
+    .card-indicator {
+        width: 1.875rem;
+        height: 1.875rem;
+        bottom: var(--space-3);
+        right: var(--space-3);
+    }
+
+    .card-indicator span {
+        font-size: var(--text-base);
+    }
+
+    .service-list li {
+        font-size: var(--text-sm);
+        padding: var(--space-1) var(--space-3);
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL PEQUEÑO
+   ============================================ */
+@media screen and (max-width: 30rem) {
+    .item-scroll {
+        width: 85vw;
+        min-width: 250px;
+        height: 45vh;
+    }
+
+    .front-item h3 {
+        font-size: var(--text-2xl);
+    }
+
+    .service-list li {
+        font-size: var(--text-sm);
+        padding: var(--space-1) var(--space-3);
+    }
+}

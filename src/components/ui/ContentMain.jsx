@@ -1,5 +1,5 @@
 
-import './contentMain.css'
+import '../../styles/ui/contentMain.css'
 
 const ContentMain = ({children}) => {
   return (

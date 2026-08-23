@@ -1,0 +1,200 @@
+/* ============================================
+   CHECKOUT - FORMULARIO DE PAGO
+   ============================================ */
+
+.section-checkout {
+    width: 100%;
+    min-height: 88vh;
+}
+
+.content-checkout {
+    width: 100%;
+    height: 100vh;
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-10);
+}
+
+.div-form {
+    width: 48%;
+}
+
+.div-form h2 {
+    text-align: left;
+    margin-left: var(--space-1);
+}
+
+.form-checkout {
+    background-color: var(--bgItem);
+    width: 100%;
+    height: 65vh;
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr) 0.1fr;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-form_checkout {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.container-form_checkout label {
+    margin-bottom: var(--space-2);
+    color: var(--fontcolor);
+}
+
+/* Grid areas */
+.container-form_checkout.box_name { grid-area: 1/1/2/2; }
+.container-form_checkout.box_lastname { grid-area: 1/2/2/3; }
+.container-form_checkout.box_CI { grid-area: 2/1/3/2; }
+.container-form_checkout.box_cell { grid-area: 2/2/3/3; }
+.container-form_checkout.box_paid { grid-area: 3/1/4/2; }
+.container-form_checkout.box_delivery { grid-area: 3/2/4/3; }
+.container-form_checkout.box_submit {
+    grid-area: 4/1/5/3;
+    margin-top: 2.5em;
+}
+.texto_informativo-retiro {
+    grid-area: 5/1/6/3;
+    text-align: center;
+    font-size: var(--text-sm);
+    color: var(--colordetailp);
+}
+
+/* Inputs */
+.container-form_checkout input {
+    height: 35%;
+    width: 90%;
+    border-radius: var(--radius-sm);
+    outline: none;
+    border: none;
+    padding: 0 var(--space-1);
+    font-size: var(--text-sm);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--fontcolor);
+}
+
+.container-form_checkout div {
+    width: 100%;
+    height: 50%;
+}
+
+.container-form_checkout div select {
+    width: 15%;
+    height: 70%;
+    border-radius: var(--radius-sm);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--fontcolor);
+    border: none;
+    outline: none;
+}
+
+.container-form_checkout div input {
+    width: 75%;
+    height: 70%;
+    border-radius: var(--radius-sm);
+    padding: 0 var(--space-2);
+}
+
+.container-form_checkout.box_delivery select,
+.container-form_checkout.box_paid select {
+    height: 35%;
+    width: 90%;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--fontcolor);
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.container-form_checkout.box_submit button {
+    width: 80%;
+    margin: 0 auto;
+    background-color: var(--bgprimary);
+    color: var(--fontcolor);
+    transition: all var(--transition-base);
+}
+
+.container-form_checkout.box_submit button:hover {
+    background-color: var(--stepbg);
+    border: 1px solid var(--bordercategoryd);
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .section-checkout {
+        min-height: 85vh !important;
+    }
+
+    .content-checkout {
+        padding: 0;
+        gap: 0;
+        height: 80vh;
+    }
+
+    .div-form {
+        width: 100%;
+        padding: var(--space-4);
+    }
+
+    .form-checkout {
+        padding: var(--space-2);
+        grid-template-rows: repeat(6, 1fr) 0.1fr;
+        align-items: center;
+    }
+
+    .container-form_checkout.box_name { grid-area: 1/1/2/3; }
+    .container-form_checkout.box_lastname { grid-area: 2/1/3/3; }
+    .container-form_checkout.box_CI { grid-area: 3/1/4/3; }
+    .container-form_checkout.box_cell { grid-area: 4/1/5/3; }
+    .container-form_checkout.box_paid { grid-area: 5/1/6/2; }
+    .container-form_checkout.box_delivery { grid-area: 5/2/6/3; }
+    .container-form_checkout.box_submit {
+        grid-area: 6/1/7/3;
+        margin-top: var(--space-5);
+    }
+    .texto_informativo-retiro {
+        grid-area: 7/1/8/3;
+        text-align: left;
+        font-size: var(--text-xs);
+    }
+
+    .container-form_checkout input {
+        width: 95%;
+        font-size: var(--text-sm);
+    }
+
+    .container-form_checkout div select {
+        width: 20%;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .div-form {
+        width: 70%;
+    }
+
+    .content-checkout {
+        gap: var(--space-6);
+    }
+
+    .form-checkout {
+        height: 60vh;
+    }
+}

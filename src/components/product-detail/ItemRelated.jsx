@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { URL_IMG } from '../../../endpoint/api'
+import { URL_IMG } from '../../services/api'
 
 const ItemRelated = ({ item }) => {
     const tieneDescuento = item.tiene_descuento;

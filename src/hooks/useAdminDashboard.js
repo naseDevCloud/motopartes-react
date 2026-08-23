@@ -1,7 +1,7 @@
 // hooks/useAdminDashboard.js
 
 import { useState, useEffect, useCallback } from 'react';
-import {adminApi} from '../../endpoint/adminApi';
+import {adminApi} from '../services/adminApi';
 
 /**
  * Hook principal para la lógica del dashboard

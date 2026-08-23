@@ -1,0 +1,187 @@
+/* ============================================
+   ADMIN DASHBOARD - LAYOUT PRINCIPAL Y SIDEBAR
+   ============================================ */
+
+/* ========== LAYOUT PRINCIPAL ========== */
+.section-dash {
+    width: 100%;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    background-color: var(--bgprimary);
+    overflow: hidden;
+    position: relative;
+}
+
+.content-dash {
+    width: 100%;
+    margin-left: 15.625rem; /* 250px */
+    padding: var(--space-4) var(--space-6) var(--space-6) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    color: var(--fontcolor);
+    gap: var(--space-4);
+    transition: margin-left var(--transition-slow);
+}
+
+.content-dash h1 {
+    margin-bottom: var(--space-2);
+    color: var(--fontcolor);
+    font-size: var(--text-3xl);
+}
+
+.dash-header {
+    margin: var(--space-5) 0;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar-admin {
+    width: 15.625rem; /* 250px */
+    background: var(--bgNavbar);
+    color: var(--fontcolor);
+    display: flex;
+    flex-direction: column;
+    position: absolute;  
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    transition: width var(--transition-slow), transform var(--transition-slow);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Scrollbar del sidebar */
+.sidebar-admin::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-admin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.sidebar-admin.collapsed {
+    width: 3.75rem; /* 60px */
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 60px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: var(--fontcolor);
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity var(--transition-base);
+}
+
+.sidebar-admin.collapsed .sidebar-header h2 {
+    opacity: 0;
+    width: 0;
+}
+
+.btn-toggle-sidebar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem; /* 32px */
+    height: 2rem;
+    min-width: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--fontcolor);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-size: var(--text-base);
+    padding: 0;
+}
+
+.btn-toggle-sidebar:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: var(--space-2) 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background: none;
+    border: none;
+    color: var(--fontcolor);
+    cursor: pointer;
+    font-size: var(--text-base);
+    transition: all var(--transition-base);
+    text-align: left;
+    opacity: 0.8;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.nav-item svg {
+    min-width: 1.25rem;
+    font-size: var(--text-lg);
+}
+
+.nav-item span {
+    transition: opacity var(--transition-base);
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+.nav-item.active {
+    background: var(--stepbg);
+    color: white;
+    opacity: 1;
+}
+
+.sidebar-footer {
+    padding: var(--space-3);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.logout {
+    color: #e74c3c;
+}
+
+/* Overlay para móvil */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: calc(var(--z-sticky) - 1);
+}
+
+/* Botón menú hamburguesa (oculto en escritorio) */
+.btn-mobile-menu {
+    display: none;
+}
+
+/* Cuando el sidebar está colapsado */
+.sidebar-admin.collapsed ~ .content-dash,
+.content-dash.sidebar-collapsed {
+    margin-left: 3.75rem; /* 60px */
+}

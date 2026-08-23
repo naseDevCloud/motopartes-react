@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BASE_URL } from '../../../endpoint/api'; 
-import './filterHome.css';
+import { BASE_URL } from '../../services/api'; 
+import '../../styles/home/filterHome.css';
 
 const FilterHome = () => {
   const navigate = useNavigate();

@@ -1,0 +1,63 @@
+/* ============================================
+   NOT FOUND - PÁGINA 404
+   ============================================ */
+
+.content-notfound {
+    width: 100%;
+    min-height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bg-message_notfound {
+    background-color: rgb(141, 140, 140);
+    width: 100%;
+    padding: var(--space-8);
+    color: rgb(39, 39, 39);
+    text-align: center;
+}
+
+.title-notfound {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-3);
+}
+
+.text-notfound {
+    font-size: var(--text-xl);
+}
+
+.boton-notfound {
+    margin-top: var(--space-4);
+    background-color: var(--bglphome);
+    transition: filter var(--transition-base);
+    cursor: pointer;
+}
+
+.boton-notfound:hover {
+    filter: drop-shadow(0px 0px 15px rgb(121, 55, 55));
+}
+
+.boton-notfound a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: var(--space-3) var(--space-6);
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .bg-message_notfound {
+        padding: var(--space-5);
+    }
+
+    .title-notfound {
+        font-size: var(--text-2xl);
+    }
+
+    .text-notfound {
+        font-size: var(--text-base);
+    }
+}

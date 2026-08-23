@@ -1,0 +1,29 @@
+/* ============================================
+   ALL PRODUCTS - CONTENEDOR PRINCIPAL
+   ============================================ */
+
+.main-content_index > .content-primary > .section-all_products {
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .main-content_index > .content-primary > .section-all_products {
+        flex-direction: column !important;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .main-content_index > .content-primary > .section-all_products {
+        flex-direction: row;
+    }
+}

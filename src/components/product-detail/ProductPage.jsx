@@ -1,10 +1,10 @@
 import { redirect, useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import {useState,useEffect} from 'react'
-import api from "../../../endpoint/api";
-import { BASE_URL, URL_IMG } from "../../../endpoint/api";
+import api from "../../services/api";
+import { BASE_URL, URL_IMG } from "../../services/api";
 import RelatedProducts from "./RelatedProducts";
-import './productpage.css'
+import '../../styles/product-detail/productpage.css'
 import PlaceHolderProduct from "./PlaceHolderProduct";
 import PlaceHolderRelated from "./PlaceHolderRelated";
 import { toast } from "react-toastify";

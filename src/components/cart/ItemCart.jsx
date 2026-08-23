@@ -1,9 +1,9 @@
-import './itemCart.css'
+import '../../styles/cart/itemCart.css'
 import { MdDelete } from "react-icons/md";
 import { useState, useCallback, useRef, useEffect } from 'react';
-import { BASE_URL,URL_IMG } from '../../../endpoint/api';
+import { BASE_URL,URL_IMG } from '../../services/api';
 import { toast } from 'react-toastify';
-import api from '../../../endpoint/api';
+import api from '../../services/api';
 import { useCheckout } from '../../contexts/CheckoutContext'; // Importar Context
 
 const ItemCart = ({item, setCartTotal, cartItem, setCartItem, updateCartCount}) => {

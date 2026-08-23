@@ -1,0 +1,263 @@
+/* ============================================
+   ADMIN DASHBOARD - TABLAS Y BADGES
+   ============================================ */
+
+/* ========== TABLA ========== */
+.container-table {
+    width: 100%;
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    height: 70vh;
+    overflow: hidden;
+}
+
+.container-table h2 {
+    font-size: var(--text-2xl);
+    margin-left: var(--space-2);
+    text-align: left;
+    color: var(--fontcolor);
+    margin-bottom: var(--space-2);
+}
+
+.content-table {
+    background-color: var(--bgItem);
+    width: 100%;
+    height: 85%;
+    border-radius: var(--radius-md);
+    padding: 0 var(--space-2) var(--space-2) var(--space-2);
+    overflow-y: scroll;
+    overflow-x: auto;
+}
+
+/* Scrollbar */
+.content-table::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background-color: transparent;
+}
+
+.content-table::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 5px;
+}
+
+/* Tabla */
+.content-table .table-admin {
+    width: 100%;
+    min-width: 50rem; /* 800px */
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-admin thead {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background-color: var(--bgItem);
+    height: 6.5vh;
+    z-index: 10;
+}
+
+.table-admin thead tr {
+    font-size: var(--text-sm);
+    height: 100%;
+    width: 100%;
+    padding: var(--space-3) 0;
+}
+
+.table-admin thead tr th {
+    padding: var(--space-3);
+    border-bottom: 2px solid var(--fontcolor);
+    text-align: center;
+    white-space: nowrap;
+    color: var(--fontcolor);
+}
+
+.table-admin tbody .row-item {
+    height: 10vh;
+    transition: background-color var(--transition-base);
+    cursor: pointer;
+}
+
+.table-admin tbody .row-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.table-admin tbody .row-item.expanded {
+    background-color: rgba(255, 73, 73, 0.08);
+}
+
+.table-admin tbody .row-item td {
+    padding: var(--space-3);
+    border-bottom: 0.5px solid rgba(211, 211, 211, 0.3);
+    color: var(--fontcolor);
+    white-space: nowrap;
+}
+
+.table-admin tbody .row-item:last-child td {
+    border: none;
+}
+
+.ref-codigo {
+    font-family: var(--font-family-mono);
+    font-weight: var(--font-weight-semibold);
+    color: var(--stepbg);
+}
+
+/* ========== BADGES ========== */
+.estado-badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+
+.badge-pendiente,
+.badge-reintentando {
+    background: rgba(243, 156, 18, 0.2);
+    color: #f39c12;
+}
+
+.badge-procesado {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498db;
+}
+
+.badge-enviado,
+.badge-entregado {
+    background: rgba(39, 174, 96, 0.2);
+    color: #27ae60;
+}
+
+.badge-error,
+.badge-error_envio {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+.badge-cancelado {
+    background: rgba(160, 160, 160, 0.2);
+    color: #a0a0a0;
+}
+
+.badge-sm { padding: var(--space-1) var(--space-2); font-size: var(--text-xs); }
+.badge-md { padding: var(--space-1) var(--space-3); font-size: var(--text-sm); }
+.badge-lg { padding: var(--space-2) var(--space-4); font-size: var(--text-base); }
+
+/* ========== BOTONES DE ACCIÓN ========== */
+.acciones-cell {
+    display: flex;
+    gap: 5px;
+}
+
+.btn-accion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-size: var(--text-sm);
+}
+
+.btn-reenviar {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498db;
+}
+
+.btn-reenviar:hover {
+    background: #3498db;
+    color: white;
+}
+
+.btn-estado {
+    background: rgba(243, 156, 18, 0.2);
+    color: #f39c12;
+}
+
+.btn-estado:hover {
+    background: #f39c12;
+    color: white;
+}
+
+.btn-expand {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--fontcolor);
+}
+
+.btn-expand:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ========== PÁGINA DE COTIZACIONES (BÚSQUEDA) ========== */
+.busqueda-cotizacion-card {
+    width: 54%;
+    background-color: var(--bgItem);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+}
+
+.tipo-busqueda-buttons {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+}
+
+.btn-tipo-busqueda {
+    flex: 1;
+    padding: var(--space-3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: transparent;
+    color: var(--fontcolor);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    transition: all var(--transition-base);
+}
+
+.btn-tipo-busqueda.active {
+    background: var(--stepbg);
+    border-color: var(--stepbg);
+    color: white;
+}
+
+.input-busqueda-row {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.input-busqueda-row input {
+    flex: 1;
+    padding: var(--space-3);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    color: var(--fontcolor);
+    font-size: var(--text-base);
+    outline: none;
+}
+
+.input-busqueda-row button {
+    padding: var(--space-3) var(--space-5);
+    background: var(--stepbg);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    transition: opacity var(--transition-base);
+}
+
+.input-busqueda-row button:hover {
+    opacity: 0.85;
+}

@@ -1,5 +1,5 @@
 import { PuffLoader } from "react-spinners";
-import './spinner.css'
+import '../../styles/ui/spinner.css'
 
 const Spinner = ({loading}) => {
 

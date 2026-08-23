@@ -1,0 +1,92 @@
+/* ============================================
+   CLASES UTILITARIAS RESPONSIVE
+   ============================================ */
+
+/* Ocultar en móvil */
+.hide-mobile {
+    display: block;
+}
+
+/* Ocultar en tablet */
+.hide-tablet {
+    display: block;
+}
+
+/* Ocultar en desktop */
+.hide-desktop {
+    display: block;
+}
+
+/* ===== MÓVIL (hasta 40rem) ===== */
+@media (max-width: 40rem) {
+    .hide-mobile {
+        display: none !important;
+    }
+    
+    .show-mobile-only {
+        display: block !important;
+    }
+    
+    .container-responsive {
+        padding: var(--space-3);
+    }
+}
+
+/* ===== TABLET (40.01rem a 64rem) ===== */
+@media (min-width: 40.01rem) and (max-width: 64rem) {
+    .hide-tablet {
+        display: none !important;
+    }
+    
+    .container-responsive {
+        padding: var(--space-5);
+    }
+}
+
+/* ===== DESKTOP (más de 64.01rem) ===== */
+@media (min-width: 64.01rem) {
+    .hide-desktop {
+        display: none !important;
+    }
+    
+    .container-responsive {
+        padding: var(--space-6);
+    }
+}
+
+
+
+
+/* ============================================
+   BREAKPOINTS UTILITARIOS
+   ============================================ */
+
+/* Móvil pequeño (hasta 30rem = 480px) */
+@media (max-width: 30rem) {
+    /* Clases utilitarias para móvil pequeño */
+}
+
+/* Móvil grande (hasta 40rem = 640px) */
+@media (max-width: 40rem) {
+    /* Clases utilitarias para móvil grande */
+}
+
+/* Tablet (40.01rem a 48rem = 641px a 768px) */
+@media (min-width: 40.01rem) and (max-width: 48rem) {
+    /* Clases utilitarias para tablet */
+}
+
+/* Tablet grande (48.01rem a 64rem = 769px a 1024px) */
+@media (min-width: 48.01rem) and (max-width: 64rem) {
+    /* Clases utilitarias para tablet grande */
+}
+
+/* Laptop (64.01rem a 80rem = 1025px a 1280px) */
+@media (min-width: 64.01rem) and (max-width: 80rem) {
+    /* Clases utilitarias para laptop */
+}
+
+/* Desktop (más de 80.01rem = 1281px+) */
+@media (min-width: 80.01rem) {
+    /* Clases utilitarias para desktop */
+}

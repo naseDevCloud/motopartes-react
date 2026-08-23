@@ -1,193 +1,95 @@
-*{
-  box-sizing:border-box;
-  margin: 0;
-  padding: 0;
-  scroll-behavior: smooth;
-}
-:root{
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+/* Importar archivos de estilos globales */
+@import './styles/ui/variables.css';
+@import './styles/ui/breakpoints.css';
+@import './styles/ui/global.css';
 
-  /*Medidas imagenes*/
-  --producto-imagen-alto: 200px;
-  --producto-detalle-imagen-max: 500px;
-  --producto-imagen-bg: #f8f9fa;
-
-    /*Variables de colores*/
-  --bgprimary:#242424;
-  --fontcolor:rgba(255, 255, 255, 0.87);
-  --fontrever:#000000;
-
-  --bgNavbar:rgb(58, 59, 59);
-  --bgicategory:rgb(85, 84, 84);
-  --textfilterh:#dedede;
-  --bgfooter:rgb(82, 19, 19);
-  --colorfooter:#cecece;
-
-  --bglphome:rgb(78, 27, 27);
-
-  --bgfilter:rgb(190, 190, 190);
-  --bgItem: rgb(110, 110, 110);
-
-  /*Variable producto detallado*/
-  --categorydetail:rgb(196, 196, 196);
-  --bordercategoryd:#fff;
-  --colordetailp:rgb(153, 153, 153);
-
-  --stepbg:rgb(255, 73, 73);
-
-  --bgqueryclient:rgb(70, 69, 69);
-
-  /*Colores lANDING PAGE GARAGE*/
-
-  --textRed:rgb(146, 37, 37);
-
-
-  color-scheme: light dark;
-  color: var(--fontcolor);
-  background-color: var(--bgprimary);
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  
+/* ============================================
+   VARIABLES DE TEMA (COLORES)
+   ============================================ */
+:root {
+    /* ===== COLORES PRINCIPALES ===== */
+    --bgprimary: #242424;
+    --fontcolor: rgba(255, 255, 255, 0.87);
+    --fontrever: #000000;
+    
+    --bgNavbar: rgb(58, 59, 59);
+    --bgicategory: rgb(85, 84, 84);
+    --textfilterh: #dedede;
+    --bgfooter: rgb(82, 19, 19);
+    --colorfooter: #cecece;
+    
+    --bglphome: rgb(78, 27, 27);
+    
+    --bgfilter: rgb(190, 190, 190);
+    --bgItem: rgb(110, 110, 110);
+    
+    --categorydetail: rgb(196, 196, 196);
+    --bordercategoryd: #fff;
+    --colordetailp: rgb(153, 153, 153);
+    
+    --stepbg: rgb(255, 73, 73);
+    
+    --bgqueryclient: rgb(70, 69, 69);
+    
+    --textRed: rgb(146, 37, 37);
+    
+    /* ===== MEDIDAS DE IMÁGENES ===== */
+    --producto-imagen-alto: 12.5rem;        /* 200px */
+    --producto-detalle-imagen-max: 31.25rem; /* 500px */
+    --producto-imagen-bg: #f8f9fa;
+    
+    color-scheme: light dark;
 }
 
-
-/*Estado forzado oscuro*/
-:root[data-theme='dark']{
-  --bgprimary:#242424;
-  --fontcolor:rgba(255, 255, 255, 0.87);
-  --fontrever:#000000;
-
-  --bgNavbar:rgb(58, 59, 59);
-  --bgicategory:rgb(85, 84, 84);
-  --textfilterh:#dedede;
-
-  --bgfilter:rgb(190, 190, 190);
-  --bglphome:rgb(78, 27, 27);
-
-  --categorydetail:rgb(196, 196, 196);
-  --bordercategoryd:#fff;
-  --colordetailp:rgb(153, 153, 153);
-
-  --bgqueryclient:rgb(70, 69, 69);
-  
+/* ===== TEMA OSCURO ===== */
+:root[data-theme='dark'] {
+    --bgprimary: #242424;
+    --fontcolor: rgba(255, 255, 255, 0.87);
+    --fontrever: #000000;
+    --bgNavbar: rgb(58, 59, 59);
+    --bgicategory: rgb(85, 84, 84);
+    --textfilterh: #dedede;
+    --bgfilter: rgb(190, 190, 190);
+    --bglphome: rgb(78, 27, 27);
+    --categorydetail: rgb(196, 196, 196);
+    --bordercategoryd: #fff;
+    --colordetailp: rgb(153, 153, 153);
+    --bgqueryclient: rgb(70, 69, 69);
 }
 
-
-/*Estado forzado claro*/
-:root[data-theme='light']{
-  --bgprimary: #ffffff;
-  --fontcolor:#000000;
-  --fontrever:rgba(255, 255, 255, 0.87);
-
-  --bgNavbar:rgb(146, 146, 146);
-  --bgicategory:rgb(146, 146, 146);
-  --textfilterh:#dedede;
-
-  --bgfilter:rgb(146, 146, 146);
-  --bglphome:rgb(107, 37, 37);
-
-  --categorydetail:rgb(92, 92, 92);
-  --bordercategoryd:#000000;
-  --colordetailp:rgb(29, 28, 28);
-
-  --bgqueryclient:rgb(187, 187, 187);
-}
-
-.sangria{
-  margin-left: .5em;
-  font-size: 20px;
-}
-
-a {
-  font-weight: 500;
-  color: #ff6464;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #ff6464;
-}
-
-
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    /*Variables de colores claros*/
+/* ===== TEMA CLARO ===== */
+:root[data-theme='light'] {
     --bgprimary: #ffffff;
-    --fontcolor:#000000;
-    --fontrever:rgba(255, 255, 255, 0.87);
-
-    --bgNavbar:rgb(146, 146, 146);
-    --bgicategory:rgb(146, 146, 146);
-    --textfilterh:#dedede;
-
-    --bgfilter:rgb(146, 146, 146);
-    --bglphome:rgb(107, 37, 37);
-    --categorydetail:rgb(92, 92, 92);
-    --bordercategoryd:#000000;
-    --colordetailp:rgb(29, 28, 28);
-
-
-    --bgqueryclient:rgb(187, 187, 187);
-
-    color: var(--fontcolor);
-    background-color: var(--bgprimary);
-
-    transition: background-color .5s ease-out;
-
-
-  }
-  a:hover {
-    color: #ff6464;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+    --fontcolor: #000000;
+    --fontrever: rgba(255, 255, 255, 0.87);
+    --bgNavbar: rgb(146, 146, 146);
+    --bgicategory: rgb(146, 146, 146);
+    --textfilterh: #dedede;
+    --bgfilter: rgb(146, 146, 146);
+    --bglphome: rgb(107, 37, 37);
+    --categorydetail: rgb(92, 92, 92);
+    --bordercategoryd: #000000;
+    --colordetailp: rgb(29, 28, 28);
+    --bgqueryclient: rgb(187, 187, 187);
 }
 
-@media screen and (max-width:40rem){
-
-  .Toastify__toast-container{
-    width: 80%;
-    height: 5%;
-    top: 8%;
-    left: 20%;
-    border-radius: 8px;
-  }
-}
-
-@keyframes carga-imagen{
-    from{
-        background-color: rgb(190, 190, 190);
-    }
-    to{
-        background-color: rgb(110, 110, 110);
+/* ===== PREFERENCIA DEL SISTEMA ===== */
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme='dark']) {
+        --bgprimary: #ffffff;
+        --fontcolor: #000000;
+        --fontrever: rgba(255, 255, 255, 0.87);
+        --bgNavbar: rgb(146, 146, 146);
+        --bgicategory: rgb(146, 146, 146);
+        --textfilterh: #dedede;
+        --bgfilter: rgb(146, 146, 146);
+        --bglphome: rgb(107, 37, 37);
+        --categorydetail: rgb(92, 92, 92);
+        --bordercategoryd: #000000;
+        --colordetailp: rgb(29, 28, 28);
+        --bgqueryclient: rgb(187, 187, 187);
+        color: var(--fontcolor);
+        background-color: var(--bgprimary);
+        transition: background-color 0.5s ease-out;
     }
 }

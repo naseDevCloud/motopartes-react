@@ -1,4 +1,5 @@
-import React from 'react';
+import '../../styles/admin/admin.css';
+import '../../styles/admin/login.css';
 import AdminSidebar from './AdminSidebar';
 import { useSidebar } from '../../hooks/useSidebar';
 import { FaBars } from 'react-icons/fa';

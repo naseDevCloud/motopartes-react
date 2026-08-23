@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaEdit, FaEye, FaEyeSlash, FaTrash } from 'react-icons/fa';
 import EstadoBadge from './EstadoBadge';
-import { URL_IMG } from '../../../endpoint/api';
+import { URL_IMG } from '../../services/api';
 
 /**
  * Tarjeta de producto para la vista de administración

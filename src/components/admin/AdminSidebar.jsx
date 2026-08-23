@@ -7,7 +7,7 @@ import {
     FaChevronLeft, FaChevronRight, FaBars, FaTimes,FaClock 
 } from 'react-icons/fa';
 
-import { authService } from '../../../endpoint/authServices';
+import { authService} from '../../services/authServices.js';
 
 const ICON_MAP = {
     FaChartBar: FaChartBar,

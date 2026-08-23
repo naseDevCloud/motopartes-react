@@ -1,0 +1,142 @@
+/* ============================================
+   PLACEHOLDER - CARGA DE PRODUCTO DETALLADO
+   ============================================ */
+
+.placeholder-product_detail {
+    width: 100%;
+    height: 90vh;
+    display: flex;
+    padding: var(--space-12) 0 var(--space-6) 0;
+    gap: var(--space-6);
+}
+
+.placeholder-content_detail {
+    width: 50%;
+    height: 100%;
+    align-content: start;
+}
+
+.place-img {
+    width: 80%;
+    height: 75%;
+    background-color: var(--bgItem);
+    margin: 0 auto;
+    border-radius: var(--radius-xl);
+    animation-name: carga-imagen;
+    animation-duration: 1.5s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+.placeholder-content_detail.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.placeholder-content_detail.content hr {
+    animation-name: carga-hr;
+    animation-duration: 1.5s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+.title-placeholder {
+    width: 100%;
+    height: 50%;
+}
+
+.title-placeholder hr {
+    border: var(--space-3) solid;
+    border-radius: var(--radius-md);
+    width: 80%;
+    margin: var(--space-2) 0;
+}
+
+.title-placeholder hr:nth-child(3) {
+    width: 40%;
+}
+
+.title-placeholder hr:last-child {
+    width: 20%;
+}
+
+.button-placeholder {
+    width: 100%;
+    height: 50%;
+}
+
+.button-placeholder hr {
+    border: var(--space-3) solid;
+    border-radius: var(--radius-md);
+    width: 22%;
+    margin: var(--space-2) 0;
+}
+
+.button-placeholder hr:last-child {
+    width: 30%;
+}
+
+/* Placeholder productos relacionados */
+.placeholder-related {
+    width: 85%;
+    height: 50%;
+    background-color: var(--bglphome);
+    margin: 0 auto;
+    border-radius: var(--radius-xl);
+    font-size: var(--text-xl);
+    text-align: center;
+    align-content: center;
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .placeholder-product_detail {
+        flex-direction: column;
+        padding: var(--space-5) var(--space-2);
+        gap: 0;
+        justify-content: center;
+        height: auto;
+        min-height: 90vh;
+    }
+
+    .placeholder-content_detail {
+        width: 100%;
+        height: 50%;
+    }
+
+    .placeholder-content_detail.content {
+        margin: var(--space-6);
+    }
+
+    .place-img {
+        width: 90%;
+        height: 60%;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .placeholder-product_detail {
+        padding: var(--space-8) 0 var(--space-4) 0;
+        gap: var(--space-4);
+    }
+
+    .place-img {
+        width: 85%;
+        height: 65%;
+    }
+}
+
+@keyframes carga-hr {
+    from {
+        border: var(--space-3) solid rgb(190, 190, 190);
+    }
+    to {
+        border: var(--space-3) solid rgb(110, 110, 110);
+    }
+}

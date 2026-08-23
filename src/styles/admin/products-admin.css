@@ -1,0 +1,362 @@
+/* ============================================
+   ADMIN DASHBOARD - PÁGINA DE PRODUCTOS
+   ============================================ */
+
+.dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.btn-agregar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    background: var(--stepbg);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    transition: opacity var(--transition-base);
+}
+
+.btn-agregar:hover {
+    opacity: 0.85;
+}
+
+.producto-form-container {
+    width: 100%;
+    background-color: var(--bgItem);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    margin-bottom: var(--space-4);
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-header h2 {
+    margin: 0;
+    color: var(--fontcolor);
+    font-size: var(--text-xl);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+.form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--fontcolor);
+    opacity: 0.8;
+    font-size: var(--text-sm);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group select {
+    width: 100%;
+    padding: var(--space-3);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-sm);
+    color: var(--fontcolor);
+    font-size: var(--text-base);
+}
+
+.form-group select option {
+    background: var(--bgprimary);
+    color: var(--fontcolor);
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    font-size: var(--text-base);
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--stepbg);
+}
+
+.image-upload {
+    position: relative;
+}
+
+.image-upload input[type="file"] {
+    display: none;
+}
+
+.image-label {
+    display: block;
+    cursor: pointer;
+}
+
+.image-preview {
+    width: 7.5rem;
+    height: 7.5rem;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.image-placeholder {
+    width: 7.5rem;
+    height: 7.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--fontcolor);
+    opacity: 0.6;
+    font-size: var(--text-sm);
+    transition: all var(--transition-base);
+}
+
+.image-placeholder:hover {
+    opacity: 1;
+    border-color: var(--stepbg);
+}
+
+.motos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-2);
+    max-height: 200px;
+    overflow-y: auto;
+    padding: var(--space-2);
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: var(--radius-sm);
+}
+
+.moto-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-base);
+}
+
+.moto-checkbox:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.moto-checkbox input[type="checkbox"] {
+    accent-color: var(--stepbg);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Grid de productos */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+    width: 100%;
+}
+
+.producto-card {
+    background-color: var(--bgItem);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.producto-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.producto-card.no-publicado {
+    opacity: 0.6;
+}
+
+.producto-imagen {
+    width: 100%;
+    height: 11.25rem; /* 180px */
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-imagen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fontcolor);
+    opacity: 0.5;
+}
+
+.badge-descuento-admin {
+    position: absolute;
+    top: var(--space-2);
+    right: var(--space-2);
+    background: #e74c3c;
+    color: white;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    z-index: 2;
+}
+
+.producto-info {
+    padding: var(--space-4);
+}
+
+.producto-info h3 {
+    margin: 0 0 var(--space-2) 0;
+    font-size: var(--text-base);
+    color: var(--fontcolor);
+}
+
+.producto-info h5 {
+    margin: 0 0 var(--space-2) 0;
+    font-size: var(--text-sm);
+    color: var(--fontcolor);
+    text-align: left;
+}
+
+.producto-detalles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-2);
+}
+
+.producto-categoria {
+    font-size: var(--text-xs);
+    opacity: 0.7;
+    font-weight: var(--font-weight-semibold);
+}
+
+.producto-precio,
+.precio-oferta-admin {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--text-lg);
+    color: var(--stepbg);
+}
+
+.producto-precios-admin {
+    width: 60%;
+    display: flex;
+    justify-content: right;
+    gap: var(--space-2);
+}
+
+.precio-original-admin {
+    opacity: 0.7;
+    font-weight: var(--font-weight-semibold);
+    text-decoration: line-through;
+}
+
+.producto-estado {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-sm);
+}
+
+.estado-publicado { color: #27ae60; display: flex; align-items: center; gap: 5px; }
+.estado-oculto { color: #e74c3c; display: flex; align-items: center; gap: 5px; }
+
+.producto-acciones {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.btn-editar,
+.btn-ocultar,
+.btn-publicar,
+.btn-eliminar-producto {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: var(--space-2);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    transition: all var(--transition-base);
+}
+
+.btn-editar {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498db;
+}
+
+.btn-editar:hover { background: #3498db; color: white; }
+
+.btn-ocultar {
+    background: rgba(243, 156, 18, 0.2);
+    color: #f39c12;
+}
+
+.btn-ocultar:hover { background: #f39c12; color: white; }
+
+.btn-publicar {
+    background: rgba(39, 174, 96, 0.2);
+    color: #27ae60;
+}
+
+.btn-publicar:hover { background: #27ae60; color: white; }
+
+.btn-eliminar-producto {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+}
+
+.btn-eliminar-producto:hover { background: #e74c3c; color: white; }
+
+.productos-filtros {
+    width: 100%;
+    margin: 0;
+}
+
+.resultados-count {
+    margin: 0;
+    padding: 0;
+}

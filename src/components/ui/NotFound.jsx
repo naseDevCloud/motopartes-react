@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import './notfound.css'
+import '../../styles/ui/notfound.css'
 
 const NotFound = () => {
   return (

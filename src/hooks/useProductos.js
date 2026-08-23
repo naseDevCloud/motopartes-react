@@ -1,7 +1,7 @@
 // hooks/useProductos.js
 
 import { useState, useCallback } from 'react';
-import { adminApi } from '../../endpoint/adminApi';
+import { adminApi } from '../services/adminApi';
 
 export const useProductos = () => {
     const [productos, setProductos] = useState([]);

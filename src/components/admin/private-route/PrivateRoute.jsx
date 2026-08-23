@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { authService } from '../../../../endpoint/authServices.js'; 
+import { authService } from '../../../services/authServices.js'; 
 import Spinner from '../../ui/Spinner.jsx'
 
 /**

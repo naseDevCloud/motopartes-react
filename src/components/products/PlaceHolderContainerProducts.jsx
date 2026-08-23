@@ -1,4 +1,4 @@
-import './containerProducts.css'
+import '../../styles/products/containerProducts.css'
 import PlaceHolderItem from "./PlaceHolderItem";
 
 const PlaceHolderContainerProducts = () => {

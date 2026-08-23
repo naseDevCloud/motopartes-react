@@ -1,0 +1,94 @@
+/* ============================================
+   ADMIN DASHBOARD - ESTADÍSTICAS Y FILTROS
+   ============================================ */
+
+/* ========== ESTADÍSTICAS ========== */
+.stats-grid {
+    background-color: var(--bgItem);
+    display: flex;
+    width: 60%;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    padding: var(--space-2);
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: var(--text-xl);
+    color: var(--fontcolor);
+    margin-bottom: var(--space-1);
+}
+
+.stat-card span {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--text-lg);
+    color: var(--fontcolor);
+}
+
+.stat-card span.warning { color: #f39c12; }
+.stat-card span.success { color: #27ae60; }
+.stat-card span.error { color: #e74c3c; }
+
+/* ========== FILTROS ========== */
+.filtros-bar {
+    display: flex;
+    gap: var(--space-4);
+    width: 54%;
+    margin: var(--space-4) var(--space-2) var(--space-2) var(--space-2);
+}
+
+.busqueda-box {
+    flex: 1;
+    position: relative;
+    background-color: var(--bgItem);
+    border-radius: var(--radius-md);
+}
+
+.busqueda-box .search-icon {
+    position: absolute;
+    left: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fontcolor);
+    opacity: 0.6;
+}
+
+.busqueda-box input {
+    width: 100%;
+    padding: var(--space-3) var(--space-3) var(--space-3) 2.5rem;
+    background: transparent;
+    border: none;
+    color: var(--fontcolor);
+    font-size: var(--text-base);
+    border-radius: var(--radius-md);
+    outline: none;
+}
+
+.busqueda-box input::placeholder {
+    color: var(--fontcolor);
+    opacity: 0.5;
+}
+
+.filtro-estado {
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--bgItem);
+    border: none;
+    border-radius: var(--radius-md);
+    color: var(--fontcolor);
+    font-size: var(--text-base);
+    min-width: 12.5rem; /* 200px */
+    cursor: pointer;
+    outline: none;
+}
+
+.filtro-estado option {
+    background-color: var(--bgprimary);
+    color: var(--fontcolor);
+}

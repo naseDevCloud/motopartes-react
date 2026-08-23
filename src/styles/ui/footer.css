@@ -1,0 +1,233 @@
+/* ============================================
+   FOOTER - PIE DE PÁGINA
+   ============================================ */
+
+.base-footer {
+    width: 100%;
+    height: 50vh;
+    margin-top: auto;
+    background-color: var(--bgfooter);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    color: var(--colorfooter);
+}
+
+/* Contenedor de información */
+.container-footer {
+    width: 100%;
+    height: 83%;
+    overflow: hidden;
+    padding: var(--space-2);
+    gap: var(--space-4);
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.submenu-footer {
+    width: 20%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.submenu-footer.listado {
+    text-align: right;
+}
+
+.submenu-footer.listado h4 {
+    font-size: var(--text-xl);
+}
+
+.minilist-footer {
+    margin-top: var(--space-4);
+    color: grey;
+    list-style: none;
+}
+
+.minilist-footer li {
+    color: inherit;
+    transition: color var(--transition-base);
+    cursor: pointer;
+}
+
+.minilist-footer li:hover {
+    color: #fff;
+}
+
+.logo-footer {
+    width: 45%;
+    height: 45%;
+}
+
+.logo-footer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.text-footer {
+    text-align: justify;
+    color: rgb(206, 202, 202);
+}
+
+.socialmedia-footer {
+    width: 100%;
+    height: 100%;
+    align-content: start;
+    text-align: right;
+}
+
+.socialmedia-footer h3 {
+    padding: var(--space-2) 0;
+}
+
+.socialmedia-footer svg {
+    height: 2em;
+    width: 2em;
+    margin: var(--space-2);
+    transition: color var(--transition-base);
+    cursor: pointer;
+}
+
+.socialmedia-footer svg:hover {
+    color: #fff;
+}
+
+/* Sección de copyright */
+.copyright-footer {
+    width: 100%;
+    height: 17%;
+    margin-top: var(--space-2);
+    display: flex;
+    justify-content: space-between;
+}
+
+.text-copyright {
+    width: 25%;
+    height: 100%;
+}
+
+.copyright-text {
+    font-family: fantasy;
+}
+
+.nasedev-footer {
+    width: 5%;
+    height: 100%;
+    margin-right: 2em;
+    position: relative;
+}
+
+.nasedev-footer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.8);
+    filter: drop-shadow(5px 5px 15px #fff);
+}
+
+.text-absoluto {
+    display: block;
+    position: absolute;
+    left: -9em;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .base-footer {
+        padding: var(--space-4);
+        height: 55vh;
+    }
+
+    .container-footer {
+        justify-content: space-between;
+        height: 40%;
+    }
+
+    .submenu-footer {
+        width: 40%;
+    }
+
+    .submenu-footer.no-mobile {
+        display: none;
+        visibility: hidden;
+    }
+
+    .submenu-footer.listado {
+        text-align: left;
+    }
+
+    .submenu-footer.listado h4 {
+        font-size: var(--text-base);
+    }
+
+    .minilist-footer {
+        margin-top: var(--space-1);
+    }
+
+    .minilist-footer li {
+        font-size: var(--text-sm);
+    }
+
+    .socialmedia-footer h3 {
+        font-size: var(--text-base);
+    }
+
+    .socialmedia-footer svg {
+        height: 1.5em;
+        width: 1.5em;
+    }
+
+    .copyright-footer {
+        flex-direction: column-reverse;
+        height: 40%;
+    }
+
+    .text-copyright {
+        width: 100%;
+        height: 50%;
+        text-align: left;
+    }
+
+    .copyright-text {
+        transform: scale(0.8);
+    }
+
+    .nasedev-footer {
+        width: 100%;
+        height: 50%;
+        align-content: center;
+        text-align: right;
+    }
+
+    .nasedev-footer img {
+        transform: scale(1.2) translateY(-0.1rem);
+        width: 20%;
+        height: 100%;
+    }
+
+    .text-absoluto {
+        display: none;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .base-footer {
+        height: 45vh;
+        padding: var(--space-5);
+    }
+
+    .submenu-footer {
+        width: 25%;
+    }
+
+    .nasedev-footer {
+        width: 8%;
+    }
+}

@@ -1,4 +1,4 @@
-import './itemProduct.css'
+import '../../styles/products/itemProduct.css'
 
 const PlaceHolderItem = () => {
   return (

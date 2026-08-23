@@ -3,7 +3,7 @@ import { GiCartwheel } from "react-icons/gi";
 import { MdElectricBolt } from "react-icons/md";
 import { GiFullMotorcycleHelmet } from "react-icons/gi";
 import { FaMotorcycle } from "react-icons/fa";
-import './categoryHome.css';
+import '../../styles/home/categoryHome.css';
 
 const CategoryHome = () => {
   const navigate = useNavigate();

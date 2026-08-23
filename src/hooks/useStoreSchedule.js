@@ -1,6 +1,6 @@
 // hooks/useStoreSchedule.js
 import { useState, useEffect } from 'react';
-import { BASE_URL } from '../../endpoint/api';
+import { BASE_URL } from '../services/api';
 
 export const useStoreSchedule = () => {
     const [schedule, setSchedule] = useState(null);

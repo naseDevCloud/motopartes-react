@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FaSave, FaTimes, FaImage } from 'react-icons/fa';
 
-import { URL_IMG } from '../../../endpoint/api';
+import { URL_IMG } from '../../services/api';
 
 /**
  * Formulario reutilizable para crear/editar productos

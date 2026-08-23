@@ -1,7 +1,7 @@
 // hooks/useCotizaciones.js
 
 import { useState, useCallback } from 'react';
-import {adminApi} from '../../endpoint/adminApi';
+import {adminApi} from '../services/adminApi';
 import { toast } from 'react-toastify';
 
 /**

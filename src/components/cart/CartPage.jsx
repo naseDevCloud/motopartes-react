@@ -1,6 +1,6 @@
 // pages/CartPage.jsx
 
-import './cartPage.css'
+import '../../styles/cart/cartPage.css'
 import { Link } from 'react-router-dom';
 import SummaryBox from './SummaryBox'
 import StepShop from '../ui/StepShop'

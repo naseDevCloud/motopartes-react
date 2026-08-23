@@ -1,9 +1,9 @@
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
-import './containerProducts.css';
+import '../../styles/products/containerProducts.css';
 import ItemProduct from './ItemProduct';
 import { IoMdOptions } from "react-icons/io";
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { BASE_URL } from '../../../endpoint/api';
+import { BASE_URL } from '../../services/api';
 import Pagination from './Pagination';
 
 const ContainerProducts = () => {

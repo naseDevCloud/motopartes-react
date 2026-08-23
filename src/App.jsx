@@ -1,25 +1,25 @@
 import './App.css';
 import { useState, useEffect } from 'react';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
-import MainLayout from './layout/MainLayout';
+import MainLayout from './layouts/MainLayout';
 import HomePage from './components/home/HomePage';
 import AllProducts from './components/products/AllProducts';
 import NotFound from './components/ui/NotFound';
 import ProductPage from './components/product-detail/ProductPage';
-import api from '../endpoint/api';
+import api from './services/api';
 import CartPage from './components/cart/CartPage';
 import Checkout from './components/checkout/Checkout';
 import { CheckoutProvider } from './contexts/CheckoutContext';
 import Resumen from './components/checkout/Resumen';
 import PrivateRoute from './components/admin/private-route/PrivateRoute';
-import LoginPage from './components/pages/admin/LoginPage';
-import SeguimientoCotizacion from './components/query-client/SeguimientoCotizacion';
-import AdminDashboard from './components/pages/admin/AdminDashboard';
+import LoginPage from './pages/admin/LoginPage';
+import SeguimientoCotizacion from './components/tracking/SeguimientoCotizacion';
+import AdminDashboard from './pages/admin/AdminDashboard';
 import StoreScheduleManager from './components/admin/StoreScheduleManager';
-import CotizacionesPage from './components/pages/admin/CotizacionesPage';
-import ProductosPage from './components/pages/admin/ProductosPage';
-import ConfiguracionPage from './components/pages/admin/ConfiguracionPage';
-import LpGarage from './components/pages/landing-page-garage/LpGarage.jsx';
+import CotizacionesPage from './pages/admin/CotizacionesPage';
+import ProductosPage from './pages/admin/ProductosPage';
+import ConfiguracionPage from './pages/admin/ConfiguracionPage';
+import LpGarage from './pages/garage/LpGarage.jsx';
 
 
 function App() {

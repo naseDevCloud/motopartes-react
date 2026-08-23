@@ -1,4 +1,4 @@
-import './miniLandingPage.css'
+import '../../styles/home/miniLandingPage.css'
 
 const MiniLandingPageHome = () => {
   return (

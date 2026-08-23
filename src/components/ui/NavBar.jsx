@@ -4,7 +4,7 @@ import { FaCartShopping, FaCloudSun } from 'react-icons/fa6';
 import { FaSearch } from "react-icons/fa";
 import { IoMenu } from "react-icons/io5";
 import { BsCloudMoon } from "react-icons/bs";
-import './navbar.css';
+import '../../styles/ui/navbar.css';
 import { useState } from 'react';
 
 const NavBar = ({ numCartItems }) => {

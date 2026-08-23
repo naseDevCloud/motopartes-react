@@ -1,4 +1,4 @@
-import './footer.css'
+import '../../styles/ui/footer.css'
 import { FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 

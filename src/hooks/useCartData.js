@@ -1,6 +1,6 @@
 // hooks/useCartData.js - MANTENER COMO ESTABA
 import { useState, useEffect, useCallback } from "react";
-import api from "../../endpoint/api";
+import api from '../services/api';
 import { useCheckout } from "../contexts/CheckoutContext";
 import useVESPrice from "./useVESPrice";
 import { toast } from 'react-toastify';

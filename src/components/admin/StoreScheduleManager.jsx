@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FaClock, FaEdit, FaSave, FaTimes, FaCheckCircle, FaTimesCircle, FaCoffee } from 'react-icons/fa';
 import { toast } from 'react-toastify';
-import { adminApi } from '../../../endpoint/adminApi';
+import { adminApi } from '../../services/adminApi';
 import AdminLayout from './AdminLayout';
 import Spinner from '../ui/Spinner';
 

@@ -1,0 +1,165 @@
+/* ============================================
+   BAR INFO - INFORMACIÓN CON ICONOS
+   ============================================ */
+
+.bar-range {
+    width: 100%;
+    height: 20vh;
+    padding: var(--space-2) 10em;
+    display: flex;
+    gap: 15em;
+    justify-content: start;
+    overflow: visible;
+    animation: disappear both;
+    animation-timeline: view(block);
+    animation-range: contain 60% cover 100%;
+}
+
+.subtitle-bar {
+    width: 25%;
+    height: 100%;
+    text-align: left;
+    align-content: center;
+    animation: moveX both;
+    animation-timeline: view(block);
+    animation-range: entry 15% entry 100%;
+    will-change: transform, opacity;
+}
+
+.subtitle-bar .text-red.bar {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-bold);
+}
+
+.subtitle-bar h2 {
+    font-size: var(--text-2xl);
+}
+
+.container-icon_bar {
+    width: 75%;
+    height: 100%;
+    display: flex;
+    gap: var(--space-12);
+    animation: reveal both;
+    animation-timeline: view(block);
+    animation-range: entry 80% entry 130%;
+    will-change: transform, opacity, filter;
+}
+
+.container-icon_bar .icon-item_bar {
+    animation: reveal both;
+    animation-timeline: view(block);
+    animation-range: entry 0% entry 100%;
+    will-change: transform, opacity, filter;
+}
+
+/* Stagger effect */
+.container-icon_bar .icon-item_bar:nth-child(1) { animation-range: entry 0% entry 100%; }
+.container-icon_bar .icon-item_bar:nth-child(2) { animation-range: entry 10% entry 100%; }
+.container-icon_bar .icon-item_bar:nth-child(3) { animation-range: entry 20% entry 100%; }
+.container-icon_bar .icon-item_bar:nth-child(4) { animation-range: entry 30% entry 100%; }
+
+.icon-item_bar {
+    width: 25%;
+    height: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.icon-item_bar svg {
+    width: 100%;
+    font-size: 2.375rem !important;
+    color: var(--textRed);
+    transition: transform var(--transition-base);
+}
+
+.icon-item_bar svg:hover {
+    transform: rotate(-30deg) scale(0.8);
+}
+
+.icon-item_bar span {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-base);
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .bar-range {
+        height: 45vh;
+        flex-direction: column;
+        padding: var(--space-5) var(--space-6);
+        gap: var(--space-4);
+    }
+
+    .subtitle-bar {
+        width: 100%;
+        height: 20%;
+        animation-range: entry 60% contain 50%;
+    }
+
+    .subtitle-bar h2 {
+        font-size: var(--text-2xl);
+    }
+
+    .subtitle-bar h2 br {
+        display: none;
+    }
+
+    .container-icon_bar {
+        width: 100%;
+        height: 80%;
+        flex-wrap: wrap;
+        gap: 0em;
+        justify-content: center;
+        animation-range: entry 100% entry 140%;
+    }
+
+    .icon-item_bar {
+        width: 45%;
+        height: 50%;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .bar-range {
+        padding: var(--space-2) var(--space-8);
+        gap: var(--space-10);
+    }
+
+    .container-icon_bar {
+        gap: var(--space-6);
+    }
+}
+
+@keyframes reveal {
+    from {
+        filter: saturate(0) contrast(1.5) brightness(0.4) blur(10px);
+        opacity: 0;
+        scale: 0.85;
+        translate: 0 6rem;
+    }
+    to {
+        filter: saturate(1) contrast(1) brightness(1) blur(0px);
+        opacity: 1;
+        scale: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes moveX {
+    from {
+        transform: translateX(-150%);
+        scale: 0.80;
+    }
+    to {
+        transform: translateX(0);
+        scale: 1;
+    }
+}

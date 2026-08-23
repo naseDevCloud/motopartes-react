@@ -1,4 +1,4 @@
-import './pagination.css'
+import '../../styles/products/pagination.css'
 const Pagination = ({ 
   currentPage, 
   totalPages, 
