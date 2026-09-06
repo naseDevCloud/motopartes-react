@@ -13,13 +13,13 @@
    RESPONSIVE - MÓVIL
    ============================================ */
 @media screen and (max-width: 40rem) {
-    .container-home {
+    .main-content_index > .content-primary > .container-home {
         display: flex;
         flex-direction: column;
         flex-wrap: nowrap;
         width: 100%;
         min-height: 100vh;
-        padding: var(--space-4);
+        padding:0;
         gap: var(--space-5);
     }
 }

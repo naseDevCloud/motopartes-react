@@ -73,31 +73,48 @@
    ============================================ */
 @media screen and (max-width: 40rem) {
     .endpage-home {
-        height: 25vh;
+        height: 30vh;
     }
 
     .endpage-home hr {
-        margin-bottom: var(--space-4);
+        display: none;
+        visibility: hidden;
+    }
+    .container-details_info{
+        
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        padding-bottom: var(--space-2);
     }
 
     .details-info {
-        width: 30%;
-        flex-direction: column;
+        width: 100%;
+        height: 30%;
+        flex-direction: row;
         justify-content: start;
+        border-bottom:var(--fontcolor) 1px solid;
+        gap: 0;
+        padding: var(--space-2);
+    }
+    .details-info:last-child{
+        border-bottom: none;
     }
 
     .details-info svg {
-        font-size: 2em;
+        font-size: 3em;
     }
 
     .text_detail-info {
         width: 100%;
         height: 80%;
-        text-align: center;
+        text-align: left;
+        align-content: center;
+        margin-left: var(--space-4);
     }
 
     .text_detail-info h5 {
-        font-size: var(--text-xs);
+        font-size: var(--text-base);
         margin-bottom: var(--space-1);
     }
 

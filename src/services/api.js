@@ -1,48 +1,72 @@
-import axios from 'axios'
-//import {jwtDecode} from 'jwt-decode'
+import axios from 'axios';
+import { 
+    getAccessToken, 
+    getRefreshToken, 
+    isTokenExpired,
+    setAccessToken,
+    handleSessionExpired,
+} from '../utils/secureStorage';
 
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
 
-export const BASE_URL = 'http://127.0.0.1:8000/api';
-
-export const URL_IMG=  'http://127.0.0.1:8000';
+const URL_IMG = import.meta.env.VITE_URL_IMG || 'http://localhost:8000';
 
 const api = axios.create({
     baseURL: BASE_URL,
+    headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+    },
+    timeout: 15000,
+});
 
-    });
-
-
-
-export const productAPI = {
-        // Obtener productos paginados con filtros
-        getProductos: async (filters = {}, page = 1, pageSize = 12) => {
-            const params = new URLSearchParams();
-            
-            // Filtros
-            if (filters.categoria) params.append('categoria', filters.categoria);
-            if (filters.moto) params.append('moto', filters.moto);
-            if (filters.marca) params.append('marca', filters.marca);
-            if (filters.modelo) params.append('modelo', filters.modelo);
-            if (filters.search) params.append('search', filters.search);
-            if (filters.precio_min) params.append('precio_min', filters.precio_min);
-            if (filters.precio_max) params.append('precio_max', filters.precio_max);
-            if (filters.orden) params.append('orden', filters.orden);
-            
-            // Paginación
-            params.append('page', page);
-            params.append('page_size', pageSize);
-            
-            const url = `${BASE_URL}/productos/?${params.toString()}`;
-            
-            try {
-            const response = await fetch(url);
-            const data = await response.json();
-            return data;
-            } catch (error) {
-            console.error('Error fetching productos:', error);
-            throw error;
+// Interceptor de peticiones
+api.interceptors.request.use(
+    async (config) => {
+        const token = getAccessToken();
+        
+        if (token) {
+            if (isTokenExpired(token)) {
+                // Intentar renovar token
+                const refreshToken = getRefreshToken();
+                
+                if (refreshToken) {
+                    try {
+                        const response = await axios.post(`${BASE_URL}/auth/refresh/`, {
+                            refresh: refreshToken,
+                        });
+                        
+                        const newAccessToken = response.data.access;
+                        setAccessToken(newAccessToken);
+                        config.headers.Authorization = `Bearer ${newAccessToken}`;
+                    } catch (error) {
+                        handleSessionExpired();
+                        return Promise.reject('Sesión expirada');
+                    }
+                } else {
+                    handleSessionExpired();
+                    return Promise.reject('No hay refresh token');
+                }
+            } else {
+                config.headers.Authorization = `Bearer ${token}`;
             }
         }
-    };
+        
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
 
-export default api
+// Interceptor de respuestas
+api.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response?.status === 401) {
+            handleSessionExpired();
+        }
+        return Promise.reject(error);
+    }
+);
+
+export { BASE_URL, URL_IMG };
+export default api;

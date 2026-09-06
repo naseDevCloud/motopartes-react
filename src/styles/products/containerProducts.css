@@ -1,124 +1,6 @@
 /* ============================================
-   CONTAINER PRODUCTS - FILTROS Y GRID
+   CONTAINER PRODUCTS - GRID DE PRODUCTOS
    ============================================ */
-
-.container-filter_product {
-    width: 20%;
-    background-color: var(--bgfilter);
-    padding: var(--space-4);
-    box-sizing: border-box;
-}
-
-/* Filtros PC */
-.filter-product_pc {
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    padding-right: var(--space-2);
-}
-
-.filters-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-5);
-    padding-bottom: var(--space-2);
-    border-bottom: 1px solid #303030;
-}
-
-.filters-header h3 {
-    margin: 0;
-    font-size: var(--text-lg);
-    color: #303030;
-}
-
-.reset-filters-btn {
-    background: none;
-    border: none;
-    color: #dc3545;
-    cursor: pointer;
-    font-size: var(--text-sm);
-    text-decoration: underline;
-    padding: 0;
-}
-
-.reset-filters-btn:hover {
-    color: #c82333;
-}
-
-.filter-group {
-    margin-bottom: var(--space-4);
-}
-
-.filter-group label {
-    display: block;
-    margin-bottom: var(--space-1);
-    font-weight: var(--font-weight-medium);
-    color: #303030;
-    font-size: var(--text-sm);
-}
-
-.filter-input,
-.filter-selector_product {
-    width: 100%;
-    padding: var(--space-2);
-    outline: none;
-    border: 1px solid #303030;
-    border-radius: var(--radius-sm);
-    background-color: #303030;
-    color: var(--fontcolor);
-    font-size: var(--text-sm);
-    box-sizing: border-box;
-}
-
-.filter-input:focus,
-.filter-selector_product:focus {
-    outline: none;
-    border-color: #000000;
-    box-shadow: 0 0 0 2px rgba(48, 48, 48, 0.2);
-}
-
-.price-group {
-    background-color: rgba(255, 255, 255, 0.3);
-    padding: var(--space-3);
-    border-radius: var(--radius-sm);
-}
-
-.price-inputs {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-}
-
-.price-input {
-    flex: 1;
-    padding: var(--space-2);
-    border: 1px solid #303030;
-    border-radius: var(--radius-sm);
-    text-align: center;
-    background-color: white;
-    color: #303030;
-}
-
-.price-separator {
-    color: #303030;
-    font-weight: bold;
-}
-
-.filter-results {
-    margin-top: var(--space-5);
-    padding-top: var(--space-4);
-    border-top: 1px solid #303030;
-    text-align: center;
-    font-weight: var(--font-weight-medium);
-    color: #28a745;
-}
-
-/* Filtros móvil */
-.filter-product_mobile {
-    display: none;
-    visibility: hidden;
-}
 
 .base-container_product {
     width: 80%;
@@ -166,34 +48,12 @@
     cursor: pointer;
 }
 
-.container-filter_product.placeholder {
-    animation-name: carga-imagen;
-    animation-duration: 2.5s;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
 /* ============================================
    RESPONSIVE - MÓVIL
    ============================================ */
 @media screen and (max-width: 40rem) {
-    .base-container_product { width: 100%; }
-
-    .container-filter_product {
+    .base-container_product {
         width: 100%;
-        min-height: 6vh;
-        padding: 0;
-    }
-
-    .filter-product_mobile {
-        width: 100%;
-        height: 6vh;
-        position: relative;
-        display: block;
-        visibility: visible;
-        font-size: var(--text-xl);
-        text-align: left;
-        color: #000000;
     }
 
     .container-all_product {
@@ -201,12 +61,7 @@
         margin: 0 auto;
         gap: 0;
         grid-template-columns: 1fr;
-        padding: var(--space-2) var(--space-8);
-    }
-
-    .filter-product_pc {
-        display: none;
-        visibility: hidden;
+        padding: var(--space-6) var(--space-8);
     }
 }
 
@@ -214,10 +69,6 @@
    RESPONSIVE - TABLET
    ============================================ */
 @media screen and (min-width: 40.01rem) and (max-width: 64rem) {
-    .container-filter_product {
-        width: 30%;
-    }
-
     .base-container_product {
         width: 70%;
     }

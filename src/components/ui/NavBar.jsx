@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useSimpleTheme } from '../../hooks/useSimpleTheme';
 import { FaCartShopping, FaCloudSun } from 'react-icons/fa6';
 import { FaSearch } from "react-icons/fa";
-import { IoMenu } from "react-icons/io5";
+import { IoMenu, IoClose } from "react-icons/io5";
 import { BsCloudMoon } from "react-icons/bs";
 import '../../styles/ui/navbar.css';
 import { useState } from 'react';
@@ -11,24 +11,32 @@ const NavBar = ({ numCartItems }) => {
   const { isDark, toggleTheme } = useSimpleTheme();
   const navigate = useNavigate();
   
+  // Estado para el menú móvil
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  
   // Estado para el término de búsqueda
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Función para manejar la búsqueda
   const handleSearch = () => {
     if (searchTerm.trim()) {
-      // Redirigir a la página de productos con el parámetro de búsqueda
       navigate(`/tienda/todos-los-productos/?search=${encodeURIComponent(searchTerm.trim())}`);
-      // Limpiar el campo después de buscar (opcional)
-      // setSearchTerm('');
+      setSearchTerm('');
+      setIsMenuOpen(false);
     }
   };
 
-  // Función para manejar Enter en el input
   const handleKeyPress = (e) => {
     if (e.key === 'Enter') {
       handleSearch();
     }
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+  };
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
   };
 
   return (
@@ -39,18 +47,34 @@ const NavBar = ({ numCartItems }) => {
         </Link>
       </div>
 
-      <label htmlFor="open-menu" className='label-open_menu'> 
-        <IoMenu/>
-      </label>
-      <input type="checkbox" className='open-menu' id='open-menu' />
+      {/* Botón hamburguesa (solo móvil) */}
+      <button 
+        className="btn-mobile-menu public" 
+        onClick={toggleMenu}
+        aria-label="Abrir menú"
+      >
+        <IoMenu />
+      </button>
+
+      {/* Overlay para cerrar al hacer clic fuera */}
+      {isMenuOpen && (
+        <div className="navbar-overlay" onClick={closeMenu} />
+      )}
       
-      <nav className='main-navbar'>
+      <nav className={`main-navbar ${isMenuOpen ? 'mobile-open' : ''}`}>
+        {/* Botón cerrar dentro del menú */}
+        <button className="btn-close-menu public" onClick={closeMenu} aria-label="Cerrar menú">
+          <IoClose />
+        </button>
+        
         <ul className="list-navbar">
-          <li className="item-navbar"><Link to={'/garage-probiker-VE/'}>Taller Mecanico</Link></li>
-          <li className="item-navbar">
+          <li className="item-navbar" onClick={closeMenu}>
+            <Link to={'/garage-probiker-VE/'}>Taller Mecanico</Link>
+          </li>
+          <li className="item-navbar" onClick={closeMenu}>
             <Link to={'consulta-cotizacion/'}>Tu Cotización</Link>
           </li>
-          <li className="item-navbar primary">
+          <li className="item-navbar primary" onClick={closeMenu}>
             <Link to={'tienda/todos-los-productos/'}>Productos</Link>
           </li>
           <li className='item-navbar mode-page' onClick={toggleTheme}>
@@ -83,7 +107,7 @@ const NavBar = ({ numCartItems }) => {
       </div>
       
       <div className='cart-navbar'>
-        <Link className='link-cart' to={'/carrito-compras'}>
+        <Link className='link-cart' to={'/carrito-compras'} onClick={closeMenu}>
           <FaCartShopping className='icon-nav'/>
           {numCartItems === 0 
             ? <span className='cart-item' style={{display:'none', visibility:'hidden'}}> </span>

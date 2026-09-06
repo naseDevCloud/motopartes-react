@@ -9,6 +9,7 @@ import useCartData from '../../hooks/useCartData'
 import useVESPrice from '../../hooks/useVESPrice'
 import { useStepValidation } from '../../hooks/useStepValidation';
 import { useCheckout } from '../../contexts/CheckoutContext'
+import { useStoreSchedule } from '../../hooks/useStoreSchedule';
 import { GoAlertFill } from "react-icons/go";
 import Spinner from '../ui/Spinner';
 import { useEffect, useRef } from 'react';
@@ -20,7 +21,11 @@ const CartPage = ({ updateCartCount }) => {
     const { setCurrentStep } = useCheckout();
     const { cartItem, setCartItem, cartTotal, setCartTotal, loading } = useCartData();
     const { vesRate } = useVESPrice();
+    const { isOpen, currentStatus, schedule } = useStoreSchedule();
     const dialogRef = useRef(null);
+    const horario = schedule?.days || {};
+
+   
 
     useEffect(() => {
         if(cartItem.length >= 1){
@@ -41,8 +46,13 @@ const CartPage = ({ updateCartCount }) => {
         }
     };
 
-    if (loading) return <Spinner loading={loading} />;
+    if (loading) return(
 
+        <section className='section-cart_shop'>
+            <Spinner loading={loading} />
+        </section>
+    );
+    
     if (cartItem.length < 1) {
         return (
             <section className='section-cart_shop'>
@@ -64,9 +74,13 @@ const CartPage = ({ updateCartCount }) => {
                     <h3>Horario de Atención</h3>
                     <p>Saludo biker, los pedidos se procesaran en los siguientes horarios, para la completa atención y asesoria del cliente:</p>
                     <ul>
-                        <li>Lunes: <strong>7:00 a.m. - 5:00p.m.</strong></li>
-                        <li>Martes a Viernes: <strong>8:00 a.m. - 5:00 p.m.</strong></li>
-                        <li>Sábado: <strong>10:00 a.m. - 3:00 p.m.</strong></li>
+                        {Object.entries(horario).map(([day, info]) => (
+                            info.is_open && (
+                                <li key={day}>
+                                    {info.day_name}: <strong>{info.opening_time} - {info.closing_time}</strong>
+                                </li>
+                            )
+                        ))}
                     </ul>
                     <button onClick={closeDialog} className="btn-close-modal">
                         Entendido
@@ -106,7 +120,7 @@ const CartPage = ({ updateCartCount }) => {
                         </table>
                     </div>
                 </div>
-                <SummaryBox cartTotal={cartTotal} bcv={vesRate} />
+                <SummaryBox cartTotal={cartTotal} bcv={vesRate} isOpen={isOpen} currentStatus={currentStatus} />
             </div>
         </section>
     );

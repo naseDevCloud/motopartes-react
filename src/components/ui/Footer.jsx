@@ -1,5 +1,6 @@
 import '../../styles/ui/footer.css'
 import { FaTiktok, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import {Link} from 'react-router-dom'
 
 
 const Footer = () => {
@@ -18,7 +19,7 @@ const Footer = () => {
             <div className="submenu-footer listado">
                     <h4>Preguntas Frecuentes</h4>
                 <ul className='minilist-footer'>
-                    <li>¿Como cotizar?</li>
+                    <li><Link to="/como-cotizar">¿Como cotizar?</Link></li>
                     <li>Tengo un problema con la tienda...</li>
                     <li>Tiempo de compra</li>
                 </ul>

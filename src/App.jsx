@@ -20,6 +20,9 @@ import CotizacionesPage from './pages/admin/CotizacionesPage';
 import ProductosPage from './pages/admin/ProductosPage';
 import ConfiguracionPage from './pages/admin/ConfiguracionPage';
 import LpGarage from './pages/garage/LpGarage.jsx';
+import PrivacyPolicy from './pages/public/PrivacyPolicy.jsx';
+import CookieConsent from './components/ui/CookieConsent';
+import HowToUse from './pages/public/HowToUse.jsx';
 
 
 function App() {
@@ -50,6 +53,7 @@ function App() {
     <>
       <BrowserRouter>
         <CheckoutProvider>
+          <CookieConsent />
           <Routes>
             <Route path='/' element={<MainLayout numCartItems={numCartItems}/>}>
               <Route index element={<HomePage/>}/>
@@ -66,6 +70,8 @@ function App() {
                 <Route path="/checkout-compras/resumen" element={<Resumen setNumCartItems={setNumCartItems} />} ></Route>
 
               <Route path='consulta-cotizacion/' element={<SeguimientoCotizacion/>}/>
+              <Route path='politicas-privacidad/' element={<PrivacyPolicy/>}/>
+              <Route path='como-cotizar/' element={<HowToUse/>}/>
               {/* Rutas protegidas del admin */}
               <Route path="/admin/panel-admin-main" element={
                   <PrivateRoute>

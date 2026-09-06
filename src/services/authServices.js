@@ -1,7 +1,17 @@
-// services/authService.js
-
 import axios from 'axios';
-import { BASE_URL } from './api'; 
+import { BASE_URL } from './api';
+import { 
+    setAccessToken,
+    getAccessToken,
+    setRefreshToken,
+    getRefreshToken,
+    setTokens,
+    setUserData,
+    getUserData,
+    clearCredentials,
+    isAuthenticated,
+    isTokenExpired,
+} from '../utils/secureStorage';
 
 const API_URL = `${BASE_URL}/auth`;
 
@@ -29,11 +39,11 @@ export const authService = {
             
             const { access, refresh, user } = response.data;
             
-            // Guardar tokens
-            this.setTokens(access, refresh);
+            // Guardar tokens de forma segura
+            setTokens(access, refresh);
             
             // Guardar datos del usuario
-            this.setUser(user);
+            setUserData(user);
             
             return { success: true, user };
         } catch (error) {
@@ -52,15 +62,14 @@ export const authService = {
      */
     async logout() {
         try {
-            const refresh = this.getRefreshToken();
+            const refresh = getRefreshToken();
             if (refresh) {
                 await authApi.post('/logout/', { refresh });
             }
         } catch (error) {
             console.error('Error en logout:', error);
         } finally {
-            this.clearTokens();
-            this.clearUser();
+            clearCredentials();
         }
     },
 
@@ -69,17 +78,16 @@ export const authService = {
      */
     async refreshToken() {
         try {
-            const refresh = this.getRefreshToken();
+            const refresh = getRefreshToken();
             if (!refresh) throw new Error('No refresh token');
             
             const response = await authApi.post('/refresh/', { refresh });
             const { access } = response.data;
             
-            this.setAccessToken(access);
+            setAccessToken(access);
             return access;
         } catch (error) {
-            this.clearTokens();
-            this.clearUser();
+            clearCredentials();
             throw error;
         }
     },
@@ -89,7 +97,7 @@ export const authService = {
      */
     async verifyToken() {
         try {
-            const token = this.getAccessToken();
+            const token = getAccessToken();
             if (!token) return false;
             
             await authApi.post('/verify/', { token });
@@ -104,7 +112,7 @@ export const authService = {
      */
     async getProfile() {
         try {
-            const token = this.getAccessToken();
+            const token = getAccessToken();
             const response = await axios.get(`${API_URL}/profile/`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -118,59 +126,35 @@ export const authService = {
      * Verificar si el usuario está autenticado
      */
     isAuthenticated() {
-        const token = this.getAccessToken();
-        if (!token) return false;
-        
-        // Verificar expiración
-        try {
-            const payload = JSON.parse(atob(token.split('.')[1]));
-            const now = Math.floor(Date.now() / 1000);
-            return payload.exp > now;
-        } catch {
-            return false;
-        }
+        return isAuthenticated();
     },
 
     /**
      * Obtener datos del usuario guardados
      */
     getUser() {
-        try {
-            const user = sessionStorage.getItem('admin_user');
-            return user ? JSON.parse(user) : null;
-        } catch {
-            return null;
-        }
+        return getUserData();
     },
 
-    // Métodos privados para manejo de tokens
+    /**
+     * Verificar si el token está expirado
+     */
+    isTokenExpired() {
+        const token = getAccessToken();
+        return isTokenExpired(token);
+    },
+
+    /**
+     * Obtener token de acceso actual
+     */
     getAccessToken() {
-        return sessionStorage.getItem('access_token');
+        return getAccessToken();
     },
 
-    getRefreshToken() {
-        return sessionStorage.getItem('refresh_token');
-    },
-
-    setTokens(access, refresh) {
-        sessionStorage.setItem('access_token', access);
-        sessionStorage.setItem('refresh_token', refresh);
-    },
-
-    setAccessToken(access) {
-        sessionStorage.setItem('access_token', access);
-    },
-
-    setUser(user) {
-        sessionStorage.setItem('admin_user', JSON.stringify(user));
-    },
-
-    clearTokens() {
-        sessionStorage.removeItem('access_token');
-        sessionStorage.removeItem('refresh_token');
-    },
-
-    clearUser() {
-        sessionStorage.removeItem('admin_user');
+    /**
+     * Limpiar sesión
+     */
+    clearSession() {
+        clearCredentials();
     },
 };

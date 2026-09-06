@@ -1,0 +1,255 @@
+/* ============================================
+   PRIVACY POLICY - PÁGINA DE POLÍTICAS
+   ============================================ */
+
+.section-policy {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bgprimary);
+    padding: var(--space-6);
+}
+
+.container-policy {
+    max-width: 50rem;
+    margin: 0 auto;
+    color: var(--fontcolor);
+}
+
+.policy-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-5);
+    border-bottom: 2px solid var(--stepbg);
+}
+
+.policy-header h1 {
+    font-size: var(--text-4xl);
+    margin-bottom: var(--space-2);
+}
+
+.policy-update {
+    color: var(--colordetailp);
+    font-size: var(--text-sm);
+}
+
+/* ===== ÍNDICE ===== */
+.policy-index {
+    background-color: var(--bgItem);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    margin-bottom: var(--space-8);
+}
+
+.policy-index h3 {
+    margin-bottom: var(--space-3);
+    color: var(--stepbg);
+}
+
+.policy-index ul {
+    list-style: none;
+}
+
+.policy-index li {
+    padding: var(--space-2) 0;
+}
+
+.policy-index a {
+    color: var(--fontcolor);
+    text-decoration: none;
+    transition: color var(--transition-base);
+}
+
+.policy-index a:hover {
+    color: var(--stepbg);
+}
+
+/* ===== SECCIONES ===== */
+.policy-section {
+    margin-bottom: var(--space-8);
+    padding: var(--space-5);
+    background-color: var(--bgItem);
+    border-radius: var(--radius-md);
+}
+
+.policy-section h2 {
+    color: var(--stepbg);
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.policy-section h3 {
+    font-size: var(--text-lg);
+    margin-top: var(--space-5);
+    margin-bottom: var(--space-2);
+    color: var(--fontcolor);
+}
+
+.policy-section p {
+    line-height: 1.8;
+    margin-bottom: var(--space-3);
+}
+
+.policy-section ul {
+    padding-left: var(--space-5);
+    margin-bottom: var(--space-3);
+}
+
+.policy-section li {
+    line-height: 1.8;
+    margin-bottom: var(--space-2);
+}
+
+/* ===== FOOTER ===== */
+.policy-footer {
+    text-align: center;
+    padding: var(--space-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-volver {
+    display: inline-block;
+    margin-top: var(--space-4);
+    padding: var(--space-3) var(--space-6);
+    background-color: var(--stepbg);
+    color: white;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: opacity var(--transition-base);
+}
+
+.btn-volver:hover {
+    opacity: 0.8;
+}
+
+/* ===== MODAL DE COOKIES ===== */
+.cookie-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: var(--z-modal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+}
+
+.cookie-modal {
+    background-color: var(--bgItem);
+    border-radius: var(--radius-lg);
+    max-width: 30rem;
+    width: 100%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cookie-modal-header {
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cookie-modal-header h3 {
+    margin: 0;
+    color: var(--fontcolor);
+    font-size: var(--text-lg);
+}
+
+.cookie-modal-body {
+    padding: var(--space-5);
+}
+
+.cookie-modal-body p {
+    line-height: 1.6;
+    margin-bottom: var(--space-3);
+    color: var(--fontcolor);
+}
+
+.cookie-links a {
+    color: var(--stepbg);
+    text-decoration: underline;
+}
+
+.cookie-modal-actions {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
+}
+
+.btn-reject-cookies,
+.btn-accept-cookies,
+.btn-essential-cookies {
+    flex: 1;
+    min-width: 8rem;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: var(--font-weight-medium);
+    transition: all var(--transition-base);
+    font-size: var(--text-sm);
+}
+
+.btn-reject-cookies {
+    background: transparent;
+    color: var(--fontcolor);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-reject-cookies:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-accept-cookies {
+    background: var(--stepbg);
+    color: white;
+    border: none;
+}
+
+.btn-accept-cookies:hover {
+    opacity: 0.85;
+}
+
+.btn-essential-cookies {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--fontcolor);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-essential-cookies:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 40rem) {
+    .section-policy {
+        padding: var(--space-4);
+    }
+
+    .policy-header h1 {
+        font-size: var(--text-2xl);
+    }
+
+    .policy-section {
+        padding: var(--space-4);
+    }
+
+    .cookie-modal-actions {
+        flex-direction: column;
+    }
+}

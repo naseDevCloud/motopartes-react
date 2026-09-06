@@ -10,7 +10,7 @@
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    gap: var(--space-4);
+    gap: 1em;
 }
 
 .logo-navbar {
@@ -27,8 +27,15 @@
     object-fit: cover;
 }
 
-.open-menu,
-.label-open_menu {
+/* ========== BOTONES DE MENÚ (ocultos en desktop) ========== */
+.btn-mobile-menu,
+.btn-close-menu {
+    display: none;
+    visibility: hidden;
+}
+
+/* ========== OVERLAY (oculto en desktop) ========== */
+.navbar-overlay {
     display: none;
     visibility: hidden;
 }
@@ -37,7 +44,7 @@
     min-width: 35%;
     height: 100%;
     overflow: hidden;
-    font-size: var(--text-xl);
+    font-size: 20px;
     transition: all 0.4s ease-in-out;
 }
 
@@ -49,12 +56,12 @@
     flex-wrap: none;
     justify-content: center;
     align-items: center;
-    gap: var(--space-6);
+    gap: 2.5em;
 }
 
 .item-navbar {
     color: var(--fontcolor);
-    transition: transform var(--transition-base);
+    transition: transform .2s;
     cursor: pointer;
 }
 
@@ -78,28 +85,26 @@
 }
 
 .search-main_navbar {
-    font-size: var(--text-base);
-    padding: var(--space-1);
+    font-size: 16px;
+    padding: .4em .1em;
     border: none;
     outline: none;
     border-bottom: 2px solid #fff;
     background-color: transparent;
-    color: var(--fontcolor);
 }
 
 .label-main_navbar {
     position: absolute;
-    font-size: var(--text-base);
+    font-size: 16px;
     left: 0;
     transform: translateY(10px);
     color: rgba(211, 211, 211, 0.589);
-    transition: transform var(--transition-slow);
+    transition: transform .3s ease-out;
 }
 
-/* Label animado */
 .search-main_navbar:focus + .label-main_navbar,
 .search-main_navbar:not(:placeholder-shown) + .label-main_navbar {
-    transform: translateY(-10px) scale(0.8);
+    transform: translateY(-10px) scale(.8);
     color: #fff;
     transform-origin: left top;
 }
@@ -107,8 +112,6 @@
 .search-button {
     background-color: transparent;
     overflow: hidden;
-    border: none;
-    cursor: pointer;
 }
 
 .search-button:hover {
@@ -118,7 +121,7 @@
 .search-button svg {
     color: white;
     transform: scale(1.5);
-    transition: color var(--transition-base);
+    transition: color .2s ease-out;
 }
 
 .search-button svg:hover {
@@ -150,20 +153,20 @@
 .cart-item {
     display: block;
     background-color: rgb(184, 13, 13);
-    width: 1.375rem;
-    height: 1.375rem;
+    width: 22px;
+    height: 22px;
     color: #fff;
     border: 1px solid var(--colordetailp);
-    border-radius: var(--radius-full);
+    border-radius: 50%;
     position: absolute;
     text-align: center;
     align-content: center;
-    font-size: var(--text-xs);
-    top: -0.5rem;
-    right: -0.5rem;
-    transition: background-color var(--transition-base),
-                color var(--transition-base),
-                border var(--transition-base);
+    font-size: 11px;
+    top: -.5rem;
+    right: -.5rem;
+    transition: background-color .2s ease-out,
+                color .2s ease-out,
+                border .2s ease-out;
 }
 
 .cart-navbar .icon-nav {
@@ -171,7 +174,7 @@
     height: 1.6rem;
     color: white;
     cursor: pointer;
-    transition: color var(--transition-slow);
+    transition: color .3s ease-in;
 }
 
 .cart-navbar .icon-nav:hover {
@@ -207,47 +210,156 @@
 }
 
 /* ============================================
-   RESPONSIVE - MÓVIL
+   RESPONSIVE - MÓVIL (hasta 40rem)
    ============================================ */
 @media screen and (max-width: 40rem) {
     .container-navbar {
         width: 100vw;
         height: 20vh;
-        justify-content: space-between;
+        display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
         position: relative;
         gap: 0;
+        padding: 0;
     }
 
+    /* ===== FILA SUPERIOR: Hamburguesa | Logo | Carrito ===== */
     .logo-navbar {
-        order: 1;
-        width: 5rem;
+        order: 2;
+       
         height: 50%;
-        margin-left: 0;
-        margin-right: 0;
+        margin: 0 auto;
         z-index: 50;
     }
 
+    .logo-navbar a{
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Botón hamburguesa a la izquierda */
+    .btn-mobile-menu.public {
+        display: flex;
+        visibility: visible;
+        order: 1;
+        position: static;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: auto;
+        background: none;
+        border: none;
+        color: var(--fontcolor);
+        cursor: pointer;
+        margin-left: .6em;
+        
+        z-index: 1002;
+    }
+
+    .btn-mobile-menu svg {
+        width: 100%;
+        height: 100%;
+        font-size: 2rem;
+    }
+
+    /* Carrito a la derecha */
+    .cart-navbar {
+        order: 3;
+        width: 3rem;
+        height: 40%;
+        margin-right: .6em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cart-navbar svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* ===== OVERLAY ===== */
+    .navbar-overlay {
+        display: block;
+        visibility: visible;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(3px);
+        z-index: 998;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    /* ===== MENÚ LATERAL ===== */
     .main-navbar {
         left: 0;
         top: 0;
-        width: 0px;
-        height: 0px;
+        width: 15rem;
+        height: 60vh;
         border-radius: 0 0 var(--radius-md) 0;
         border: none;
-        transform: translateX(-15em) translateY(-5em);
-        font-size: var(--text-base);
+        transform: translateX(-100%);
+        font-size: 16px;
+        position: fixed;
+        background-color: var(--bgNavbar);
+        transition: transform .3s ease-out;
+        z-index: 1003;
+        border-right: 2px solid #303030;
+        border-bottom: 2px solid #303030;
+        box-shadow: 5px 6px 40px #303030;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .main-navbar.mobile-open {
+        transform: translateX(0);
+    }
+
+    /* Botón cerrar dentro del menú */
+    .btn-close-menu.public {
+        display: flex;
+        visibility: visible;
+        align-items: center;
+        justify-content: center;
         position: absolute;
-        background-color: inherit;
-        transition: all 0.4s ease-out !important;
+        top: .5em;
+        right: .5em;
+        width: 2rem;
+        height: 2rem;
+        background: none;
+        border: none;
+        color: var(--fontcolor);
+        cursor: pointer;
+        font-size: 1.5rem;
+        z-index: 1000;
+        padding: 0;
     }
 
     .list-navbar {
         flex-direction: column;
-        gap: var(--space-4);
+        gap: 1em;
         z-index: 55;
+        padding-top: 2em;
+        height: auto;
     }
 
+    .item-navbar {
+        padding: .5em 1em;
+    }
+
+    /* ===== BUSCADOR (FILA INFERIOR) ===== */
     .search-navbar {
         display: flex;
         justify-content: center;
@@ -260,56 +372,15 @@
 
     .search-main_navbar {
         border: 2px solid #fff;
-        padding: var(--space-2);
-        border-radius: var(--radius-xl);
+        padding: .5em;
+        border-radius: 16px;
+        font-size: 14px;
+        width: 50%;
     }
 
     .label-main_navbar {
         visibility: hidden;
         display: none;
-    }
-
-    .open-menu {
-        visibility: visible;
-    }
-
-    .open-menu:checked ~ .main-navbar {
-        display: flex;
-        height: 45vh;
-        width: 10rem;
-        transform: translateX(0) translateY(0);
-        z-index: 50;
-        border-right: 2px solid #303030;
-        border-bottom: 2px solid #303030;
-        box-shadow: 5px 6px 40px #303030;
-    }
-
-    .label-open_menu {
-        order: 0;
-        display: block;
-        visibility: visible;
-        width: 2.5em;
-        height: 50%;
-        align-content: center;
-        margin-left: 0.6em;
-        z-index: 55;
-    }
-
-    .label-open_menu svg {
-        width: 80%;
-        height: 80%;
-    }
-
-    .cart-navbar {
-        order: 2;
-        width: 2.5rem;
-        height: 50%;
-        margin-right: 0.6em;
-    }
-
-    .cart-navbar svg {
-        width: 80%;
-        height: 80%;
     }
 }
 

@@ -18,7 +18,7 @@ const LoginPage = () => {
     // Si ya está autenticado, redirigir al dashboard
     React.useEffect(() => {
         if (authService.isAuthenticated()) {
-            navigate('/admin', { replace: true });
+            navigate('/admin/panel-admin-main/', { replace: true });
         }
     }, [navigate]);
 

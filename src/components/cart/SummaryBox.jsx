@@ -2,17 +2,18 @@ import { MdSecurity } from "react-icons/md";
 import { TbTruckDelivery } from "react-icons/tb";
 import { useNavigate } from 'react-router-dom';
 import { useStoreSchedule } from '../../hooks/useStoreSchedule';
+import Spinner from "../ui/Spinner";
 
-const SummaryBox = ({ cartTotal, bcv }) => {
+const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus }) => {
     const totalUsd = (cartTotal).toFixed(2);
     const totalBcv = (cartTotal * bcv).toFixed(2);
     const navigate = useNavigate();
-    const { isOpen, currentStatus, loading } = useStoreSchedule();
+    const { loading } = useStoreSchedule();
 
 
     if (loading) {
         return( <div className='summary-box'>
-                <div className="content-summary">Cargando...</div>
+                <Spinner loading={loading} />
             </div>);
     }
 
@@ -37,15 +38,11 @@ const SummaryBox = ({ cartTotal, bcv }) => {
                 <div className={`store-status ${isOpen ? 'open' : 'closed'}`}>
                     <p className="store-message">
                         {isOpen 
-                            ? `✅ Tienda abierta - Cierra a las ${currentStatus?.closing_time || ''}`
-                            : `⏰ ${currentStatus?.reason || 'Tienda cerrada'}`
+                            ? <strong>Tienda abierta - Cierra a las {currentStatus?.closing_time || ''}</strong>
+                            : <strong> Próxima apertura: {currentStatus.next_opening.day_name} - {currentStatus.next_opening.time || ''}</strong>
                         }
                     </p>
-                    {!isOpen && currentStatus?.next_opening && (
-                        <p className="next-opening">
-                            Próxima apertura: {currentStatus.next_opening.day_name}
-                        </p>
-                    )}
+                    
                 </div>
 
                 <button 
@@ -62,7 +59,7 @@ const SummaryBox = ({ cartTotal, bcv }) => {
             <div className="info-summary">
                 <div className="container-info_user">
                     <TbTruckDelivery />
-                    <p><span className="sangria litle">E</span>l precio del envío variará según la zona.</p>
+                    <p><span className="sangria litle">E</span>l precio del envío variará según la zona de entrega.</p>
                 </div>
                 <div className="container-info_user">
                     <MdSecurity />

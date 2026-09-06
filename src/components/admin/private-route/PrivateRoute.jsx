@@ -2,8 +2,9 @@
 
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { authService } from '../../../services/authServices.js'; 
-import Spinner from '../../ui/Spinner.jsx'
+import { authService } from '../../../services/authServices.js';
+import { isTokenExpired, getAccessToken } from '../../../utils/secureStorage';
+import Spinner from '../../ui/Spinner.jsx';
 
 /**
  * Ruta protegida para el panel admin
@@ -16,16 +17,34 @@ const PrivateRoute = ({ children }) => {
 
     React.useEffect(() => {
         const checkAuth = async () => {
-            if (authService.isAuthenticated()) {
-                // Verificar que el token siga siendo válido
-                const isValid = await authService.verifyToken();
-                setIsAuth(isValid);
-            } else {
+            const token = getAccessToken();
+            
+            if (!token) {
                 setIsAuth(false);
+                setIsChecking(false);
+                return;
             }
+            
+            // Verificar expiración del token
+            if (isTokenExpired(token)) {
+                // Intentar refrescar
+                try {
+                    await authService.refreshToken();
+                    setIsAuth(true);
+                } catch {
+                    authService.clearSession();
+                    setIsAuth(false);
+                }
+                setIsChecking(false);
+                return;
+            }
+            
+            // Token válido, verificar con el backend
+            const isValid = await authService.verifyToken();
+            setIsAuth(isValid);
             setIsChecking(false);
         };
-        
+
         checkAuth();
     }, []);
 
@@ -34,7 +53,6 @@ const PrivateRoute = ({ children }) => {
     }
 
     if (!isAuth) {
-        // Redirigir al login guardando la ubicación intentada
         return <Navigate to="/admin/login" state={{ from: location }} replace />;
     }
 

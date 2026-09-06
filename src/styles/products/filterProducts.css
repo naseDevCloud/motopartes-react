@@ -1,0 +1,279 @@
+/* ============================================
+   FILTER PRODUCTS - FILTROS DE PRODUCTOS
+   ============================================ */
+
+.container-filter_product {
+    width: 20%;
+    background-color: var(--bgfilter);
+    padding: var(--space-4);
+    box-sizing: border-box;
+}
+
+/* ========== FILTROS PC ========== */
+.filter-product_pc {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    padding-right: var(--space-2);
+}
+
+.filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid #303030;
+}
+
+.filters-header h3 {
+    margin: 0;
+    font-size: var(--text-lg);
+    color: #303030;
+}
+
+.reset-filters-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    text-decoration: underline;
+    padding: 0;
+}
+
+.reset-filters-btn:hover {
+    color: #c82333;
+}
+
+.filter-group {
+    margin-bottom: var(--space-4);
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-weight: var(--font-weight-medium);
+    color: #303030;
+    font-size: var(--text-sm);
+}
+
+.filter-input,
+.filter-selector_product {
+    width: 100%;
+    padding: var(--space-2);
+    outline: none;
+    border: 1px solid #303030;
+    border-radius: var(--radius-sm);
+    background-color: #303030;
+    color: var(--fontcolor);
+    font-size: var(--text-sm);
+    box-sizing: border-box;
+}
+
+.filter-input:focus,
+.filter-selector_product:focus {
+    outline: none;
+    border-color: #000000;
+    box-shadow: 0 0 0 2px rgba(48, 48, 48, 0.2);
+}
+
+.price-group {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.price-input {
+    flex: 1;
+    padding: var(--space-2);
+    border: 1px solid #303030;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    background-color: white;
+    color: #303030;
+}
+
+.price-separator {
+    color: #303030;
+    font-weight: bold;
+}
+
+.filter-results {
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid #303030;
+    text-align: center;
+    font-weight: var(--font-weight-medium);
+    color: #28a745;
+}
+
+/* ========== FILTROS MÓVIL ========== */
+.filter-product_mobile {
+    display: none;
+    visibility: hidden;
+}
+
+/* ============================================
+   RESPONSIVE - MÓVIL
+   ============================================ */
+@media screen and (max-width: 40rem) {
+    .container-filter_product {
+        width: 100%;
+        min-height: 6vh;
+        padding: 0;
+    }
+    
+
+    .filter-product_mobile {
+        width: 100%;
+        height: 6vh;
+        position: relative;
+        display: block;
+        visibility: visible;
+        font-size: var(--text-xl);
+        text-align: left;
+        color: #000000;
+        z-index: 100;
+    }
+
+    .label-check_filter {
+        display: block;
+        text-align: left;
+        align-content: center;
+        margin-left: 1em;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .filter-check {
+        display: none;
+    }
+
+    .content-filter_category {
+        width: 0;
+        height: 0;
+        background-color: rgb(190, 190, 190);
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        position: absolute;
+        top: 100%;
+        left: 9%;
+        transition: all 0.3s ease-out;
+        overflow: hidden;
+        z-index: 100;
+    }
+
+    .filter-check:checked ~ .content-filter_category {
+        width: 90%;
+        min-height: 70vh;
+        max-height: 80vh;
+        border-right: 2px solid #303030;
+        border-bottom: 2px solid #303030;
+        box-shadow: 5px 6px 40px #303030c5;
+        z-index: 100;
+        overflow-y: auto;
+    }
+
+    .mobile-filters-container {
+        padding: var(--space-4);
+        height: 100%;
+        box-sizing: border-box;
+    }
+
+    .mobile-filters-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-4);
+        padding-bottom: var(--space-2);
+        border-bottom: 1px solid #303030;
+    }
+
+    .mobile-filters-header h4 {
+        margin: 0;
+        font-size: var(--text-lg);
+        color: #303030;
+    }
+
+    .close-filters {
+        font-size: var(--text-2xl);
+        cursor: pointer;
+        color: #303030;
+        background: none;
+        border: none;
+        padding: 0 var(--space-2);
+    }
+
+    .mobile-filters-container .filter-group {
+        margin-bottom: var(--space-4);
+    }
+
+    .mobile-filters-container .filter-input,
+    .mobile-filters-container .filter-selector_product {
+        padding: var(--space-3);
+        font-size: var(--text-base); /* Evita zoom en iOS */
+    }
+
+    .mobile-results {
+        text-align: center;
+        margin: var(--space-4) 0;
+        padding: var(--space-2);
+        background-color: rgba(40, 167, 69, 0.1);
+        border-radius: var(--radius-sm);
+        font-weight: var(--font-weight-medium);
+    }
+
+    .mobile-actions {
+        display: flex;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+        position: sticky;
+        bottom: 0;
+        background-color: rgb(190, 190, 190);
+        padding: var(--space-2) 0;
+    }
+
+    .mobile-reset-btn,
+    .mobile-apply-btn {
+        flex: 1;
+        padding: var(--space-3);
+        text-align: center;
+        border: none;
+        border-radius: var(--radius-sm);
+        font-size: var(--text-base);
+        cursor: pointer;
+    }
+
+    .mobile-reset-btn {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .mobile-apply-btn {
+        background-color: #303030;
+        color: white;
+        text-decoration: none;
+    }
+
+    .filter-product_pc {
+        display: none;
+        visibility: hidden;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media screen and (min-width: 40.01rem) and (max-width: 64rem) {
+    .container-filter_product {
+        width: 30%;
+    }
+}

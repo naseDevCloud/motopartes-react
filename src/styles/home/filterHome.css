@@ -162,10 +162,11 @@
     .filter-base_home {
         height: 80vh;
         background-image: url('/images_home/background-filter-mobile.png');
+        border-radius: 0;
     }
 
     .effect-gradient_filter {
-        background: linear-gradient(90deg, rgba(0, 0, 0, 0.774) 33%, rgba(107, 107, 107, 0.19) 68%, rgba(255, 255, 255, 0) 80%);
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.636) 43%, rgba(107, 107, 107, 0.19) 68%, rgba(75, 75, 75, 0.433) 80%);
         width: 100%;
         padding: var(--space-5);
     }
