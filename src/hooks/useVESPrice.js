@@ -38,9 +38,9 @@ const useVESPrice = () => {
       if (cachedRate && cachedTimestamp) {
         const timestamp = parseInt(cachedTimestamp);
         const now = Date.now();
-        const oneHour = 60 * 60 * 1000; // 1 hora
+        const oneDay = 24* 60 * 60 * 1000; // 24 horas
         
-        if (now - timestamp < oneHour) {
+        if (now - timestamp < oneDay) {
           console.log('📦 Usando tasa de cambio en caché');
           setVesRate(parseFloat(cachedRate));
           setLastUpdate(new Date(timestamp));

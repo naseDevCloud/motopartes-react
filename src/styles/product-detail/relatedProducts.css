@@ -1,0 +1,50 @@
+/* ============================================
+   RELATED PRODUCTS - CARRUSELES HORIZONTALES
+   ============================================ */
+
+/* Contenedor del carrusel con botones */
+.carrusel-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Carrusel de productos relacionados por categoría */
+.productos-relacionados {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: scroll;
+    overflow-y: hidden;
+    height: 70%;
+    margin: var(--space-2) var(--space-12);
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+
+/* Carrusel de productos compatibles con moto */
+.otros-productos.moto {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: scroll;
+    overflow-y: hidden;
+    height: 70%;
+    margin: var(--space-2) var(--space-12);
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+
+
+/* Scrollbar Firefox */
+.productos-relacionados,
+.otros-productos.moto {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+/* ===== RESPONSIVE - MÓVIL ===== */
+@media screen and (max-width: 40rem) {
+    .productos-relacionados,
+    .otros-productos.moto {
+        margin: var(--space-2);
+        height:68%;
+    }
+}

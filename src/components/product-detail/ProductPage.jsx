@@ -1,14 +1,15 @@
 import { redirect, useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import {useState,useEffect} from 'react'
+import {useState,useEffect} from 'react';
 import api from "../../services/api";
 import { BASE_URL, URL_IMG } from "../../services/api";
 import RelatedProducts from "./RelatedProducts";
-import '../../styles/product-detail/productpage.css'
+import '../../styles/product-detail/productpage.css';
+import '../../styles/product-detail/relatedProducts.css';
+import '../../styles/product-detail/itemRelated.css';
 import PlaceHolderProduct from "./PlaceHolderProduct";
-import PlaceHolderRelated from "./PlaceHolderRelated";
 import { toast } from "react-toastify";
-import useCartData from "../../hooks/useCartData"; // 👈 IMPORTAR
+import useCartData from "../../hooks/useCartData"; 
 
 const ProductPage = ({setNumCartItems}) => {
 
@@ -83,9 +84,8 @@ const ProductPage = ({setNumCartItems}) => {
         return <PlaceHolderProduct/>
     }
 
-    const motosNombres = product.motos_compatibles 
-        ? product.motos_compatibles.map(moto => (`${moto.nombre_completo}`)).join(', ')
-        : 'No hay motos compatibles';
+    const motosNombres = product.motos_compatibles;
+    console.log('Motos compatibles:', motosNombres);
 
     return (
         <section className="container-product_detail">
@@ -97,12 +97,27 @@ const ProductPage = ({setNumCartItems}) => {
                 <span className="category-product">{`${product.categoria_nombre}`}</span>
                 <h3 className="title-product">{product.nombre_producto}</h3>
 
-                {motosNombres ?<p className="details-product">
-                    Motos compatibles con el repuesto: <br /> 
-                    <span className="product-motocompa">{motosNombres}</span>
-                </p>:(
-                    <span hidden={true}></span>
+                {motosNombres && motosNombres.length > 0 ? (
+                    <details className="details-motos">
+                        <summary className="summary-motos">
+                             Motos Compatibles
+                        </summary>
+                        <div className="motos-lista">
+                            <ul>
+                                {motosNombres.map((moto, index) => (
+                                    <li key={index} className="moto-item">
+                                        {moto.nombre_completo}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </details>
+                ) : (
+                    <p className="details-product no-motos">
+                        No hay motos compatibles registradas.
+                    </p>
                 )}
+            
                 
             </div>
 

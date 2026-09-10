@@ -3,9 +3,9 @@
  * Centraliza el manejo de sessionStorage para tokens
  */
 
-const ACCESS_TOKEN_KEY = 'probiker_access_token';
-const REFRESH_TOKEN_KEY = 'probiker_refresh_token';
-const USER_KEY = 'probiker_admin_user';
+const ACCESS_TOKEN_KEY = 'access_token';
+const REFRESH_TOKEN_KEY = 'refresh_token';
+const USER_KEY = 'admin_user';
 
 /**
  * Guardar token de acceso
