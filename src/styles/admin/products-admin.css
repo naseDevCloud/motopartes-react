@@ -86,6 +86,30 @@
     color: var(--fontcolor);
 }
 
+.producto-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    color: var(--fontcolor);
+    font-size: 0.95rem;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.producto-form textarea:focus {
+    border-color: var(--stepbg);
+}
+
+.producto-form textarea::placeholder {
+    color: var(--fontcolor);
+    opacity: 0.4;
+}
+
 .checkbox-group label {
     display: flex;
     align-items: center;
@@ -141,6 +165,68 @@
 .image-placeholder:hover {
     opacity: 1;
     border-color: var(--stepbg);
+}
+
+
+/* ========== SELECTOR DE TIPO DE OFERTA ========== */
+
+.tipo-oferta-selector {
+    display: flex;
+    gap: 0.8em;
+    flex-wrap: wrap;
+}
+
+.tipo-oferta-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    color: var(--fontcolor);
+    user-select: none;
+}
+
+.tipo-oferta-option:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tipo-oferta-option.active {
+    background: rgba(52, 152, 219, 0.15);
+    border-color: #3498db;
+    color: #3498db;
+}
+
+.tipo-oferta-option input[type="radio"] {
+    display: none;
+}
+
+/* Input con badge efectivo */
+.input-with-badge {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.input-with-badge input {
+    flex: 1;
+}
+
+.badge-efectivo {
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    animation: pulse-badge 2s infinite;
 }
 
 .motos-grid {
@@ -359,4 +445,9 @@
 .resultados-count {
     margin: 0;
     padding: 0;
+}
+
+@keyframes pulse-badge {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
 }

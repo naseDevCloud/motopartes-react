@@ -65,26 +65,33 @@
 }
 
 
-/* ===== MOTOS COMPATIBLES (RECUADRO CON DETAILS) ===== */
-.details-motos {
+/* ===== DETAILS UNIFICADOS (Motos + Descripción) ===== */
+.detalle-info_producto {
     background-color: var(--bgItem);
     border: 2px solid var(--bordercategoryd);
     border-radius: var(--radius-md);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
     overflow: hidden;
-    transition: border-color var(--transition-base);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    /* ✅ Mantener forma consistente */
+    height: auto;
+    min-height: auto;
 }
 
-.details-motos:hover {
+.detalle-info_producto:hover {
     border-color: var(--stepbg);
 }
 
-.details-motos[open] {
+.detalle-info_producto[open] {
     border-color: var(--stepbg);
     box-shadow: 0 4px 15px rgba(255, 73, 73, 0.2);
+    /* ✅ Mantener altura natural al abrir */
+    height: auto;
 }
 
-.summary-motos {
+/* Summary (header clickeable) */
+.summary-info {
     cursor: pointer;
     padding: var(--space-3) var(--space-4);
     font-weight: var(--font-weight-semibold);
@@ -94,82 +101,117 @@
     align-items: center;
     gap: var(--space-2);
     user-select: none;
-    transition: background-color var(--transition-base);
+    transition: background-color 0.3s ease;
     list-style: none;
+    /* ✅ Altura mínima consistente */
+    min-height: 3rem;
+    box-sizing: border-box;
 }
 
-.summary-motos::-webkit-details-marker {
+.summary-info::-webkit-details-marker {
     display: none;
 }
 
-.summary-motos::before {
+.summary-info::before {
     content: '▼';
     font-size: var(--text-xs);
-    transition: transform var(--transition-base);
+    transition: transform 0.3s ease;
+    display: inline-block;
+    flex-shrink: 0;
 }
 
-.details-motos[open] .summary-motos::before {
+.detalle-info_producto[open] .summary-info::before {
     transform: rotate(180deg);
 }
 
-.summary-motos:hover {
+.summary-info:hover {
     background-color: rgba(255, 255, 255, 0.05);
 }
 
-.motos-lista {
+/* Contenido interno */
+.details-content {
     padding: var(--space-3) var(--space-4);
     background-color: rgba(0, 0, 0, 0.2);
-    max-height: 12rem;
+    /* ✅ Scroll con altura máxima para no cortar contenido */
+    max-height: 7rem;
     overflow-y: auto;
+    overflow-x: hidden;
+    animation: slideDown 0.3s ease;
 }
 
-.motos-lista::-webkit-scrollbar {
-    width: 4px;
+/* Scrollbar personalizado */
+.details-content::-webkit-scrollbar {
+    width: 6px;
 }
 
-.motos-lista::-webkit-scrollbar-thumb {
+.details-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.details-content::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.3);
     border-radius: 4px;
 }
 
-.motos-lista ul {
+.details-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Lista de items (motos) */
+.lista-items {
     list-style: none;
     padding: 0;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
+    gap: var(--space-2);
 }
 
-.moto-item {
+.item-lista {
     padding: var(--space-2) var(--space-3);
     background-color: rgba(255, 255, 255, 0.05);
     border-radius: var(--radius-sm);
     font-size: var(--text-sm);
     color: var(--fontcolor);
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    transition: background-color var(--transition-base);
+    transition: background-color 0.3s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
 }
 
-.moto-item:hover {
+.item-lista:hover {
     background-color: rgba(255, 73, 73, 0.15);
 }
 
-.moto-item::before {
-    
+/* Descripción */
+.descripcion-texto {
+    margin: 0;
     font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--fontcolor);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
-.no-motos {
-    color: var(--colordetailp);
-    font-style: italic;
-    padding: var(--space-3);
-    background-color: rgba(0, 0, 0, 0.1);
-    border-radius: var(--radius-sm);
+/* ===== PRECIOS Y OFERTAS ===== */
+.precio-actual-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
 }
 
+.badge-efectivo-inline {
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    color: white;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 6px;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.5px;
+    animation: pulse-efectivo 2s infinite;
+}
 
 /* ===== SECCIÓN DE COMPRA ===== */
 .container-add {
@@ -212,6 +254,71 @@
     padding: var(--space-1);
     border-radius: var(--radius-sm);
     font-weight: var(--font-weight-semibold);
+}
+
+
+/* ========== OFERTA SOLO EFECTIVO ========== */
+
+.oferta-efectivo-box {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background: linear-gradient(135deg, rgba(39, 174, 96, 0.15), rgba(39, 174, 96, 0.05));
+    border: 2px solid #27ae60;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+    animation: pulse-oferta 2s infinite;
+}
+
+
+
+.oferta-efectivo-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.oferta-efectivo-badge {
+    background: #27ae60;
+    color: white;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full, 999px);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.5px;
+}
+
+.oferta-efectivo-precio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+}
+
+.precio-efectivo {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-bold);
+    color: #27ae60;
+}
+
+.porcentaje-efectivo {
+    background: rgba(39, 174, 96, 0.2);
+    color: #27ae60;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.oferta-efectivo-info {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--fontcolor);
+    opacity: 0.85;
+}
+
+.oferta-efectivo-info strong {
+    color: #27ae60;
 }
 
 /* Botones de compra */
@@ -282,6 +389,26 @@
     grid-area: auto/1/auto/5;
 }
 
+@keyframes pulse-efectivo {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(39, 174, 96, 0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* ===== TEMA CLARO ===== */
 @media (prefers-color-scheme: light) {
     .content-product_detail .category-product {
@@ -308,7 +435,7 @@
 @media screen and (max-width: 40rem) {
     .container-product_detail {
         grid-template-columns: 1fr;
-        grid-template-rows: 0.3fr 1fr 0.3fr;
+        grid-template-rows: 1fr 1fr 0.3fr;
         grid-auto-rows: 1.2fr;
         padding: var(--space-2);
     }
@@ -335,21 +462,32 @@
         grid-area: 1/1/2/2;
         padding: var(--space-4) var(--space-4) 0 var(--space-4);
         margin: 0 var(--space-2);
-        height: 35vh;
+        height: 45vh;
+        justify-content: start;
     }
 
     .content-product_detail .title-product {
         font-size: var(--text-2xl);
-        margin-bottom: var(--space-3);
+        margin-bottom: var(--space-8);
     }
 
     .content-product_detail .category-product {
         max-width: 40%;
         margin-bottom: var(--space-3);
     }
-    .motos-lista {
-        max-height: 8rem;
+
+    .detalle-info_producto[open] {
+        border-color: var(--stepbg);
+        box-shadow: 0 4px 15px rgba(255, 73, 73, 0.2);
+        /* ✅ Mantener altura natural al abrir */
+        
+        max-height: 17vh;
     }
+    .details-content {
+    padding: var(--space-1) var(--space-2);
+    
+    }
+
 
     .container-add {
         grid-area: 3/1/4/2;
@@ -364,7 +502,16 @@
     }
 
     .container-add .precios-detalle {
-        height: 60%;
+        height: 65%;
+    }
+
+        
+    .oferta-efectivo-box {
+        padding: var(--space-2) var(--space-3);
+    }
+    
+    .precio-efectivo {
+        font-size: var(--text-xl);
     }
 
     .button-add {

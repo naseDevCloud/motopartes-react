@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { URL_IMG } from '../../services/api'
 
 const ItemProduct = ({ product }) => {
-    const tieneDescuento = product.tiene_descuento;
+    const tieneDescuento = product.tiene_oferta;
     const precioActual = product.precio_actual || product.precio_producto;
 
     return (

@@ -16,7 +16,7 @@ const ProductoCard = ({ producto, onEdit, onTogglePublicado, onDelete}) => {
                     <div className="no-imagen">Sin imagen</div>
                 )}
 
-                {producto.activar_descuento && producto.precio_descuento ?(
+                {producto.tiene_oferta ?(
                     <span className="badge-descuento-admin">-{producto.porcentaje_descuento}%</span>):
                     <span className="badge-descuento-admin" style={{visibility:'hidden', display:'none'}}></span>}
             </div>
@@ -29,7 +29,7 @@ const ProductoCard = ({ producto, onEdit, onTogglePublicado, onDelete}) => {
                         {producto.categoria_nombre || `Cat. ${producto.categoria_producto}`}
                     </span>
                     <div className="producto-precios-admin">
-                        {producto.activar_descuento && producto.precio_descuento ? (
+                        {producto.tiene_oferta ? (
                             <>
                                 <span className="precio-original-admin">
                                     ${parseFloat(producto.precio_producto).toFixed(2)}
