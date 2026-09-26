@@ -3,7 +3,7 @@
    ============================================ */
 
 .landing-page_home {
-    width: 100%;
+    width: 82%;
     min-height: 50vh;
     background-color: var(--bglphome);
     border-radius: var(--radius-md);
@@ -88,6 +88,8 @@
         overflow: hidden;
         justify-content: center;
         text-align: center;
+        width: 100%;
+        border-radius: 0;
         
         flex-direction: column;
     }
@@ -96,7 +98,7 @@
         width: 100%;
         height: 100%;
         justify-content: space-between;
-        padding: var(--space-2);
+        padding: var(--space-2) var(--space-4);
     }
 
     .base_text-landing h2 {
@@ -110,7 +112,7 @@
     .img-landing {
         width: 100%;
         height: 35vh;
-        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        border-radius: 0 ;
     }
     .img-landing img {
         object-fit: cover;

@@ -46,6 +46,7 @@ const CartPage = ({ updateCartCount }) => {
         }
     };
 
+
     if (loading) return(
 
         <section className='section-cart_shop'>

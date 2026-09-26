@@ -5,7 +5,7 @@
 .endpage-home {
     width: 100%;
     height: 18vh;
-    padding: var(--space-2);
+    padding: 0 9rem;
 }
 
 .endpage-home hr {
@@ -74,6 +74,7 @@
 @media screen and (max-width: 40rem) {
     .endpage-home {
         height: 30vh;
+        padding: 0 var(--space-2);
     }
 
     .endpage-home hr {

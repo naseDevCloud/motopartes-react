@@ -44,7 +44,7 @@ const Ubicacion = () => {
                             <BsGeoAltFill/>
                             <div className="description-geo">
                                 {localizacion
-                                ?<h4>PROBIKER TALLER</h4> 
+                                ?<h4>TALLER PROBIKER</h4> 
                                 : <h4>TIENDA PROBIKER</h4> 
                                 }
 

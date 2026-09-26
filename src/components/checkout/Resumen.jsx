@@ -10,6 +10,7 @@ import StepShop from '../ui/StepShop';
 import Spinner from '../ui/Spinner';
 import api from '../../services/api';
 import '../../styles/checkout/resumen.css'; 
+import { FaWhatsapp } from "react-icons/fa";
 
 const Resumen = ({setNumCartItems}) => {
   // ✅ Validar que puede estar en este paso (requiere carrito + datos personales)
@@ -133,6 +134,15 @@ const Resumen = ({setNumCartItems}) => {
             </div>
           </div>
         </div>
+
+        <div className="aviso-whatsapp">
+          <FaWhatsapp className="icon-ws" />
+          <p>
+              <strong>Importante:</strong> Asegúrate de que el número 
+              <strong> {customerData.telefono_carrito}</strong> tenga 
+              WhatsApp activo. La confirmación llegará por ese medio.
+          </p>
+      </div>
 
         <form onSubmit={handleSubmit} className='form-resumen'>
           <ReCAPTCHA

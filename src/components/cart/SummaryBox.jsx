@@ -38,11 +38,16 @@ const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus }) => {
                 <div className={`store-status ${isOpen ? 'open' : 'closed'}`}>
                     <p className="store-message">
                         {isOpen 
-                            ? <strong>Tienda abierta - Cierra a las {currentStatus?.closing_time || ''}</strong>
-                            : <strong> Próxima apertura: {currentStatus.next_opening.day_name} - {currentStatus.next_opening.time || ''}</strong>
+                            ? <strong>Tienda abierta - Cierra a las {currentStatus?.closing_time}</strong>
+                            : currentStatus?.reason === 'En horario de descanso'
+                                ? <strong>Estamos en break - Volvemos a las {currentStatus.next_opening.time}</strong>
+                                : currentStatus?.next_opening?.is_today
+                                    ? <strong>Abrimos hoy a las {currentStatus.next_opening.time}</strong>
+                                    : currentStatus?.next_opening
+                                        ? <strong>Próxima apertura: {currentStatus.next_opening.day_name} a las {currentStatus.next_opening.time}</strong>
+                                        : <strong>Tienda cerrada</strong>
                         }
                     </p>
-                    
                 </div>
 
                 <button 

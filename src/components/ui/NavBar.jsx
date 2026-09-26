@@ -72,7 +72,10 @@ const NavBar = ({ numCartItems }) => {
             <Link to={'/garage-probiker-VE/'}>Taller Mecanico</Link>
           </li>
           <li className="item-navbar" onClick={closeMenu}>
-            <Link to={'consulta-cotizacion/'}>Tu Cotización</Link>
+            <Link to={'/como-cotizar/'}>Cómo Cotizar</Link>
+          </li>
+          <li className="item-navbar" onClick={closeMenu}>
+            <Link to={'consulta-cotizacion/'}>Tú Cotización</Link>
           </li>
           <li className="item-navbar primary" onClick={closeMenu}>
             <Link to={'tienda/todos-los-productos/'}>Productos</Link>

@@ -39,7 +39,7 @@ const AdminLayout = ({ children }) => {
                 {/* Botón menú móvil */}
                 {isMobile && (
                     <button 
-                        className="btn-mobile-menu"
+                        className="btn-mobile-admin"
                         onClick={toggleSidebar}
                     >
                         <FaBars />

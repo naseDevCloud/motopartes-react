@@ -219,6 +219,25 @@
     padding: var(--space-3) var(--space-5);
 }
 
+
+.aviso-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    background-color: rgba(37, 211, 102, 0.1);
+    border: 1px solid rgba(37, 211, 102, 0.3);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+}
+
+.aviso-whatsapp .icon-ws {
+    color: #25D366;
+    font-size: var(--text-2xl);
+    flex-shrink: 0;
+}
+
 /* ============================================
    RESPONSIVE - MÓVIL
    ============================================ */

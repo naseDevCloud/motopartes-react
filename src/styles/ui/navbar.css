@@ -63,6 +63,7 @@
     color: var(--fontcolor);
     transition: transform .2s;
     cursor: pointer;
+    font-size: 1.2rem;
 }
 
 .item-navbar:hover {
@@ -249,15 +250,18 @@
         position: static;
         align-items: center;
         justify-content: center;
-        width: 3rem;
-        height: auto;
-        background: none;
+        margin-left: 1em;
+        z-index: 40;
+        padding: 0;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: var(--bgNavbar);
         border: none;
+        border-radius: var(--radius-md);
         color: var(--fontcolor);
         cursor: pointer;
-        margin-left: .6em;
-        
-        z-index: 1002;
+        font-size: var(--text-lg);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
     .btn-mobile-menu svg {
@@ -336,15 +340,17 @@
         position: absolute;
         top: .5em;
         right: .5em;
-        width: 2rem;
-        height: 2rem;
-        background: none;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: var(--bgNavbar);
         border: none;
+        border-radius: var(--radius-md);
         color: var(--fontcolor);
         cursor: pointer;
-        font-size: 1.5rem;
-        z-index: 1000;
+        font-size: var(--text-lg);
+        z-index: 300;
         padding: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
     .list-navbar {
