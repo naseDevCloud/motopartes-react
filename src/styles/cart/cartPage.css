@@ -115,6 +115,7 @@
 .btn-close-modal {
     width: 25%;
     margin: 0 auto;
+    border: 1px transparent solid;
     transition: background-color var(--transition-base),
                 transform var(--transition-base),
                 border var(--transition-base);
@@ -122,8 +123,25 @@
 
 .btn-close-modal:hover {
     background-color: var(--stepbg);
-    transform: scale(1.08);
+    transform: scale(1.01);
     border: 1px solid var(--fontcolor);
+}
+
+.modal-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    height: 100%;
+    color: #fff;
+    font-size: var(--text-base);
+}
+
+.modal-loading p {
+    font-size: var(--text-lg);
+    opacity: 0.9;
+    text-align: center;
 }
 
 /* ========== GRID LAYOUT ========== */

@@ -23,6 +23,7 @@ import LpGarage from './pages/garage/LpGarage.jsx';
 import PrivacyPolicy from './pages/public/PrivacyPolicy.jsx';
 import CookieConsent from './components/ui/CookieConsent';
 import HowToUse from './pages/public/HowToUse.jsx';
+import FAQ from './pages/public/FAQ';
 
 
 function App() {
@@ -72,6 +73,7 @@ function App() {
               <Route path='consulta-cotizacion/' element={<SeguimientoCotizacion/>}/>
               <Route path='politicas-privacidad/' element={<PrivacyPolicy/>}/>
               <Route path='como-cotizar/' element={<HowToUse/>}/>
+              <Route path="/preguntas-frecuentes" element={<FAQ />} />
               {/* Rutas protegidas del admin */}
               <Route path="/admin/panel-admin-main" element={
                   <PrivateRoute>

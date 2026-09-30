@@ -43,7 +43,7 @@ export const useCotizaciones = (onSuccess) => {
         
         try {
             const data = await adminApi.reenviarCotizacion(id);
-            toast.succes(data.message);
+            toast.success(data.message);
             if (onSuccess) onSuccess();
         } catch (err) {
             toast.error('Error: ' + err.message);

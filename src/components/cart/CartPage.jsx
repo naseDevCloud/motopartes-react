@@ -1,5 +1,3 @@
-// pages/CartPage.jsx
-
 import '../../styles/cart/cartPage.css'
 import { Link } from 'react-router-dom';
 import SummaryBox from './SummaryBox'
@@ -12,47 +10,66 @@ import { useCheckout } from '../../contexts/CheckoutContext'
 import { useStoreSchedule } from '../../hooks/useStoreSchedule';
 import { GoAlertFill } from "react-icons/go";
 import Spinner from '../ui/Spinner';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const CartPage = ({ updateCartCount }) => {
-    // ✅ Validar que puede estar en este paso
     useStepValidation(1);
     
     const { setCurrentStep } = useCheckout();
-    const { cartItem, setCartItem, cartTotal, setCartTotal, loading } = useCartData();
+    const { cartItem, setCartItem, cartTotal, setCartTotal, loading: cartLoading } = useCartData();
     const { vesRate } = useVESPrice();
-    const { isOpen, currentStatus, schedule } = useStoreSchedule();
+    const { isOpen, currentStatus, schedule, initialized } = useStoreSchedule(); // ← Agregado initialized
     const dialogRef = useRef(null);
+    const [modalClosed, setModalClosed] = useState(false); // ← NUEVO: controla si ya se cerró
+    
     const horario = schedule?.days || {};
+    const scheduleLoading = !initialized; // ← NUEVO: el schedule aún no cargó por primera vez
 
-   
+    // ✅ Determinar si estamos cargando algo
+    const isLoading = cartLoading || vesRate === null || scheduleLoading;
 
     useEffect(() => {
-        if(cartItem.length >= 1){
+        if (cartItem.length >= 1) {
             setCurrentStep(1);
         }
-        
-        
-
-        
-        if (dialogRef.current && cartItem.length >= 1) {
-            dialogRef.current.showModal();
-        }
     }, [setCurrentStep, cartItem.length]);
+
+    // ✅ Control del modal
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        // Solo abrir si:
+        // 1. Hay productos en el carrito
+        // 2. El schedule ya cargó (schedule !== null)
+        // 3. El usuario no lo ha cerrado todavía
+        // 4. El modal no está ya abierto
+        const shouldOpen = 
+            cartItem.length >= 1 && 
+            schedule !== null && 
+            !modalClosed && 
+            !dialog.open;
+
+        if (shouldOpen) {
+            dialog.showModal();
+        }
+    }, [cartItem.length, schedule, modalClosed]);
 
     const closeDialog = () => {
         if (dialogRef.current) {
             dialogRef.current.close();
+            setModalClosed(true); // ← Marcar como cerrado para no reabrir
         }
     };
 
-
-    if (loading) return(
-
-        <section className='section-cart_shop'>
-            <Spinner loading={loading} />
-        </section>
-    );
+    // ✅ Loading global (carrito o schedule o vesRate)
+    if (isLoading) {
+        return (
+            <section className='section-cart_shop'>
+                <Spinner loading={true} />
+            </section>
+        );
+    }
     
     if (cartItem.length < 1) {
         return (
@@ -72,20 +89,30 @@ const CartPage = ({ updateCartCount }) => {
         <section className='section-cart_shop'>
             <dialog ref={dialogRef} className='modal-horario'>
                 <div className="modal-content_horario">
-                    <h3>Horario de Atención</h3>
-                    <p>Saludo biker, los pedidos se procesaran en los siguientes horarios, para la completa atención y asesoria del cliente:</p>
-                    <ul>
-                        {Object.entries(horario).map(([day, info]) => (
-                            info.is_open && (
-                                <li key={day}>
-                                    {info.day_name}: <strong>{info.opening_time} - {info.closing_time}</strong>
-                                </li>
-                            )
-                        ))}
-                    </ul>
-                    <button onClick={closeDialog} className="btn-close-modal">
-                        Entendido
-                    </button>
+                    {/* ✅ Loading dentro del modal si aún no hay datos */}
+                    {scheduleLoading ? (
+                        <div className="modal-loading">
+                            <Spinner loading={true} />
+                            <p>Cargando horario...</p>
+                        </div>
+                    ) : (
+                        <>
+                            <h3>Horario de Atención</h3>
+                            <p>Saludo biker, los pedidos se procesaran en los siguientes horarios, para la completa atención y asesoría del cliente:</p>
+                            <ul>
+                                {Object.entries(horario).map(([day, info]) => (
+                                    info.is_open && (
+                                        <li key={day}>
+                                            {info.day_name}: <strong>{info.opening_time} - {info.closing_time}</strong>
+                                        </li>
+                                    )
+                                ))}
+                            </ul>
+                            <button onClick={closeDialog} className="btn-close-modal">
+                                Entendido
+                            </button>
+                        </>
+                    )}
                 </div>
             </dialog>
             
