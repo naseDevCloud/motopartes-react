@@ -41,6 +41,11 @@
 .submenu-footer.listado h4 {
     font-size: var(--text-xl);
 }
+.submenu-footer.listado h4 a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--transition-base);
+}
 
 .minilist-footer {
     margin-top: var(--space-4);

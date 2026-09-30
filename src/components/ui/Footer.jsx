@@ -17,11 +17,11 @@ const Footer = () => {
             </div>
             <div className="submenu-footer no-mobile"></div>
             <div className="submenu-footer listado">
-                    <h4>Preguntas Frecuentes</h4>
+                    <h4><Link to="/preguntas-frecuentes">Preguntas Frecuentes</Link></h4>
                 <ul className='minilist-footer'>
                     <li><Link to="/como-cotizar">¿Como cotizar?</Link></li>
-                    <li>Tengo un problema con la tienda...</li>
-                    <li>Tiempo de compra</li>
+                    <li><Link to="/preguntas-frecuentes">¿Como funciona el delivery?</Link></li>
+                    <li><Link to="/preguntas-frecuentes">Tiempo de compra</Link></li>
                 </ul>
             </div>
             <div className="submenu-footer">
