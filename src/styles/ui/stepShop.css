@@ -39,12 +39,14 @@
 
 .step_container .separador-step hr {
     width: 100%;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid var(--fontcolor);
 }
 
 .separador-step .step-finish {
     border: 1px solid var(--stepbg);
 }
+
+
 
 /* ============================================
    RESPONSIVE - MÓVIL

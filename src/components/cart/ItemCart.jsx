@@ -1,192 +1,209 @@
-import '../../styles/cart/itemCart.css'
+// src/components/cart/ItemCart.jsx
+
+import '../../styles/cart/itemCart.css';
 import { MdDelete } from "react-icons/md";
-import { useState, useCallback, useRef, useEffect } from 'react';
-import { BASE_URL,URL_IMG } from '../../services/api';
+import { FaMoneyBillWave } from "react-icons/fa";
+import { useState, useCallback, useRef } from 'react';
+import { URL_IMG } from '../../services/api';
 import { toast } from 'react-toastify';
 import api from '../../services/api';
-import { useCheckout } from '../../contexts/CheckoutContext'; // Importar Context
+import { useCheckout } from '../../contexts/CheckoutContext';
 
-const ItemCart = ({item, setCartTotal, cartItem, setCartItem, updateCartCount}) => {
-    // Agregar Context
+const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, refreshCart }) => {
     const { updateCartItem: updateContextCartItem, removeCartItem: removeContextCartItem } = useCheckout();
 
     const [quantity, setQuantity] = useState(item.cantidad);
     const [loading, setLoading] = useState(false);
+    const [tipoPrecio, setTipoPrecio] = useState(item.tipo_precio_elegido || 'normal');
     const timeoutRef = useRef(null);
 
-    // Obtener el precio unitario numérico
-    const getPrecioUnitario = useCallback(() => {
-        // Si el item tiene el precio directamente
-        if (item.producto.precio && typeof item.producto.precio === 'number') {
-            return item.producto.precio;
+    // ✅ Cálculo robusto del precio unitario
+    const getPrecioUnitario = () => {
+        // 1. Si el backend ya lo envía (número o string)
+        if (item.precio_unitario !== undefined && item.precio_unitario !== null) {
+            const precio = parseFloat(item.precio_unitario);
+            if (!isNaN(precio)) return precio;
         }
-        // Calcular desde el total y cantidad original
+        // 2. Si viene dentro del producto
+        if (item.producto?.precio_actual !== undefined) {
+            const precio = parseFloat(item.producto.precio_actual);
+            if (!isNaN(precio)) return precio;
+        }
+        // 3. Si viene dentro del producto como precio_formateado
+        if (item.producto?.precio_formateado) {
+            const precio = parseFloat(item.producto.precio_formateado.replace('$', ''));
+            if (!isNaN(precio)) return precio;
+        }
+        // 4. Último recurso: calcular desde el total
         if (item.total && item.cantidad) {
-            return item.total / item.cantidad;
+            const precio = parseFloat(item.total) / parseInt(item.cantidad);
+            if (!isNaN(precio)) return precio;
         }
         return 0;
-    }, [item.producto.precio, item.total, item.cantidad]);
+    };
 
     const precioUnitario = getPrecioUnitario();
+    const producto = item.producto || {};
+    const opciones = producto.opciones_precio || [];
+    const requiereSeleccion = producto.requiere_seleccion || false;
 
     const deleteCartItem = () => {
-        let confirmDelete = window.confirm('¿Estas seguro de eliminarlo del carrito?')
-        let itemId = { item_id: item.id }
+        if (!window.confirm('¿Estás seguro de eliminarlo del carrito?')) return;
 
-        if (confirmDelete) {
-            api.post('/delete_cartitem/', itemId)
-                .then(res => {
-                    console.log(res.data);
-                    toast.info('El articulo fue eliminado correctamente')
-                    
-                    // Actualizar estados locales
-                    setCartItem(cartItem.filter(caritem => caritem.id != item.id))
-                    setCartTotal(cartItem.filter((itemcart) => itemcart.id != item.id).reduce((acc, curr) => acc + curr.total, 0))
-                    updateCartCount(cartItem.filter((itemcart) => itemcart.id != item.id).reduce((acc, curr) => acc + curr.quantity, 0))
-                    
-                    // 🔄 Actualizar Context
-                    removeContextCartItem(item.id);
-                })
-                .catch(err => console.log(err.message))
+        api.post('/delete_cartitem/', { item_id: item.id })
+            .then(res => {
+                toast.info('El artículo fue eliminado correctamente');
+                setCartItem(cartItem.filter(c => c.id !== item.id));
+                setCartTotal(cartItem.filter(c => c.id !== item.id).reduce((acc, curr) => acc + (curr.total || 0), 0));
+                updateCartCount(cartItem.filter(c => c.id !== item.id).reduce((acc, curr) => acc + (curr.quantity || 0), 0));
+                removeContextCartItem(item.id);
+            })
+            .catch(err => console.log(err.message));
+    };
+
+    const cambiarTipoPrecio = async (nuevoTipo) => {
+        try {
+            setLoading(true);
+            await api.patch('/update_item_precio/', {
+                item_id: item.id,
+                tipo_precio_elegido: nuevoTipo,
+            });
+
+            setTipoPrecio(nuevoTipo);
+
+            if (refreshCart) {
+                await refreshCart();
+            }
+
+            toast.success('Precio actualizado correctamente');
+        } catch (err) {
+            toast.error(`Error: ${err.message}`);
+            setTipoPrecio(item.tipo_precio_elegido);
+        } finally {
+            setLoading(false);
         }
     };
 
     const updateCartItem = useCallback((newQuantity) => {
         const newTotalProducto = precioUnitario * newQuantity;
-        const itemData = { quantity: newQuantity, item_id: item.id };
-        
+
         setLoading(true);
-        
-        api.patch('/update_quantity/', itemData)
+        api.patch('/update_quantity/', { quantity: newQuantity, item_id: item.id })
             .then(res => {
-                console.log('API actualizada:', res.data);
-                
-                // Actualizar el cartItem en el padre
                 if (setCartItem) {
                     setCartItem(prevCart => {
-                        const updatedCart = prevCart.map(cartItemTemp => 
-                            cartItemTemp.id === item.id 
-                                ? {
-                                    ...cartItemTemp, 
-                                    cantidad: newQuantity, 
-                                    total: newTotalProducto
-                                  }
-                                : cartItemTemp
+                        const updatedCart = prevCart.map(c =>
+                            c.id === item.id
+                                ? { ...c, cantidad: newQuantity, total: newTotalProducto }
+                                : c
                         );
-                        
-                        // Recalcular el total general con los items actualizados
-                        const totalGeneral = updatedCart.reduce((acc, curr) => acc + curr.total, 0);
-                        setCartTotal(totalGeneral);
-                        
+                        setCartTotal(updatedCart.reduce((acc, curr) => acc + (curr.total || 0), 0));
                         return updatedCart;
                     });
-
-                    toast.success('Se ha actualizado el producto correctamente.')
+                    toast.success('Cantidad actualizada');
                 }
-                updateCartCount(cartItem.map((itemcart) => itemcart.id === item.id ? res.data.data : itemcart).reduce((acc, curr) => acc + curr.quantity, 0))
-                
-                // 🔄 Actualizar Context
                 updateContextCartItem(item.id, newQuantity, newTotalProducto);
-                
                 setLoading(false);
             })
             .catch(err => {
-                console.error('Error al actualizar:', err.message);
-                // Revertir al valor original
                 setQuantity(item.cantidad);
                 setLoading(false);
-                toast.error(`Error al actualizar ${err.message}`)
+                toast.error(`Error: ${err.message}`);
             });
-    }, [item.id, item.cantidad, precioUnitario, setCartItem, setCartTotal, updateCartCount, cartItem, updateContextCartItem]);
+    }, [item.id, item.cantidad, precioUnitario, setCartItem, setCartTotal, updateContextCartItem]);
 
     const handleChange = (e) => {
         let nuevoValor = parseInt(e.target.value) || 0;
         if (nuevoValor < 1) nuevoValor = 1;
-        
-        // Actualizar UI inmediatamente
+
         setQuantity(nuevoValor);
-        
-        // Actualizar el estado global inmediatamente (actualización optimista)
+
         if (setCartItem) {
             setCartItem(prevCart => {
-                const updatedCart = prevCart.map(cartItemTemp => 
-                    cartItemTemp.id === item.id 
-                        ? {
-                            ...cartItemTemp, 
-                            cantidad: nuevoValor, 
-                            total: precioUnitario * nuevoValor
-                          }
-                        : cartItemTemp
+                const updatedCart = prevCart.map(c =>
+                    c.id === item.id
+                        ? { ...c, cantidad: nuevoValor, total: precioUnitario * nuevoValor }
+                        : c
                 );
-                
-                // Recalcular total general inmediatamente
-                const nuevoTotalGeneral = updatedCart.reduce((acc, curr) => acc + curr.total, 0);
-                setCartTotal(nuevoTotalGeneral);
-                
-                // 🔄 Actualizar Context de forma optimista
+                setCartTotal(updatedCart.reduce((acc, curr) => acc + (curr.total || 0), 0));
                 updateContextCartItem(item.id, nuevoValor, precioUnitario * nuevoValor);
-                
                 return updatedCart;
             });
         }
-        
-        // Limpiar timeout anterior
-        if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-        }
-        
-        // Enviar a la API después de que el usuario deje de escribir
-        timeoutRef.current = setTimeout(() => {
-            updateCartItem(nuevoValor);
-        }, 800);
+
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+        timeoutRef.current = setTimeout(() => updateCartItem(nuevoValor), 800);
     };
 
-    // Calcular el total actual del producto
     const currentTotal = (precioUnitario * quantity).toFixed(2);
-    
+
     return (
-        <>
-            <tr className='row-item'>
-                <td className='cell-flex'>
-                    <div className="container-img_item">
-                        <img src={`${URL_IMG}${item.producto.image_producto}`} alt="" />
-                    </div>
-                    <div className='container-info_item'>
-                        <h5>{item.producto.nombre_producto}</h5>
-                        {/* ✅ Mostrar si tiene descuento */}
-                        {item.producto.tiene_descuento ? (
-                            <div className="precios-carrito">
+        <tr className='row-item'>
+            <td className='cell-flex'>
+                <div className="container-img_item">
+                    <img src={`${URL_IMG}${producto.image_producto}`} alt="" />
+                </div>
+                <div className='container-info_item'>
+                    <h5>{producto.nombre_producto || 'Producto'}</h5>
+
+                    {requiereSeleccion && opciones.length > 1 ? (
+                        <div className="selector-precio-item">
+                            {opciones.map(opcion => (
+                                <label key={opcion.tipo} className="opcion-precio-mini">
+                                    <input
+                                        type="radio"
+                                        name={`tipo_precio_${item.id}`}
+                                        value={opcion.tipo}
+                                        checked={tipoPrecio === opcion.tipo}
+                                        onChange={(e) => cambiarTipoPrecio(e.target.value)}
+                                        disabled={loading}
+                                    />
+                                    <span>
+                                        {opcion.label}: USD ${opcion.precio.toFixed(2)}
+                                        {opcion.requiere_efectivo && (
+                                            <span className="badge-efectivo-mini">
+                                                <FaMoneyBillWave /> Efectivo
+                                            </span>
+                                        )}
+                                    </span>
+                                </label>
+                            ))}
+                        </div>
+                    ) : (
+                        <div className="precios-carrito">
+                            {producto.tiene_oferta && parseFloat(producto.precio_producto) !== precioUnitario && (
                                 <span className="precio-original-carrito">
-                                    ${parseFloat(item.producto.precio_producto).toFixed(2)}
+                                    USD ${parseFloat(producto.precio_producto).toFixed(2)}
                                 </span>
-                                <span className="precio-oferta-carrito">
-                                    ${parseFloat(item.producto.precio_actual).toFixed(2)}
-                                </span>
-                            </div>
-                        ) : (
-                            <span>{item.producto.precio_formateado}</span>
-                        )}
-                    </div>
-                </td>
-                <td className='cell-quantity'>
-                    <input 
-                        type="number" 
-                        min={1} 
-                        className='input-value' 
-                        value={quantity}
-                        onChange={handleChange}
-                        disabled={loading}
-                    />
-                </td>  
-                <td className='cell-total'>
-                    {loading ? 'Actualizando..' : `$${currentTotal}`}
-                </td>
-                <td className='cell-action'>
-                    <button className='option-action delete' onClick={deleteCartItem}><MdDelete/></button>
-                </td>
-            </tr>
-        </>
-    )
-}
+                            )}
+                            <span className="precio-oferta-carrito">
+                                USD ${precioUnitario.toFixed(2)}
+                            </span>
+                            
+                        </div>
+                    )}
+                </div>
+            </td>
+            <td className='cell-quantity'>
+                <input
+                    type="number"
+                    min={1}
+                    className='input-value'
+                    value={quantity}
+                    onChange={handleChange}
+                    disabled={loading}
+                />
+            </td>
+            <td className='cell-total'>
+                {loading ? 'Actualizando..' : `$${currentTotal}`}
+            </td>
+            <td className='cell-action'>
+                <button className='option-action delete' onClick={deleteCartItem}>
+                    <MdDelete />
+                </button>
+            </td>
+        </tr>
+    );
+};
 
 export default ItemCart;

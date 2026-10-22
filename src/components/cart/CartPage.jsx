@@ -1,95 +1,79 @@
-import '../../styles/cart/cartPage.css'
+// src/components/cart/CartPage.jsx
+
+import '../../styles/cart/cartPage.css';
 import { Link } from 'react-router-dom';
-import SummaryBox from './SummaryBox'
-import StepShop from '../ui/StepShop'
-import ItemCart from './ItemCart'
-import useCartData from '../../hooks/useCartData'
-import useVESPrice from '../../hooks/useVESPrice'
+import SummaryBox from './SummaryBox';
+import StepShop from '../ui/StepShop';
+import ItemCart from './ItemCart';
+import useCartData from '../../hooks/useCartData';
+import useVESPrice from '../../hooks/useVESPrice';
 import { useStepValidation } from '../../hooks/useStepValidation';
-import { useCheckout } from '../../contexts/CheckoutContext'
+import { useCheckout } from '../../contexts/CheckoutContext';
 import { useStoreSchedule } from '../../hooks/useStoreSchedule';
-import { GoAlertFill } from "react-icons/go";
+import { FiShoppingBag } from "react-icons/fi";
 import Spinner from '../ui/Spinner';
 import { useEffect, useRef, useState } from 'react';
 
 const CartPage = ({ updateCartCount }) => {
     useStepValidation(1);
-    
-    const { setCurrentStep } = useCheckout();
-    const { cartItem, setCartItem, cartTotal, setCartTotal, loading: cartLoading } = useCartData();
-    const { vesRate } = useVESPrice();
-    const { isOpen, currentStatus, schedule, initialized } = useStoreSchedule(); // ← Agregado initialized
-    const dialogRef = useRef(null);
-    const [modalClosed, setModalClosed] = useState(false); // ← NUEVO: controla si ya se cerró
-    
-    const horario = schedule?.days || {};
-    const scheduleLoading = !initialized; // ← NUEVO: el schedule aún no cargó por primera vez
 
-    // ✅ Determinar si estamos cargando algo
+    const { setCurrentStep } = useCheckout();
+    const { cartItem, setCartItem, cartTotal, setCartTotal, loading: cartLoading, refreshCart } = useCartData();
+    const { vesRate } = useVESPrice();
+    const { isOpen, currentStatus, schedule, initialized } = useStoreSchedule();
+    const dialogRef = useRef(null);
+    const [modalClosed, setModalClosed] = useState(false);
+
+    const horario = schedule?.days || {};
+    const scheduleLoading = !initialized;
+
     const isLoading = cartLoading || vesRate === null || scheduleLoading;
 
     useEffect(() => {
-        if (cartItem.length >= 1) {
-            setCurrentStep(1);
-        }
+        if (cartItem.length >= 1) setCurrentStep(1);
     }, [setCurrentStep, cartItem.length]);
 
-    // ✅ Control del modal
     useEffect(() => {
         const dialog = dialogRef.current;
         if (!dialog) return;
-
-        // Solo abrir si:
-        // 1. Hay productos en el carrito
-        // 2. El schedule ya cargó (schedule !== null)
-        // 3. El usuario no lo ha cerrado todavía
-        // 4. El modal no está ya abierto
-        const shouldOpen = 
-            cartItem.length >= 1 && 
-            schedule !== null && 
-            !modalClosed && 
-            !dialog.open;
-
-        if (shouldOpen) {
-            dialog.showModal();
-        }
+        const shouldOpen = cartItem.length >= 1 && schedule !== null && !modalClosed && !dialog.open;
+        if (shouldOpen) dialog.showModal();
     }, [cartItem.length, schedule, modalClosed]);
 
     const closeDialog = () => {
         if (dialogRef.current) {
             dialogRef.current.close();
-            setModalClosed(true); // ← Marcar como cerrado para no reabrir
+            setModalClosed(true);
         }
     };
 
-    // ✅ Loading global (carrito o schedule o vesRate)
-    if (isLoading) {
-        return (
-            <section className='section-cart_shop'>
-                <Spinner loading={true} />
-            </section>
-        );
-    }
-    
+    if (isLoading) return <section className='section-cart_shop'><Spinner loading={true} /></section>;
+
     if (cartItem.length < 1) {
-        return (
-            <section className='section-cart_shop'>
-                <div className="alert-cart_shop">
-                    <GoAlertFill />
-                    <p>No cuentas con productos en el carrito de compras.</p>
-                    <button className='boton-not_cart'>
-                        <Link to={'/tienda/todos-los-productos/'}>Ver productos</Link>
-                    </button>
-                </div>
-            </section>
-        );
-    }
-    
+    return (
+        <section className='section-cart_shop'>
+            <div className="alert-cart_shop">
+                <span className="alert-eyebrow">Tu carrito</span>
+                <span className="alert-icon">
+                    <FiShoppingBag />
+                </span>
+                <h2 className="alert-title">Tu carrito está vacío</h2>
+                <p className="alert-text">
+                    Aún no has agregado productos. Explora nuestro catálogo y
+                    encuentra lo que tu moto necesita.
+                </p>
+                <Link to={'/tienda/todos-los-productos/'} className='boton-not_cart'>
+                    Ver productos <span aria-hidden="true">→</span>
+                </Link>
+            </div>
+        </section>
+    );
+}
+
     return (
         <section className='section-cart_shop'>
             <dialog ref={dialogRef} className='modal-horario'>
                 <div className="modal-content_horario">
-                    {/* ✅ Loading dentro del modal si aún no hay datos */}
                     {scheduleLoading ? (
                         <div className="modal-loading">
                             <Spinner loading={true} />
@@ -97,17 +81,27 @@ const CartPage = ({ updateCartCount }) => {
                         </div>
                     ) : (
                         <>
-                            <h3>Horario de Atención</h3>
-                            <p>Saludo biker, los pedidos se procesaran en los siguientes horarios, para la completa atención y asesoría del cliente:</p>
-                            <ul>
-                                {Object.entries(horario).map(([day, info]) => (
+                            <div className="modal-header">
+                                <span className="modal-eyebrow">Atención al cliente</span>
+                                <h3>Horario de atención</h3>
+                                <p className="modal-subtitle">
+                                    Saludo biker, los pedidos se procesarán en los siguientes horarios:
+                                </p>
+                            </div>
+
+                            <ul className="modal-schedule">
+                                {Object.entries(horario).map(([day, info]) =>
                                     info.is_open && (
-                                        <li key={day}>
-                                            {info.day_name}: <strong>{info.opening_time} - {info.closing_time}</strong>
+                                        <li key={day} className="schedule-item">
+                                            <span className="schedule-day">{info.day_name}</span>
+                                            <span className="schedule-time">
+                                                {info.opening_time} — {info.closing_time}
+                                            </span>
                                         </li>
                                     )
-                                ))}
+                                )}
                             </ul>
+
                             <button onClick={closeDialog} className="btn-close-modal">
                                 Entendido
                             </button>
@@ -115,14 +109,20 @@ const CartPage = ({ updateCartCount }) => {
                     )}
                 </div>
             </dialog>
-            
+
             <div className="content-cart_shop">
                 <StepShop paso={1} />
                 <div className='cart-box'>
-                    <div className="text_cart">
-                        <h2 className="title-cart">Mi Carrito</h2>
-                        <span><Link to={'/tienda/todos-los-productos/'}>Ver mas productos</Link></span>
-                    </div>
+                    <header className="text_cart">
+                        <div className="text_cart-heading">
+                            <span className="cart-eyebrow">Tu selección</span>
+                            <h2 className="title-cart">Mi Carrito</h2>
+                        </div>
+                        <Link to={'/tienda/todos-los-productos/'} className="cart-link">
+                            Ver más productos <span aria-hidden="true">→</span>
+                        </Link>
+                    </header>
+
                     <div className='content-box_cart'>
                         <table className='table-box_cart'>
                             <thead>
@@ -130,7 +130,7 @@ const CartPage = ({ updateCartCount }) => {
                                     <th>Productos Detallados</th>
                                     <th>Cantidad</th>
                                     <th>Total</th>
-                                    <th><br /></th>
+                                    {/* Aquí ya NO va el th vacío */}
                                 </tr>
                             </thead>
                             <tbody>
@@ -142,6 +142,7 @@ const CartPage = ({ updateCartCount }) => {
                                         cartItem={cartItem}
                                         setCartItem={setCartItem}
                                         updateCartCount={updateCartCount}
+                                        refreshCart={refreshCart}
                                     />
                                 ))}
                             </tbody>

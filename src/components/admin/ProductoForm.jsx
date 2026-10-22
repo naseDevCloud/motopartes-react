@@ -1,23 +1,23 @@
 // src/components/admin/ProductoForm.jsx
 
 import React, { useState, useEffect } from 'react';
-import { FaSave, FaTimes, FaImage, FaDollarSign, FaTag, FaAlignLeft } from 'react-icons/fa';
-import {URL_IMG} from '../../services/api';
-
+import { FaSave, FaTimes, FaImage, FaTag, FaAlignLeft } from 'react-icons/fa';
+import { URL_IMG } from '../../services/api';
 
 const TIPOS_OFERTA = {
     SIN_OFERTA: 'sin_oferta',
-    DESCUENTO_GENERAL: 'descuento_general',
-    OFERTA_EFECTIVO: 'oferta_efectivo',
+    OFERTA_BS: 'oferta_bs',
+    OFERTA_USD: 'oferta_usd',
+    OFERTA_MIXTA: 'oferta_mixta',
 };
 
-const ProductoForm = ({ 
-    producto = null, 
-    categorias = [], 
-    motos = [], 
-    onSave, 
+const ProductoForm = ({
+    producto = null,
+    categorias = [],
+    motos = [],
+    onSave,
     onCancel,
-    loading = false 
+    loading = false
 }) => {
     const [formData, setFormData] = useState({
         nombre_producto: '',
@@ -25,8 +25,8 @@ const ProductoForm = ({
         categoria_producto: '',
         precio_producto: '',
         tipo_oferta: TIPOS_OFERTA.SIN_OFERTA,
-        precio_descuento: '',
-        precio_oferta_efectivo: '',
+        precio_oferta_bs: '',
+        precio_oferta_usd: '',
         publicado_producto: true,
         moto_compatible_producto: [],
         image_producto: null
@@ -41,8 +41,8 @@ const ProductoForm = ({
                 categoria_producto: producto.categoria_producto || '',
                 precio_producto: producto.precio_producto || '',
                 tipo_oferta: producto.tipo_oferta || TIPOS_OFERTA.SIN_OFERTA,
-                precio_descuento: producto.precio_descuento || '',
-                precio_oferta_efectivo: producto.precio_oferta_efectivo || '',
+                precio_oferta_bs: producto.precio_oferta_bs || '',
+                precio_oferta_usd: producto.precio_oferta_usd || '',
                 publicado_producto: producto.publicado_producto ?? true,
                 moto_compatible_producto: producto.moto_compatible_producto || [],
                 image_producto: null
@@ -55,7 +55,7 @@ const ProductoForm = ({
 
     const handleChange = (e) => {
         const { name, value, type, checked, files } = e.target;
-        
+
         if (type === 'file') {
             const file = files[0];
             setFormData(prev => ({ ...prev, image_producto: file }));
@@ -76,26 +76,32 @@ const ProductoForm = ({
         });
     };
 
-    const isDescuentoValido = () => {
-        if (formData.tipo_oferta !== TIPOS_OFERTA.DESCUENTO_GENERAL) return true;
-        if (!formData.precio_descuento || !formData.precio_producto) return true;
-        return parseFloat(formData.precio_descuento) < parseFloat(formData.precio_producto);
+    // Validaciones
+    const isOfertaBsValida = () => {
+        if (!['oferta_bs', 'oferta_mixta'].includes(formData.tipo_oferta)) return true;
+        if (!formData.precio_oferta_bs || !formData.precio_producto) return true;
+        return parseFloat(formData.precio_oferta_bs) < parseFloat(formData.precio_producto);
     };
 
-    const isOfertaEfectivoValida = () => {
-        if (formData.tipo_oferta !== TIPOS_OFERTA.OFERTA_EFECTIVO) return true;
-        if (!formData.precio_oferta_efectivo || !formData.precio_producto) return true;
-        return parseFloat(formData.precio_oferta_efectivo) < parseFloat(formData.precio_producto);
+    const isOfertaUsdValida = () => {
+        if (!['oferta_usd', 'oferta_mixta'].includes(formData.tipo_oferta)) return true;
+        if (!formData.precio_oferta_usd || !formData.precio_producto) return true;
+        return parseFloat(formData.precio_oferta_usd) < parseFloat(formData.precio_producto);
+    };
+
+    const calcularPorcentaje = (precio) => {
+        if (!precio || !formData.precio_producto) return 0;
+        return Math.round((1 - parseFloat(precio) / parseFloat(formData.precio_producto)) * 100);
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        
-        if (!isDescuentoValido() || !isOfertaEfectivoValida()) {
+
+        if (!isOfertaBsValida() || !isOfertaUsdValida()) {
             alert('Verifica que los precios de oferta sean menores al precio base');
             return;
         }
-        
+
         const data = new FormData();
         data.append('nombre_producto', formData.nombre_producto);
         data.append('descripcion_producto', formData.descripcion_producto || '');
@@ -103,29 +109,33 @@ const ProductoForm = ({
         data.append('precio_producto', formData.precio_producto);
         data.append('publicado_producto', formData.publicado_producto);
         data.append('tipo_oferta', formData.tipo_oferta);
-        
-        if (formData.tipo_oferta === TIPOS_OFERTA.DESCUENTO_GENERAL && formData.precio_descuento) {
-            data.append('precio_descuento', formData.precio_descuento);
+
+        // Solo enviar el precio según el tipo
+        if (['oferta_bs', 'oferta_mixta'].includes(formData.tipo_oferta) && formData.precio_oferta_bs) {
+            data.append('precio_oferta_bs', formData.precio_oferta_bs);
         } else {
-            data.append('precio_descuento', '');
+            data.append('precio_oferta_bs', '');
         }
-        
-        if (formData.tipo_oferta === TIPOS_OFERTA.OFERTA_EFECTIVO && formData.precio_oferta_efectivo) {
-            data.append('precio_oferta_efectivo', formData.precio_oferta_efectivo);
+
+        if (['oferta_usd', 'oferta_mixta'].includes(formData.tipo_oferta) && formData.precio_oferta_usd) {
+            data.append('precio_oferta_usd', formData.precio_oferta_usd);
         } else {
-            data.append('precio_oferta_efectivo', '');
+            data.append('precio_oferta_usd', '');
         }
-        
+
         formData.moto_compatible_producto.forEach(motoId => {
             data.append('moto_compatible_producto', motoId);
         });
-        
+
         if (formData.image_producto) {
             data.append('image_producto', formData.image_producto);
         }
-        
+
         onSave(data);
     };
+
+    const mostrarPrecioBs = ['oferta_bs', 'oferta_mixta'].includes(formData.tipo_oferta);
+    const mostrarPrecioUsd = ['oferta_usd', 'oferta_mixta'].includes(formData.tipo_oferta);
 
     return (
         <form onSubmit={handleSubmit} className="producto-form">
@@ -175,9 +185,7 @@ const ProductoForm = ({
                     >
                         <option value="">Seleccionar categoría</option>
                         {categorias.map(cat => (
-                            <option key={cat.id} value={cat.id}>
-                                {cat.nombre_categoria}
-                            </option>
+                            <option key={cat.id} value={cat.id}>{cat.nombre_categoria}</option>
                         ))}
                     </select>
                 </div>
@@ -212,87 +220,95 @@ const ProductoForm = ({
                             />
                             <span>Sin oferta</span>
                         </label>
-                        <label className={`tipo-oferta-option ${formData.tipo_oferta === TIPOS_OFERTA.DESCUENTO_GENERAL ? 'active' : ''}`}>
+                        <label className={`tipo-oferta-option ${formData.tipo_oferta === TIPOS_OFERTA.OFERTA_BS ? 'active' : ''}`}>
                             <input
                                 type="radio"
                                 name="tipo_oferta"
-                                value={TIPOS_OFERTA.DESCUENTO_GENERAL}
-                                checked={formData.tipo_oferta === TIPOS_OFERTA.DESCUENTO_GENERAL}
+                                value={TIPOS_OFERTA.OFERTA_BS}
+                                checked={formData.tipo_oferta === TIPOS_OFERTA.OFERTA_BS}
                                 onChange={handleChange}
                             />
-                            <span>Descuento general</span>
+                            <span>💵 Oferta en Bs</span>
                         </label>
-                        <label className={`tipo-oferta-option ${formData.tipo_oferta === TIPOS_OFERTA.OFERTA_EFECTIVO ? 'active' : ''}`}>
+                        <label className={`tipo-oferta-option ${formData.tipo_oferta === TIPOS_OFERTA.OFERTA_USD ? 'active' : ''}`}>
                             <input
                                 type="radio"
                                 name="tipo_oferta"
-                                value={TIPOS_OFERTA.OFERTA_EFECTIVO}
-                                checked={formData.tipo_oferta === TIPOS_OFERTA.OFERTA_EFECTIVO}
+                                value={TIPOS_OFERTA.OFERTA_USD}
+                                checked={formData.tipo_oferta === TIPOS_OFERTA.OFERTA_USD}
                                 onChange={handleChange}
                             />
-                            <span>💵 Solo efectivo USD</span>
+                            <span>💵 Oferta USD (efectivo)</span>
+                        </label>
+                        <label className={`tipo-oferta-option ${formData.tipo_oferta === TIPOS_OFERTA.OFERTA_MIXTA ? 'active' : ''}`}>
+                            <input
+                                type="radio"
+                                name="tipo_oferta"
+                                value={TIPOS_OFERTA.OFERTA_MIXTA}
+                                checked={formData.tipo_oferta === TIPOS_OFERTA.OFERTA_MIXTA}
+                                onChange={handleChange}
+                            />
+                            <span>💵 Mixta (Bs + USD)</span>
                         </label>
                     </div>
                 </div>
 
-                {/* Precio descuento general */}
-                {formData.tipo_oferta === TIPOS_OFERTA.DESCUENTO_GENERAL && (
+                {/* Precio oferta Bs */}
+                {mostrarPrecioBs && (
                     <div className="form-group">
-                        <label htmlFor="precio_descuento">
-                            <FaTag /> Precio de Oferta General *
+                        <label htmlFor="precio_oferta_bs">
+                            <FaTag /> Precio Oferta en Bs (USD) *
                         </label>
                         <input
                             type="number"
-                            id="precio_descuento"
-                            name="precio_descuento"
-                            value={formData.precio_descuento}
+                            id="precio_oferta_bs"
+                            name="precio_oferta_bs"
+                            value={formData.precio_oferta_bs}
                             onChange={handleChange}
                             required
                             min="0"
                             step="0.01"
                             placeholder="Precio con descuento"
-                            className={!isDescuentoValido() ? 'input-error' : ''}
+                            className={!isOfertaBsValida() ? 'input-error' : ''}
                         />
-                        {!isDescuentoValido() && (
+                        {!isOfertaBsValida() && (
                             <small style={{ color: '#e74c3c' }}>⚠️ Debe ser menor al precio base</small>
                         )}
-                        {isDescuentoValido() && formData.precio_descuento && formData.precio_producto && (
+                        {isOfertaBsValida() && formData.precio_oferta_bs && formData.precio_producto && (
                             <small style={{ color: '#27ae60' }}>
-                                ✅ -{Math.round((1 - parseFloat(formData.precio_descuento) / parseFloat(formData.precio_producto)) * 100)}% 
-                                (Ahorro: ${(parseFloat(formData.precio_producto) - parseFloat(formData.precio_descuento)).toFixed(2)})
+                                ✅ -{calcularPorcentaje(formData.precio_oferta_bs)}% OFF
                             </small>
                         )}
                     </div>
                 )}
 
-                {/* Precio oferta efectivo */}
-                {formData.tipo_oferta === TIPOS_OFERTA.OFERTA_EFECTIVO && (
+                {/* Precio oferta USD */}
+                {mostrarPrecioUsd && (
                     <div className="form-group">
-                        <label htmlFor="precio_oferta_efectivo">
-                            <FaDollarSign /> Precio Oferta (Efectivo USD) *
+                        <label htmlFor="precio_oferta_usd">
+                            <FaTag /> Precio Oferta USD (efectivo) *
                         </label>
                         <div className="input-with-badge">
                             <input
                                 type="number"
-                                id="precio_oferta_efectivo"
-                                name="precio_oferta_efectivo"
-                                value={formData.precio_oferta_efectivo}
+                                id="precio_oferta_usd"
+                                name="precio_oferta_usd"
+                                value={formData.precio_oferta_usd}
                                 onChange={handleChange}
                                 required
                                 min="0"
                                 step="0.01"
                                 placeholder="Precio pagando en efectivo"
-                                className={!isOfertaEfectivoValida() ? 'input-error' : ''}
+                                className={!isOfertaUsdValida() ? 'input-error' : ''}
                             />
                             <span className="badge-efectivo">💵 SOLO EFECTIVO</span>
                         </div>
-                        {!isOfertaEfectivoValida() && (
+                        {!isOfertaUsdValida() && (
                             <small style={{ color: '#e74c3c' }}>⚠️ Debe ser menor al precio base</small>
                         )}
-                        {isOfertaEfectivoValida() && formData.precio_oferta_efectivo && formData.precio_producto && (
+                        {isOfertaUsdValida() && formData.precio_oferta_usd && formData.precio_producto && (
                             <small style={{ color: '#27ae60' }}>
-                                ✅ -{Math.round((1 - parseFloat(formData.precio_oferta_efectivo) / parseFloat(formData.precio_producto)) * 100)}% 
-                                (Ahorro: ${(parseFloat(formData.precio_producto) - parseFloat(formData.precio_oferta_efectivo)).toFixed(2)})
+                                ✅ -{calcularPorcentaje(formData.precio_oferta_usd)}% OFF
                             </small>
                         )}
                     </div>
@@ -305,7 +321,7 @@ const ProductoForm = ({
                         <input type="file" id="image_producto" name="image_producto" onChange={handleChange} accept="image/*" />
                         <label htmlFor="image_producto" className="image-label">
                             {previewImage ? (
-                                <img src={`${URL_IMG}${previewImage}`} alt="Preview" className="image-preview" />
+                                <img src={previewImage.startsWith('blob:') || previewImage.startsWith('http') ? previewImage : `${URL_IMG}${previewImage}`} alt="Preview" className="image-preview" />
                             ) : (
                                 <div className="image-placeholder">
                                     <FaImage />
@@ -346,10 +362,10 @@ const ProductoForm = ({
                 <button type="button" className="btn-cancelar" onClick={onCancel}>
                     <FaTimes /> Cancelar
                 </button>
-                <button 
-                    type="submit" 
+                <button
+                    type="submit"
                     className="btn-guardar"
-                    disabled={loading || !isDescuentoValido() || !isOfertaEfectivoValida()}
+                    disabled={loading || !isOfertaBsValida() || !isOfertaUsdValida()}
                 >
                     <FaSave /> {loading ? 'Guardando...' : producto ? 'Actualizar' : 'Crear Producto'}
                 </button>

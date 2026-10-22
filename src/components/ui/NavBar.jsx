@@ -75,10 +75,10 @@ const NavBar = ({ numCartItems }) => {
             <Link to={'/como-cotizar/'}>Cómo Cotizar</Link>
           </li>
           <li className="item-navbar" onClick={closeMenu}>
-            <Link to={'consulta-cotizacion/'}>Tú Cotización</Link>
+            <Link to={'consulta-cotizacion/'}>Tu Cotización</Link>
           </li>
           <li className="item-navbar primary" onClick={closeMenu}>
-            <Link to={'tienda/todos-los-productos/'}>Productos</Link>
+            <Link to={'tienda/todos-los-productos/'}>Catálogo</Link>
           </li>
           <li className='item-navbar mode-page' onClick={toggleTheme}>
             {isDark ? <BsCloudMoon/> : <FaCloudSun/>} 

@@ -1,0 +1,250 @@
+/* ============================================
+   BLOQUE: brands-carousel
+   ============================================ */
+.brands-carousel {
+  position: relative;
+  padding: 0 0 var(--space-6);
+  background-color: var(--bgprimary);
+  transition: background-color var(--transition-slower);
+  width: 100%;
+}
+
+/* ---------- HEADER ---------- */
+
+.brands-carousel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-4) var(--space-8);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.brands-carousel__title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--fontcolor);
+  margin: 0;
+  letter-spacing: -0.02em;
+  transition: color var(--transition-slower);
+}
+
+/* ---------- WRAPPER + FADES ---------- */
+
+.brands-carousel__wrapper {
+  position: relative;
+  overflow: hidden;
+  /* 🔑 padding lateral para que los fades caigan SOBRE los logos, no en el vacío */
+  padding: 0;
+}
+
+/* 🔑 Los fades ahora usan un degradado REAL hacia el color del fondo */
+.brands-carousel__fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6rem;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.brands-carousel__fade--left {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--bgprimary) 0%,
+    rgba(36, 36, 36, 0.6) 50%,     /* fallback si color-mix no funciona */
+    transparent 100%
+  );
+}
+
+.brands-carousel__fade--right {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    var(--bgprimary) 0%,
+    rgba(36, 36, 36, 0.6) 50%,
+    transparent 100%
+  );
+}
+
+/* Soporte moderno con color-mix (mejor adaptación al tema) */
+@supports (background: color-mix(in srgb, red, blue)) {
+  .brands-carousel__fade--left {
+    background: linear-gradient(
+      to right,
+      var(--bgprimary) 0%,
+      color-mix(in srgb, var(--bgprimary) 55%, transparent) 55%,
+      transparent 100%
+    );
+  }
+  .brands-carousel__fade--right {
+    background: linear-gradient(
+      to left,
+      var(--bgprimary) 0%,
+      color-mix(in srgb, var(--bgprimary) 55%, transparent) 55%,
+      transparent 100%
+    );
+  }
+}
+
+/* ---------- CARRUSEL ---------- */
+
+.brands-carousel__viewport {
+  display: flex;
+  width: max-content;
+  animation: brands-marquee 35s linear infinite;
+  will-change: transform;
+}
+
+.brands-carousel__track {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;           /* 🔑 IGUAL al gap para loop perfecto */
+  flex-shrink: 0;
+}
+
+/* 🔑 Ancho/alto FIJOS -> ambas pistas miden exactamente lo mismo */
+.brands-carousel__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 5rem;
+  width: 11rem;
+  flex: 0 0 11rem;                 /* 🔑 evita que el flex lo encoja */
+  cursor: default;
+  transition: transform var(--transition-slow);
+  user-select: none;
+}
+
+.brands-carousel__item:hover {
+  transform: scale(1.3);
+}
+
+.brands-carousel__logo-float {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  
+}
+
+/* 🔑 SIN width/height 100% -> el PNG conserva su proporción */
+.brands-carousel__logo {
+  max-width: 90%;                  /* pequeño respiro para que no toque bordes */
+  max-height: 90%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.55;
+  transition: filter var(--transition-slow), opacity var(--transition-slow);
+  user-select: none;
+  pointer-events: none;
+  -webkit-user-drag: none;
+ /* transform:scale(1.5); SE COLOCARA A LOS LOGOS PEQUEÑOS*/
+}
+
+.brands-carousel__item:hover .brands-carousel__logo {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+/* ---------- ANIMACIONES ---------- */
+
+@keyframes brands-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+
+
+/* Pausa al hover */
+.brands-carousel__wrapper:hover .brands-carousel__viewport,
+.brands-carousel__wrapper:hover .brands-carousel__logo-float {
+  animation-play-state: paused;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+/* ===== MOBILE: max-width 40rem (640px) ===== */
+@media (max-width: 40rem) {
+  .brands-carousel {
+    padding: var(--space-1) 0 var(--space-5);
+  }
+
+  .brands-carousel__header {
+    padding: 0 var(--space-3) var(--space-4);
+  }
+
+  .brands-carousel__title {
+    font-size: var(--text-lg);
+  }
+
+  .brands-carousel__fade {
+    width: 2.5rem;
+  }
+
+  .brands-carousel__viewport {
+    animation-duration: 22s;
+  }
+
+  .brands-carousel__track {
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .brands-carousel__item {
+    height: 3.5rem;
+    width: 7rem;
+    flex: 0 0 7rem;
+  }
+}
+
+/* ===== TABLET: 40.01rem – 64rem (641px – 1024px) ===== */
+@media (min-width: 40.01rem) and (max-width: 64rem) {
+  .brands-carousel {
+    padding: var(--space-2) 0 var(--space-6);
+  }
+
+  .brands-carousel__header {
+    padding: 0 var(--space-4) var(--space-5);
+  }
+
+  .brands-carousel__title {
+    font-size: var(--text-xl);
+  }
+
+  .brands-carousel__fade {
+    width: 4rem;
+  }
+
+  .brands-carousel__viewport {
+    animation-duration: 28s;
+  }
+
+  .brands-carousel__track {
+    gap: 2rem;
+    padding-right: 2rem;
+  }
+
+  .brands-carousel__item {
+    height: 4.25rem;
+    width: 9rem;
+    flex: 0 0 9rem;
+  }
+}
+
+/* ---------- ACCESIBILIDAD ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .brands-carousel__viewport,
+  .brands-carousel__logo-float {
+    animation: none;
+  }
+  .brands-carousel__wrapper {
+    overflow-x: auto;
+  }
+}

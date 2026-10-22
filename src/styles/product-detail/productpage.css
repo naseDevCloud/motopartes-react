@@ -213,6 +213,93 @@
     animation: pulse-efectivo 2s infinite;
 }
 
+/* ========== SELECTOR DE PRECIOS (Escenarios 2 y 3) ========== */
+.selector-precios {
+    width: 100%;
+    margin-bottom: var(--space-4);
+}
+
+.selector-titulo {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-3);
+    color: var(--fontcolor);
+}
+
+.opciones-precio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.opcion-precio {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--bgItem);
+    border: 2px solid var(--bordercategoryd);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--fontcolor);
+}
+
+.opcion-precio:hover {
+    border-color: var(--stepbg);
+}
+
+.opcion-precio.selected {
+    border-color: var(--stepbg);
+    background-color: rgba(255, 73, 73, 0.08);
+    box-shadow: 0 0 0 2px rgba(255, 73, 73, 0.2);
+}
+
+.opcion-precio input[type="radio"] {
+    accent-color: var(--stepbg);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.opcion-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.opcion-label {
+    font-size: var(--text-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.opcion-precio-valor {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--stepbg);
+}
+
+/* Badge inline en selector */
+.badge-efectivo-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    color: white;
+    padding: 3px 10px;
+    border-radius: var(--radius-full, 999px);
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.3px;
+}
+
+
+
 /* ===== SECCIÓN DE COMPRA ===== */
 .container-add {
     grid-area: 2/3/4/5;
@@ -512,6 +599,25 @@
     
     .precio-efectivo {
         font-size: var(--text-xl);
+    }
+
+    .opcion-precio {
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .opcion-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .opcion-precio-valor {
+        font-size: var(--text-lg);
+    }
+
+    .badge-efectivo-inline {
+        font-size: 0.65rem;
+        padding: 2px 8px;
     }
 
     .button-add {

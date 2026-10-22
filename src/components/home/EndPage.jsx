@@ -4,38 +4,40 @@ import { MdOutlineSecurity } from "react-icons/md";
 import { IoMdSpeedometer } from "react-icons/io";
 
 const EndPage = () => {
+  const features = [
+    {
+      icon: <MdOutlineSecurity />,
+      title: 'Compra 100% online',
+      description: 'Cotiza y consulta productos sin salir de casa.',
+    },
+    {
+      icon: <TbTruckDelivery />,
+      title: 'Entregas nacionales',
+      description: 'Envíos a toda la capital y el interior del país.',
+    },
+    {
+      icon: <IoMdSpeedometer />,
+      title: 'Repuestos originales',
+      description: 'Calidad garantizada para el rendimiento de tu moto.',
+    },
+  ];
+
   return (
-    <div className='endpage-home'>
-        <hr />
-        <div className='container-details_info'>
-            <div className="details-info">
-                <MdOutlineSecurity/>
-               
-                <div className='text_detail-info'>
-                    
-                    <h5>Cotización y consulta de productos 100% online.</h5>
-                    
-                </div>
-                
+    <section className='endpage-home'>
+      <div className="endpage-divider" aria-hidden="true" />
+      <div className='container-details_info'>
+        {features.map((f, i) => (
+          <div key={i} className="details-info">
+            <span className="details-icon">{f.icon}</span>
+            <div className='text_detail-info'>
+              <h5>{f.title}</h5>
+              <p>{f.description}</p>
             </div>
-            <div className="details-info">
-                 <TbTruckDelivery/>
-                <div className='text_detail-info'>
-                    <h5>Entregas Nacionales y en la Capital.</h5>
-                    
-                </div>
-            </div>
-            <div className="details-info">
-                <IoMdSpeedometer/>
-                <div className='text_detail-info'>
-                    <h5>Venta de repuestos originales.</h5>
-                    
-                </div>
-                   
-            </div>   
-        </div>
-    </div>
-  )
-}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
 
 export default EndPage

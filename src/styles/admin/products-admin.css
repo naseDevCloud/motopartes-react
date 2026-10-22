@@ -366,6 +366,20 @@
     color: var(--stepbg);
 }
 
+.badge-efectivo-admin {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: var(--font-weight-bold);
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
 .producto-precios-admin {
     width: 60%;
     display: flex;

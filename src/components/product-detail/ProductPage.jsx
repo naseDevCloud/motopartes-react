@@ -10,7 +10,8 @@ import '../../styles/product-detail/itemRelated.css';
 import '../../styles/product-detail/relatedProducts.css';
 import PlaceHolderProduct from "./PlaceHolderProduct";
 import { toast } from "react-toastify";
-import useCartData from "../../hooks/useCartData"; 
+import useCartData from "../../hooks/useCartData";
+import { FaMoneyBillWave } from "react-icons/fa";
 
 const ProductPage = ({ setNumCartItems }) => {
     const navigate = useNavigate();
@@ -22,12 +23,25 @@ const ProductPage = ({ setNumCartItems }) => {
     const [inCart, setInCart] = useState(false);
     const cart_code = localStorage.getItem('cart_code');
     const [cantidad, setCantidad] = useState(1);
-    
-    // ✅ Refs para los details excluyentes
+    const [tipoPrecioElegido, setTipoPrecioElegido] = useState('normal');
+
     const motosDetailsRef = useRef(null);
     const descripcionDetailsRef = useRef(null);
 
     const { refreshCart } = useCartData();
+
+    // Inicializar tipoPrecioElegido según el producto
+    useEffect(() => {
+        if (product.id && product.opciones_precio && product.opciones_precio.length > 0) {
+            // Si el producto no requiere selección, tomar la única opción
+            if (!product.requiere_seleccion) {
+                setTipoPrecioElegido(product.opciones_precio[0].tipo);
+            } else {
+                // Si requiere selección, por defecto la primera opción
+                setTipoPrecioElegido(product.opciones_precio[0].tipo);
+            }
+        }
+    }, [product.id, product.opciones_precio, product.requiere_seleccion]);
 
     useEffect(() => {
         if (product.id) {
@@ -43,6 +57,7 @@ const ProductPage = ({ setNumCartItems }) => {
                 cart_code,
                 product_id: product.id,
                 cantidad,
+                tipo_precio_elegido: tipoPrecioElegido,
             });
             setNumCartItems(curr => curr + cantidad);
             await refreshCart();
@@ -67,28 +82,27 @@ const ProductPage = ({ setNumCartItems }) => {
             });
     }, [slug]);
 
-    // ✅ Comportamiento excluyente de los details
+    // Details excluyentes
     useEffect(() => {
         const motosDetails = motosDetailsRef.current;
         const descripcionDetails = descripcionDetailsRef.current;
-        
+
         if (!motosDetails || !descripcionDetails) return;
-        
+
         const handleMotosToggle = () => {
             if (motosDetails.open && descripcionDetails) {
                 descripcionDetails.open = false;
             }
         };
-        
         const handleDescripcionToggle = () => {
             if (descripcionDetails.open && motosDetails) {
                 motosDetails.open = false;
             }
         };
-        
+
         motosDetails.addEventListener('toggle', handleMotosToggle);
         descripcionDetails.addEventListener('toggle', handleDescripcionToggle);
-        
+
         return () => {
             motosDetails.removeEventListener('toggle', handleMotosToggle);
             descripcionDetails.removeEventListener('toggle', handleDescripcionToggle);
@@ -98,6 +112,9 @@ const ProductPage = ({ setNumCartItems }) => {
     if (loading) return <PlaceHolderProduct />;
 
     const motosNombres = product.motos_compatibles;
+    const opciones = product.opciones_precio || [];
+    const opcionSeleccionada = opciones.find(o => o.tipo === tipoPrecioElegido) || opciones[0];
+    const precioMostrar = opcionSeleccionada?.precio || product.precio_producto;
 
     return (
         <section className="container-product_detail">
@@ -109,68 +126,91 @@ const ProductPage = ({ setNumCartItems }) => {
                 <span className="category-product">{product.categoria_nombre}</span>
                 <h3 className="title-product">{product.nombre_producto}</h3>
 
-                {/* Motos Compatibles */}
                 {motosNombres && motosNombres.length > 0 && (
                     <details className="detalle-info_producto" ref={motosDetailsRef}>
-                        <summary className="summary-info">
-                            Motos Compatibles
-                        </summary>
+                        <summary className="summary-info">Motos Compatibles</summary>
                         <div className="details-content">
                             <ul className="lista-items">
                                 {motosNombres.map((moto, index) => (
-                                    <li key={index} className="item-lista">
-                                        {moto.nombre_completo}
-                                    </li>
+                                    <li key={index} className="item-lista">{moto.nombre_completo}</li>
                                 ))}
                             </ul>
                         </div>
                     </details>
                 )}
 
-                {/* Descripción */}
                 {product.descripcion_producto && (
                     <details className="detalle-info_producto" ref={descripcionDetailsRef}>
-                        <summary className="summary-info">
-                            Descripción del Producto
-                        </summary>
+                        <summary className="summary-info">Descripción del Producto</summary>
                         <div className="details-content">
-                            <p className="descripcion-texto">
-                                {product.descripcion_producto}
-                            </p>
+                            <p className="descripcion-texto">{product.descripcion_producto}</p>
                         </div>
                     </details>
                 )}
             </div>
 
             <div className="container-add">
-                {/* ✅ Precios con badge efectivo */}
-                {product.tiene_oferta ? (
+                {/* ✅ SECCIÓN DE PRECIOS CON LÓGICA DE 3 ESCENARIOS */}
+                {product.requiere_seleccion ? (
+                    // ESCENARIO 2 y 3: El cliente DEBE elegir
+                    <div className="selector-precios">
+                        <p className="selector-titulo">Selecciona cómo deseas pagar:</p>
+                        <div className="opciones-precio">
+                            {opciones.map((opcion) => (
+                                <label
+                                    key={opcion.tipo}
+                                    className={`opcion-precio ${tipoPrecioElegido === opcion.tipo ? 'selected' : ''}`}
+                                >
+                                    <input
+                                        type="radio"
+                                        name="tipo_precio"
+                                        value={opcion.tipo}
+                                        checked={tipoPrecioElegido === opcion.tipo}
+                                        onChange={(e) => setTipoPrecioElegido(e.target.value)}
+                                    />
+                                    <div className="opcion-info">
+                                        <span className="opcion-label">
+                                            {opcion.label}
+                                            {opcion.requiere_efectivo && (
+                                                <span className="badge-efectivo-inline">
+                                                    <FaMoneyBillWave /> EFECTIVO USD
+                                                </span>
+                                            )}
+                                        </span>
+                                        <span className="opcion-precio-valor">
+                                            USD ${opcion.precio.toFixed(2)}
+                                        </span>
+                                    </div>
+                                </label>
+                            ))}
+                        </div>
+                    </div>
+                ) : product.tiene_oferta_bs ? (
+                    // ESCENARIO 1: Solo oferta Bs (sin selector)
                     <div className="precios-detalle">
                         <span className="price-original-detalle">
                             USD ${parseFloat(product.precio_producto).toFixed(2)}
                         </span>
-                        <div className="precio-actual-row">
-                            <span className="price-oferta-detalle">
-                                Precio: USD ${parseFloat(product.precio_actual).toFixed(2)}
-                            </span>
-                            {product.tiene_oferta_efectivo && (
-                                <span className="badge-efectivo-inline">💵 SOLO EFECTIVO</span>
-                            )}
-                        </div>
+                        <span className="price-oferta-detalle">
+                            Precio: USD ${parseFloat(product.precio_oferta_bs).toFixed(2)}
+                        </span>
                         <span className="ahorro-detalle">
                             Ahorras ${parseFloat(product.ahorro).toFixed(2)} ({product.porcentaje_descuento}% OFF)
                         </span>
                     </div>
                 ) : (
-                    <span className="price-product">{`Precio: ${product.precio_formateado}`}</span>
+                    // SIN OFERTA
+                    <span className="price-product">
+                        Precio: USD ${parseFloat(product.precio_producto).toFixed(2)}
+                    </span>
                 )}
 
                 <div className="button-add">
-                    <input 
-                        type="number" 
-                        min={1} 
-                        className="input-product_detail" 
-                        value={cantidad} 
+                    <input
+                        type="number"
+                        min={1}
+                        className="input-product_detail"
+                        value={cantidad}
                         onChange={(e) => setCantidad(parseInt(e.target.value) || 1)}
                     />
                     <button className="add-product_cart" onClick={add_item} disabled={inCart}>
@@ -193,7 +233,7 @@ const ProductPage = ({ setNumCartItems }) => {
                 </div>
             )}
         </section>
-    )
-}
+    );
+};
 
 export default ProductPage;

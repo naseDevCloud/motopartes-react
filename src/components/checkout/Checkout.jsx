@@ -105,55 +105,60 @@ const Checkout = () => {
     <section className='section-checkout'>
       <div className="content-checkout">
         <StepShop paso={2} />
+        
         <div className="div-form">
-          <h2>Datos de Contacto</h2>
+          <header className="header-checkout">
+            <span className="checkout-eyebrow">Paso 2</span>
+            <h2>Datos de Contacto</h2>
+          </header>
+          
           <form onSubmit={handleSubmit} className='form-checkout'>
             {/* Nombres */}
             <div className="container-form_checkout box_name">
-              <label htmlFor="nombre_checkout">Nombres:</label>
-              <input type="text" name="nombre_carrito" id="nombre_checkout" onChange={handleChange} value={rawFormData.nombre_carrito} required />
+              <label htmlFor="nombre_checkout">Nombres</label>
+              <input type="text" name="nombre_carrito" id="nombre_checkout" onChange={handleChange} value={rawFormData.nombre_carrito} placeholder="Ej. Juan" required />
             </div>
             {/* Apellidos */}
             <div className="container-form_checkout box_lastname">
-              <label htmlFor="apellidos_checkout">Apellidos:</label>
-              <input type="text" name="apellido_carrito" id="apellidos_checkout" onChange={handleChange} value={rawFormData.apellido_carrito} required />
+              <label htmlFor="apellidos_checkout">Apellidos</label>
+              <input type="text" name="apellido_carrito" id="apellidos_checkout" onChange={handleChange} value={rawFormData.apellido_carrito} placeholder="Ej. Pérez" required />
             </div>
             {/* Cédula */}
             <div className="container-form_checkout box_CI">
-              <label htmlFor="input-document">Documento de Identidad:</label>
+              <label htmlFor="input-document">Documento de Identidad</label>
               <div className='document-container'>
                 <select name="tipo_documento" id="type-document" value={rawFormData.tipo_documento} onChange={handleChange}>
                   <option value="V">V</option><option value="J">J</option><option value="E">E</option><option value="P">P</option>
                 </select>
-                <input type="text" name="numero_documento" id="input-document" placeholder='xx.xxx.xxx' onChange={handleChange} value={rawFormData.numero_documento} required />
+                <input type="text" name="numero_documento" id="input-document" placeholder='Ej. 12345678' onChange={handleChange} value={rawFormData.numero_documento} required />
               </div>
             </div>
             {/* Teléfono */}
             <div className="container-form_checkout box_cell">
-              <label htmlFor="input-number">Número celular:</label>
+              <label htmlFor="input-number">Número celular</label>
               <div className='cell-container'>
                 <select name="codigo_telefono" id="type-number" value={rawFormData.codigo_telefono} onChange={handleChange}>
                   <option value="0412">0412</option><option value="0422">0422</option><option value="0414">0414</option>
                   <option value="0424">0424</option><option value="0416">0416</option><option value="0426">0426</option>
                 </select>
-                <input type="tel" name="numero_telefono" id="input-number" placeholder='xxx-xxxx' pattern="[0-9]{7}" required maxLength={7} onChange={handleChange} value={rawFormData.numero_telefono} />
+                <input type="tel" name="numero_telefono" id="input-number" placeholder='Ej. 1234567' pattern="[0-9]{7}" required maxLength={7} onChange={handleChange} value={rawFormData.numero_telefono} />
               </div>
             </div>
             {/* Método de pago */}
             <div className="container-form_checkout box_paid">
-              <label htmlFor="method-paid">Método de Pago:</label>
+              <label htmlFor="method-paid">Método de Pago</label>
               <select name="metodo_pago" id="method-paid" onChange={handleChange} value={rawFormData.metodo_pago} required>
                 <option value="">Seleccione un método</option>
                 <option value="efectivo">Efectivo</option>
                 <option value="pago_movil">Pago Móvil</option>
                 <option value="binance">Binance</option>
                 <option value="paypal">Paypal</option>
-                <option value="punto_venta">Punto de venta (solo retiro en tienda)</option>
+                <option value="punto_venta">Punto de venta (solo retiro)</option>
               </select>
             </div>
             {/* Método de envío */}
             <div className="container-form_checkout box_delivery">
-              <label htmlFor="method-delivery">Método de Entrega:</label>
+              <label htmlFor="method-delivery">Método de Entrega</label>
               <select 
                 name="metodo_envio" 
                 id="method-delivery" 
@@ -168,11 +173,13 @@ const Checkout = () => {
                 <option value="coordinar">Coordinar con la tienda</option>
               </select>
             </div>
+            
             {isDeliveryDisabled && (
-                <p className='texto_informativo-retiro' style={{ color: '#ffffff', fontSize: '0.9rem', marginTop: '5px' }}>
-                  * Método de entrega fijado a "Retiro en tienda" para pago con punto de venta*
-                </p>
-              )}
+              <p className='texto_informativo-retiro'>
+                * Método de entrega fijado a "Retiro en tienda" para pago con punto de venta *
+              </p>
+            )}
+            
             <div className="container-form_checkout box_submit">
               <button type="submit">Continuar al Resumen →</button>
             </div>

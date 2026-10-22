@@ -69,7 +69,7 @@
     font-weight: var(--font-weight-bold);
 }
 
-/* Badge de descuento */
+/* ✅ Badge de descuento */
 .badge-descuento {
     position: absolute;
     top: var(--space-2);
@@ -83,12 +83,26 @@
     z-index: 2;
 }
 
+/* ✅ Badge efectivo */
+.badge-efectivo-imagen {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
 /* Contenedor de precios */
 .precios-container {
     display: flex;
     align-items: center;
     flex-direction: column;
-    
     gap: var(--space-1);
 }
 
@@ -111,6 +125,13 @@
     font-size: var(--text-base);
     color: #e74c3c;
     font-weight: var(--font-weight-bold);
+}
+
+/* Precio "desde" */
+.price-product.desde {
+    font-size: 0.85rem;
+    color: var(--fontcolor);
+    opacity: 0.85;
 }
 
 /* Link */
@@ -192,6 +213,11 @@
 
     .precios-container .price-product {
         height: 50%;
+    }
+
+    .badge-efectivo-imagen {
+        font-size: 0.55rem;
+        padding: 2px 6px;
     }
 }
 

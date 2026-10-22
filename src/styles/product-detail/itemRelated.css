@@ -27,12 +27,8 @@
     overflow: hidden;
     border-radius: var(--radius-sm);
     margin-bottom: var(--space-3);
+    /* ✅ CRÍTICO para que el badge se posicione dentro */
     position: relative;
-}
-
-.img-item_related .badge-descuento {
-    font-size: var(--text-xs);
-    font-weight: var(--font-weight-semibold);
 }
 
 .img-item_related img {
@@ -42,6 +38,37 @@
     aspect-ratio: 1/1;
 }
 
+/* ✅ Badge descuento (%) */
+.img-item_related .badge-descuento {
+    position: absolute;
+    top: var(--space-1);
+    right: var(--space-1);
+    background: #e74c3c;
+    color: white;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    z-index: 2;
+}
+
+/* ✅ Badge efectivo */
+.img-item_related .badge-efectivo-imagen {
+    position: absolute;
+    bottom: var(--space-1);
+    left: var(--space-1);
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.6rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.3px;
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Detalles */
 .related-item_product .details-item_related {
     width: 100%;
     height: 45%;
@@ -59,10 +86,44 @@
     color: var(--fontcolor);
 }
 
-.price-related_item span {
-    font-size: var(--text-lg);
+/* ===== Contenedor de precios exclusivo para related ===== */
+.precios-container_related {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    width: 100%;
+    text-align: left;
+}
+
+.price-related_item {
+    text-align: left;
+    margin: 0;
+    font-size: var(--text-sm);
     color: var(--fontcolor);
-    font-weight: var(--font-weight-semibold);
+    width: 100%;
+}
+
+.price-related_item.original {
+    font-size: 0.75rem;
+    color: #b8b6b6;
+    opacity: 0.8;
+}
+
+.price-related_item.original span {
+    text-decoration: line-through;
+}
+
+.price-related_item.desde {
+    font-size: 0.75rem;
+    color: var(--fontcolor);
+    opacity: 0.85;
+}
+
+.price-related_item .oferta {
+    color: #e74c3c;
+    font-weight: var(--font-weight-bold);
+    font-size: var(--text-base);
 }
 
 /* ===== RESPONSIVE - MÓVIL ===== */
@@ -87,12 +148,17 @@
         font-weight: 400;
     }
 
-    .details-item_related .precios-container {
+    .details-item_related .precios-container_related {
         width: 100%;
         height: 30%;
     }
 
     .price-related_item span {
         font-size: var(--text-sm);
+    }
+
+    .img-item_related .badge-efectivo-imagen {
+        font-size: 0.55rem;
+        padding: 2px 6px;
     }
 }
