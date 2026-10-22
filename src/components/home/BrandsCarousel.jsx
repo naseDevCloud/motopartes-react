@@ -1,4 +1,4 @@
-import React from 'react';
+
 import '../../styles/home/brandsCarousel.css';
 
 /**
@@ -6,16 +6,16 @@ import '../../styles/home/brandsCarousel.css';
  * Reemplaza `logo` por la ruta real de tus PNG.
  */
 const BRANDS = [
-  { name: 'Ipone',         logo: '/brands/ipone.png' },
-  { name: 'Motul',    logo: '/brands/motul.png' },
-  { name: 'LS2',      logo: '/brands/ls2.png' },
-  { name: 'Coocase',   logo: '/brands/coocase.png' },
-  { name: 'Edge',     logo: '/brands/edge.png' },
-  { name: 'Hasaki',    logo: '/brands/hasaki.png' },
-  { name: 'Senfineco',  logo: '/brands/senfineco.png' },
-  { name: 'V35',     logo: '/brands/v35.png' },
-  { name: 'SolParts',     logo: '/brands/solparts.png' },
-  { name: 'Givi', logo: '/brands/givi.png' },
+  { name: 'Ipone',        logo: '/brands/ipone.png', class: 'brands-carousel__logo small' },
+  { name: 'Motul',    logo: '/brands/motul.png', class: 'brands-carousel__logo' },
+  { name: 'LS2',      logo: '/brands/ls2.png', class: 'brands-carousel__logo' },
+  { name: 'Coocase',   logo: '/brands/coocase.png', class: 'brands-carousel__logo' },
+  { name: 'Edge',     logo: '/brands/edge.png', class: 'brands-carousel__logo small' },
+  { name: 'Hasaki',    logo: '/brands/hasaki.png', class: 'brands-carousel__logo small' },
+  { name: 'Senfineco',  logo: '/brands/senfineco.png', class: 'brands-carousel__logo small' },
+  { name: 'V35',     logo: '/brands/v35.png', class: 'brands-carousel__logo small' },
+  { name: 'SolParts',     logo: '/brands/solparts.png', class: 'brands-carousel__logo' },
+  { name: 'Givi', logo: '/brands/givi.png', class: 'brands-carousel__logo small' },
   
 ];
 
@@ -40,7 +40,7 @@ const BrandsCarousel = () => {
             alt={isClone ? '' : brand.name}
             loading="lazy"
             draggable="false"
-            className="brands-carousel__logo"
+            className={brand.class}
           />
         </div>
       </div>

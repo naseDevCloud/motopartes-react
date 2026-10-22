@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaMobile, FaDesktop, FaSearch, FaCartPlus, FaClipboardList,FaUserCheck, FaWhatsapp } from 'react-icons/fa';
+import { TbLayersSelectedBottom } from "react-icons/tb";
 import '../../styles/pages/howToUse.css';
 
 const HowToUse = () => {
@@ -10,17 +11,19 @@ const HowToUse = () => {
   const screenshots = {
     mobile: {
       paso1: '/screenshots/mobile/paso-1-explorar.png',
-      paso2: '/screenshots/mobile/paso-2-carrito.png',
-      paso3: '/screenshots/mobile/paso-3-datos.png',
-      paso4: '/screenshots/mobile/paso-4-verificar.png',
-      paso5: '/screenshots/mobile/paso-5-whatsapp.png'
+      paso2: '/screenshots/mobile/paso-2-seleccionar.png',
+      paso3: '/screenshots/mobile/paso-2-carrito.png',
+      paso4: '/screenshots/mobile/paso-3-datos.png',
+      paso5: '/screenshots/mobile/paso-4-verificar.png',
+      paso6: '/screenshots/mobile/paso-5-whatsapp.png'
     },
     desktop: {
       paso1: '/screenshots/desktop/paso-1-explorar.png',
-      paso2: '/screenshots/desktop/paso-2-carrito.png',
-      paso3: '/screenshots/desktop/paso-3-datos.png',
-      paso4: '/screenshots/desktop/paso-4-verificar.png',
-      paso5: '/screenshots/desktop/paso-5-whatsapp.png'
+      paso2: '/screenshots/desktop/paso-2-seleccionar.png',
+      paso3: '/screenshots/desktop/paso-2-carrito.png',
+      paso4: '/screenshots/desktop/paso-3-datos.png',
+      paso5: '/screenshots/desktop/paso-4-verificar.png',
+      paso6: '/screenshots/desktop/paso-5-whatsapp.png'
     }
   };
 
@@ -35,34 +38,42 @@ const HowToUse = () => {
     },
     {
       id: 2,
-      titulo: 'Agrega al Carrito',
-      descripcion: 'Selecciona la cantidad deseada y agrega los productos a tu carrito de compras.',
-      icono: <FaCartPlus />,
+      titulo: 'Selecciona el Producto',
+      descripcion: 'Escoge el repuesto que deseas y revisa los detalles antes de agregarlo al carrito.',
+      icono: <TbLayersSelectedBottom />,
       screenshotKey: 'paso2',
-      detalle: 'Puedes modificar cantidades o eliminar productos en cualquier momento.'
+      detalle: 'Puedes validar que el repuesto sea compatible con tu modelo de moto.'
     },
     {
       id: 3,
-      titulo: 'Completa tus Datos',
-      descripcion: 'Ingresa tu información personal, método de pago y envío preferido.',
-      icono: <FaClipboardList />,
+      titulo: 'Agrega al Carrito',
+      descripcion: 'Selecciona la cantidad deseada y agrega los productos a tu carrito de compras.',
+      icono: <FaCartPlus />,
       screenshotKey: 'paso3',
-      detalle: 'Tus datos son protegidos según nuestra política de privacidad.'
+      detalle: 'Puedes modificar cantidades o eliminar productos en cualquier momento.'
     },
     {
       id: 4,
-      titulo: 'Verifica y Confirma',
-      descripcion: 'Confirma y recibe tu cotización vía WhatsApp para finalizar la compra.',
-      icono: <FaUserCheck />,
+      titulo: 'Completa tus Datos',
+      descripcion: 'Ingresa tu información personal, método de pago y envío preferido.',
+      icono: <FaClipboardList />,
       screenshotKey: 'paso4',
-      detalle: 'Puedes hacer seguimiento de tu cotización en cualquier momento.'
+      detalle: 'Tus datos son protegidos según nuestra política de privacidad.'
     },
     {
       id: 5,
+      titulo: 'Verifica y Confirma',
+      descripcion: 'Confirma y recibe tu cotización vía WhatsApp para finalizar la compra.',
+      icono: <FaUserCheck />,
+      screenshotKey: 'paso5',
+      detalle: 'Puedes hacer seguimiento de tu cotización en cualquier momento.'
+    },
+    {
+      id: 6,
       titulo: 'Recibe tu Cotización',
       descripcion: 'Confirma y recibe tu cotización vía WhatsApp para finalizar la compra.',
       icono: <FaWhatsapp />,
-      screenshotKey: 'paso5',
+      screenshotKey: 'paso6',
       detalle: 'Puedes hacer seguimiento de tu cotización en cualquier momento.'
     },
   ];

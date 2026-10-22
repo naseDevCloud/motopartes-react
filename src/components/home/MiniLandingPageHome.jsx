@@ -1,4 +1,5 @@
 import '../../styles/home/miniLandingPage.css'
+import {Link} from 'react-router-dom'
 
 const MiniLandingPageHome = () => {
   return (
@@ -18,7 +19,8 @@ const MiniLandingPageHome = () => {
             Contactar
           </button>
           <button className='boton-landing boton-ghost' type="button">
-            Más información
+            <Link to="/garage-probiker-VE/#content-initial">Más información</Link>
+            
           </button>
         </div>
       </div>

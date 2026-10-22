@@ -147,6 +147,10 @@
  /* transform:scale(1.5); SE COLOCARA A LOS LOGOS PEQUEÑOS*/
 }
 
+
+.brands-carousel__logo.small {
+  transform: scale(1.5);
+}
 .brands-carousel__item:hover .brands-carousel__logo {
   filter: grayscale(0%);
   opacity: 1;

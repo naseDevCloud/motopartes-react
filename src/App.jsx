@@ -1,6 +1,7 @@
 import './App.css';
 import { useState, useEffect } from 'react';
 import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import ScrollToTop from './components/ui/ScrollToTop';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './components/home/HomePage';
 import AllProducts from './components/products/AllProducts';
@@ -53,6 +54,7 @@ function App() {
   return (
     <>
       <BrowserRouter>
+        <ScrollToTop />
         <CheckoutProvider>
           <CookieConsent />
           <Routes>

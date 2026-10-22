@@ -7,7 +7,7 @@ import { GiCampingTent } from "react-icons/gi";
 
 const BarInfo = () => {
   return (
-    <div className='bar-range'>
+    <div className='bar-range' id='bar-range'>
 
         <div className="subtitle-bar">
             <span className="text-red bar">Rango de Especialidad</span>

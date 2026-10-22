@@ -91,6 +91,10 @@
   border: 1px solid transparent;
   font-family: inherit;
 }
+.boton-landing a {
+  text-decoration: none;
+  color: inherit;
+}
 
 .boton-primary {
   background: var(--textRed);

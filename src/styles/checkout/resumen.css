@@ -74,7 +74,7 @@
     overflow-y: auto;
     overflow-x: hidden;
     border: 1px solid color-mix(in srgb, var(--fontcolor) 15%, transparent);
-    border-radius: var(--radius-md);
+    border-radius:var(--radius-sm) var(--radius-sm)  var(--radius-md) var(--radius-md);
     background: color-mix(in srgb, var(--bgprimary) 40%, transparent);
     display: flex;
     flex-direction: column;

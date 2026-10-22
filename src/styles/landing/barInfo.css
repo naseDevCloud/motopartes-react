@@ -12,7 +12,7 @@
     overflow: visible;
     animation: disappear both;
     animation-timeline: view(block);
-    animation-range: contain 60% cover 100%;
+    animation-range: contain 95% cover 105%;
 }
 
 .subtitle-bar {

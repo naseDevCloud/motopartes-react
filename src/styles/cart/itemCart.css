@@ -55,7 +55,7 @@
 
 .container-info_item span {
     font-weight: var(--font-weight-bold);
-    color: rgb(255, 255, 255);
+    color: var(--fontcolor);
 }
 
 /* --- INPUT DE CANTIDAD --- */

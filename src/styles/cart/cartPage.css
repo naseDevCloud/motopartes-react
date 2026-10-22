@@ -527,20 +527,23 @@
 .content-summary .button-check {
     width: 100%;
     height: 2.8em;
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
     margin: var(--space-3) 0 0 0;
     padding: 0;
     border-radius: var(--radius-md);
     border: 1px solid transparent;
-    background-color: var(--bgprimary);
+    background-color: var(--textRed);
     color: var(--fontcolor);
     transition: all var(--transition-base);
+    box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--textRed) 60%, transparent);
     cursor: pointer;
 }
 
 .content-summary .button-check:hover:not(:disabled) {
-    background-color: var(--stepbg);
-    border: 1px solid var(--bordercategoryd);
+    background: color-mix(in srgb, var(--textRed) 85%, #fff);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px -8px color-mix(in srgb, var(--textRed) 70%, transparent);
+    
 }
 
 .content-summary .button-check:disabled {
@@ -574,7 +577,7 @@
     width: 2rem;
     height: 2rem;
     flex-shrink: 0;
-    color: var(--textRed);
+    color: var(--fontcolor);
 }
 
 .container-info_user p {

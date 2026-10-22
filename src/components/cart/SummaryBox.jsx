@@ -64,7 +64,7 @@ const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus }) => {
             <div className="info-summary">
                 <div className="container-info_user">
                     <TbTruckDelivery />
-                    <p><span className="sangria litle">E</span>l precio del envío variará según la zona de entrega.</p>
+                        <p><span className="sangria litle">E</span>l precio del delivery variará según la zona de entrega.</p>
                 </div>
                 <div className="container-info_user">
                     <MdSecurity />

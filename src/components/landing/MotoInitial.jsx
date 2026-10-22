@@ -74,7 +74,7 @@ const MotoInitial = () => {
   }, []);
 
   return (
-    <div className='content-initial' ref={sectionRef}>
+    <div className='content-initial' id='content-initial' ref={sectionRef}>
       <div className="gradient-bg_initial">
         <div className="info-content_initial">
           <div 
@@ -98,7 +98,7 @@ const MotoInitial = () => {
             </p>
             <div className="buttons-redirect">
               <button type="submit" className='whatsapp-link'><a href="#content-ubi">Agendar Servicio</a></button>
-              <button type="submit" className='scroll-button' ><a href="#base-scroll">Explorar</a></button>
+              <button type="submit" className='scroll-button' ><a href="#bar-range">Explorar</a></button>
             </div>
           </div>
         </div>
