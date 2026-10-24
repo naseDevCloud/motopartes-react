@@ -8,6 +8,8 @@ import '../../styles/home/brandsCarousel.css';
 const BRANDS = [
   { name: 'Ipone',        logo: '/brands/ipone.png', class: 'brands-carousel__logo small' },
   { name: 'Motul',    logo: '/brands/motul.png', class: 'brands-carousel__logo' },
+  { name: 'Empire Keeway',    logo: '/brands/ek.png', class: 'brands-carousel__logo' },
+  { name: 'Bera',    logo: '/brands/bera.png', class: 'brands-carousel__logo' },
   { name: 'LS2',      logo: '/brands/ls2.png', class: 'brands-carousel__logo' },
   { name: 'Coocase',   logo: '/brands/coocase.png', class: 'brands-carousel__logo' },
   { name: 'Edge',     logo: '/brands/edge.png', class: 'brands-carousel__logo small' },
