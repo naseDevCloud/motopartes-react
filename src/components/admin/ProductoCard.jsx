@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { FaEdit, FaEye, FaEyeSlash, FaTrash } from 'react-icons/fa';
-import { URL_IMG } from '../../services/api';
+import {  getImageUrl } from '../../services/api';
 
 const ProductoCard = ({ producto, onEdit, onTogglePublicado, onDelete }) => {
     const tieneOfertaBs = producto.tiene_oferta_bs;
@@ -27,7 +27,7 @@ const ProductoCard = ({ producto, onEdit, onTogglePublicado, onDelete }) => {
         <div className={`producto-card ${!producto.publicado_producto ? 'no-publicado' : ''}`}>
             <div className="producto-imagen">
                 {producto.image_producto ? (
-                    <img src={`${URL_IMG}${producto.image_producto}`} alt={producto.nombre_producto} />
+                    <img src={getImageUrl(producto.image_producto)} alt={producto.nombre_producto} />
                 ) : (
                     <div className="no-imagen">Sin imagen</div>
                 )}

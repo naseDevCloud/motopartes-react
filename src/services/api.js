@@ -95,5 +95,17 @@ api.interceptors.response.use(
     }
 );
 
-export { BASE_URL, URL_IMG };
+const getImageUrl = (imagePath) => {
+    if (!imagePath) return ''; // O una imagen por defecto
+    
+    // Si la imagen ya es una URL completa (Cloudinary), la devolvemos tal cual
+    if (imagePath.startsWith('http')) {
+        return imagePath;
+    }
+    
+    // Si es una ruta relativa antigua (/media/...), le concatenamos la URL_IMG
+    return `${URL_IMG}${imagePath}`;
+};
+
+export { BASE_URL, URL_IMG, getImageUrl};
 export default api;

@@ -2,7 +2,7 @@
 
 import '../../styles/products/itemProduct.css';
 import { Link } from 'react-router-dom';
-import { URL_IMG } from '../../services/api';
+import { getImageUrl } from '../../services/api';
 
 const ItemProduct = ({ product }) => {
     const tieneOfertaBs = product.tiene_oferta_bs;
@@ -27,7 +27,7 @@ const ItemProduct = ({ product }) => {
         <div className='detail-item_product'>
             <Link to={`/tienda/producto/${product.slug_producto}`} className='link-item_product'>
                 <div className="img-item_product">
-                    <img src={`${URL_IMG}${product.image_producto}`} alt={product.nombre_producto} />
+                    <img src={getImageUrl(product.image_producto)} alt={product.nombre_producto} />
 
                     {/* ✅ Badge de descuento (%) */}
                     {tieneOferta && porcentaje > 0 && (

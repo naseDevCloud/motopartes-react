@@ -3,7 +3,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect, useRef } from 'react';
 import api from "../../services/api";
-import { URL_IMG } from "../../services/api";
+import { getImageUrl } from "../../services/api";
 import RelatedProducts from "./RelatedProducts";
 import '../../styles/product-detail/productpage.css';
 import '../../styles/product-detail/itemRelated.css';
@@ -119,7 +119,7 @@ const ProductPage = ({ setNumCartItems }) => {
     return (
         <section className="container-product_detail">
             <div className="image-product">
-                <img src={`${URL_IMG}${product.image_producto}`} alt={product.nombre_producto} />
+                <img src={getImageUrl(product.image_producto)}  alt={product.nombre_producto} />
             </div>
 
             <div className="content-product_detail">

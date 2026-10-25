@@ -4,7 +4,7 @@ import '../../styles/cart/itemCart.css';
 import { MdDelete } from "react-icons/md";
 import { FaMoneyBillWave } from "react-icons/fa";
 import { useState, useCallback, useRef } from 'react';
-import { URL_IMG } from '../../services/api';
+import {getImageUrl } from '../../services/api';
 import { toast } from 'react-toastify';
 import api from '../../services/api';
 import { useCheckout } from '../../contexts/CheckoutContext';
@@ -141,7 +141,7 @@ const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, 
         <tr className='row-item'>
             <td className='cell-flex'>
                 <div className="container-img_item">
-                    <img src={`${URL_IMG}${producto.image_producto}`} alt="" />
+                    <img src={getImageUrl(producto.image_producto)} alt={producto.nombre} />
                 </div>
                 <div className='container-info_item'>
                     <h5>{producto.nombre_producto || 'Producto'}</h5>
