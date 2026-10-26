@@ -12,7 +12,7 @@
     grid-template-rows: repeat(2, 1.2fr) 5px;
     grid-auto-rows: 1.5fr;
 }
-.container-product_detail:has(.container-product.primary) {
+.container-product_detail:has(.container-product.primary), .container-product_detail:has(.container-product.secundary) {
     grid-auto-rows: 1.5fr;
 }
 
@@ -28,7 +28,7 @@
 
 .image-product img {
     max-width: 40vw;
-    height: 80vh;
+    min-height: 80vh;
     max-height: 70%;
     aspect-ratio: 4/3;
     object-fit: contain;
@@ -40,11 +40,11 @@
 .content-product_detail {
     grid-area: 1/3/2/5;
     text-align: left;
-    padding: var(--space-4) var(--space-6) var(--space-2) var(--space-6);
-    margin: var(--space-6) var(--space-4);
+    padding: var(--space-4) var(--space-6) 0 var(--space-6);
+    margin: var(--space-6) var(--space-4) 0 var(--space-4);
     display: flex;
     flex-direction: column;
-    height: 55vh;
+    height: 100%;
 }
 
 .content-product_detail .title-product {
@@ -430,7 +430,7 @@
 }
 
 .button-add .add-product_cart {
-    width: 30%;
+    width: 35%;
     min-width: 8rem;
     font-size: var(--text-base);
     transition: background-color var(--transition-base),
@@ -522,7 +522,7 @@
 @media screen and (max-width: 40rem) {
     .container-product_detail {
         grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr 0.3fr;
+        grid-template-rows: 1.2fr 1fr 0.3fr;
         grid-auto-rows: 1.2fr;
         padding: var(--space-2);
     }
@@ -533,14 +533,14 @@
     .image-product {
         grid-area: 2/1/3/2;
         padding: 0;
-        align-content: start;
+        align-content: center;
         width: 100%;
         height: 45vh
     }
 
     .image-product img {
         width: 95%;
-        height: 45vh;
+        min-height: 35vh;
         max-width: none;
         aspect-ratio: 1/1;
     }
@@ -549,7 +549,7 @@
         grid-area: 1/1/2/2;
         padding: var(--space-4) var(--space-4) 0 var(--space-4);
         margin: 0 var(--space-2);
-        height: 45vh;
+        height: 100%;
         justify-content: start;
     }
 
@@ -568,7 +568,7 @@
         box-shadow: 0 4px 15px rgba(255, 73, 73, 0.2);
         /* ✅ Mantener altura natural al abrir */
         
-        max-height: 17vh;
+        max-height: 20vh;
     }
     .details-content {
     padding: var(--space-1) var(--space-2);

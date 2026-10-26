@@ -259,7 +259,7 @@
    ============================================ */
 @media screen and (max-width: 40rem) {
     .content-ubi {
-        padding: 4em var(--space-2) var(--space-4) var(--space-2);
+        padding: 4em var(--space-2) var(--space-12) var(--space-2);
     }
 
     .content-ubi::before {
@@ -288,6 +288,7 @@
 
     .botones-dinamicos_ubi {
         width: 100%;
+        height: 6vh;
     }
 
     .horario-descripcion_ubi {
@@ -325,7 +326,7 @@
     }
 
     .icon-geolocation {
-        width: 55%;
+        width: 65%;
         height: 40%;
     }
 

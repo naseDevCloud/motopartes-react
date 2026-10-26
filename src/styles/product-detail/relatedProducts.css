@@ -8,36 +8,47 @@
     width: 100%;
 }
 
-/* Carrusel de productos relacionados por categoría */
-.productos-relacionados {
-    display: flex;
-    gap: var(--space-4);
-    overflow-x: scroll;
-    overflow-y: hidden;
-    height: 70%;
-    margin: var(--space-2) var(--space-12);
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-}
-
-/* Carrusel de productos compatibles con moto */
-.otros-productos.moto {
-    display: flex;
-    gap: var(--space-4);
-    overflow-x: scroll;
-    overflow-y: hidden;
-    height: 70%;
-    margin: var(--space-2) var(--space-12);
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-}
-
-
-/* Scrollbar Firefox */
+/* Carrusel base (aplica para ambos) */
 .productos-relacionados,
 .otros-productos.moto {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto; /* 'auto' en lugar de 'scroll' para que no aparezca la barra si no es necesario */
+    overflow-y: hidden;
+    
+    /* ✅ ALTURA EXACTA DEL CARRUSEL */
+    height: 420px; /* Ajusta este valor si quieres el carrusel más alto o bajo */
+    max-height: 50vh; /* Límite para que no se salga de la pantalla */
+    
+    margin: var(--space-2) var(--space-12);
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    
+    /* Ocultar barra de scroll en navegadores webkit (opcional) */
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+/* Personalización del scrollbar para Webkit (Chrome, Safari, Edge) */
+.productos-relacionados::-webkit-scrollbar,
+.otros-productos.moto::-webkit-scrollbar {
+    height: 6px;
+}
+
+.productos-relacionados::-webkit-scrollbar-track,
+.otros-productos.moto::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.productos-relacionados::-webkit-scrollbar-thumb,
+.otros-productos.moto::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-md);
+}
+
+.productos-relacionados::-webkit-scrollbar-thumb:hover,
+.otros-productos.moto::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
 }
 
 /* ===== RESPONSIVE - MÓVIL ===== */
@@ -45,6 +56,7 @@
     .productos-relacionados,
     .otros-productos.moto {
         margin: var(--space-2);
-        height:68%;
+        height: 320px; /* Altura exacta en móvil */
+        gap: var(--space-2);
     }
 }

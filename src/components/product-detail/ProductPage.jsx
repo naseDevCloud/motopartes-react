@@ -140,8 +140,10 @@ const ProductPage = ({ setNumCartItems }) => {
                 )}
 
                 {product.descripcion_producto && (
-                    <details className="detalle-info_producto" ref={descripcionDetailsRef}>
-                        <summary className="summary-info">Descripción del Producto</summary>
+                    <details className="detalle-info_producto" open={true} ref={descripcionDetailsRef}>
+                        <summary className="summary-info" >
+                            Descripción del Producto
+                        </summary>
                         <div className="details-content">
                             <p className="descripcion-texto">{product.descripcion_producto}</p>
                         </div>
