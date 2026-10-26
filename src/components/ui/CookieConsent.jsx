@@ -40,7 +40,7 @@ const CookieConsent = () => {
     <div className="cookie-consent-overlay">
       <div className="cookie-consent-modal">
         <div className="cookie-consent-header">
-          <span className="cookie-icon">🍪</span>
+
           <h3>Política de Cookies y Privacidad</h3>
         </div>
 

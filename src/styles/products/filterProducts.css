@@ -66,7 +66,7 @@
     border: 1px solid #303030;
     border-radius: var(--radius-sm);
     background-color: #303030;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     font-size: var(--text-sm);
     box-sizing: border-box;
 }

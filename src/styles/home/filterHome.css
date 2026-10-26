@@ -88,17 +88,23 @@
     border: 1px solid #fdfffda1;
     outline: none;
     cursor: pointer;
-    font-size: var(--text-sm); /* 14px en lugar de 16px */
+    font-size: var(--text-ms); /* 14px en lugar de 16px */
     font-weight: var(--font-weight-medium);
     letter-spacing: 0.3px;
     transition: all var(--transition-base);
+}
+
+.select_option:disabled {
+    background: rgba(255, 255, 255, 0);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
 }
 
 /* Opciones del dropdown */
 .select_option option {
     background-color: var(--bgprimary);
     color: var(--fontcolor);
-    font-size: var(--text-sm); /* 14px - más pequeño que el input */
+    font-size: var(--text-xs); /* 12px - más pequeño que el input */
     font-weight: var(--font-weight-normal);
     padding: var(--space-1) var(--space-2); /* Menos padding */
     letter-spacing: normal;
@@ -181,7 +187,7 @@
     }
 
     .select_option {
-        font-size: var(--text-sm); /* 14px en móvil */
+        font-size: var(--text-xs); /* 12px   en móvil */
         width: 45%;
         height: 45%;
         padding: var(--space-2);

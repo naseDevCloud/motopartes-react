@@ -145,10 +145,10 @@ const FilterHome = () => {
             >
               <option value="">
                 {!selectedMarca 
-                  ? 'Primero selecciona una marca' 
+                  ? '← Selecciona marca' 
                   : loadingModelos 
                     ? 'Cargando modelos...' 
-                    : 'Selecciona un modelo'}
+                    : 'Selecciona modelo'}
               </option>
               {modelos.map((modelo, index) => (
                 <option key={index} value={modelo}>

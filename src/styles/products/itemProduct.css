@@ -56,12 +56,13 @@
     text-overflow: ellipsis;
     margin-bottom: auto;
     font-size: var(--text-base);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 .details-item_product .price-product {
     width: 100%;
     height: 20%;
+    color: var(--textfilterh);
 }
 
 .details-item_product .price-product span {
@@ -130,7 +131,7 @@
 /* Precio "desde" */
 .price-product.desde {
     font-size: 0.85rem;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     opacity: 0.85;
 }
 
@@ -191,12 +192,14 @@
 
     .details-item_product {
         height: 40% !important;
+        gap: 0; 
+        justify-content: space-between;
     }
 
     .details-item_product .title-product {
-        margin-bottom: var(--space-1);
+        margin-bottom: 0;
         font-size: var(--text-base);
-        height: 50%;
+        height: 60%;
     }
 
     .details-item_product .price-product {

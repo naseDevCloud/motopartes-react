@@ -52,16 +52,13 @@
 .cookie-consent-header {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-3);
     padding: var(--space-5);
     background: linear-gradient(135deg, rgba(255, 73, 73, 0.2), transparent);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.cookie-icon {
-    font-size: var(--text-3xl);
-    animation: bounceCookie 2s infinite;
-}
 
 @keyframes bounceCookie {
     0%, 100% { transform: translateY(0); }
