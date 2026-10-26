@@ -187,10 +187,10 @@
     }
 
     .select_option {
-        font-size: var(--text-xs); /* 12px   en móvil */
+        font-size: var(--text-2xs); /* 10px   en móvil */
         width: 45%;
         height: 45%;
-        padding: var(--space-2);
+        padding: var(--space-1);
     }
 
     .button_select {
