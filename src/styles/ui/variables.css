@@ -13,6 +13,7 @@
     --font-family-base: system-ui, Avenir, Helvetica, Arial, sans-serif;
     --font-family-mono: 'Courier New', monospace;
     
+    --text-3xs: 0.5rem;    /* 8px */
     --text-2xs: 0.625rem;    /* 10px */
     --text-xs: 0.75rem;      /* 12px */
     --text-sm: 0.875rem;     /* 14px */
