@@ -127,6 +127,7 @@
 }
 
 .button_select {
+    color: var(--textfilterh);
     height: 40%;
     width: 20%;
     padding: 0;
