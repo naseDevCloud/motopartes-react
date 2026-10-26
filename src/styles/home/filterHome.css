@@ -185,6 +185,8 @@
 
     .text_filter-select {
         font-size: var(--text-lg);
+        margin-bottom: var(--space-2);
+        max-height: 35%;
     }
 
     .select_option {
