@@ -230,23 +230,30 @@
     /* ===== FILA SUPERIOR: Hamburguesa | Logo | Carrito ===== */
     .logo-navbar {
         order: 2;
-       
         height: 50%;
         margin: 0 auto;
         z-index: 50;
-        overflow:visible;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: visible; /* Permitimos que el logo respire */
+    }
+
+    /* Ajuste del logo para que no se recorte */
+    .logo-navbar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
     }
 
     .logo-navbar img {
-        height: 90%;
-        width: 90%;
-        margin-top: var(--space-2);
-    }
-
-    .logo-navbar a{
-        display: block;
-        width: 100%;
         height: 100%;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain; /* 'contain' asegura que el logo se vea completo */
+        margin: 0; /* Eliminamos el margen superior que lo empujaba */
     }
 
     /* Botón hamburguesa a la izquierda */
