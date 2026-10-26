@@ -234,7 +234,7 @@
         height: 50%;
         margin: 0 auto;
         z-index: 50;
-        overflow:none;
+        overflow:visible;
     }
 
     .logo-navbar img {
