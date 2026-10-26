@@ -234,12 +234,13 @@
         height: 50%;
         margin: 0 auto;
         z-index: 50;
-        overflow:auto;
+        overflow:none;
     }
 
     .logo-navbar img {
         height: 90%;
         width: 90%;
+        margin-top: var(--space-2);
     }
 
     .logo-navbar a{
