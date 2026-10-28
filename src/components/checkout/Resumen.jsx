@@ -167,7 +167,7 @@ const Resumen = ({ setNumCartItems }) => {
 
                 <form onSubmit={handleSubmit} className='form-resumen'>
                     <ReCAPTCHA
-                        sitekey="6LfNJ60tAAAAAITHhGIUsFm7DTNSJt4EDeyFmqOd"
+                        sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
                         onChange={setCaptchaToken}
                     />
                     <button type="submit" className="btn-continuar" disabled={!captchaToken}>
