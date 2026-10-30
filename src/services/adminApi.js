@@ -343,6 +343,41 @@ export const adminApi = {
         if (!response.ok) throw new Error('Error al cargar horarios');
         return response.json();
     },
+    /* CREAR COTIZACION MANUAL Y VER ESTADO DE N8N */
+    
+    async crearCotizacionManual(data) {
+        const response = await authFetch(`${BASE_URL}/admin/crear-cotizacion-manual/`, {
+            method: 'POST',
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Error al crear cotización');
+        return result;
+    },
+
+    async getListaProductosAdmin() {
+        const response = await authFetch(`${BASE_URL}/admin/lista-productos/`, {
+            method: 'GET'
+        });
+        if (!response.ok) throw new Error('Error al cargar productos');
+        return response.json();
+    },
+
+    async toggleN8nConfig() {
+        const response = await authFetch(`${BASE_URL}/admin/toggle-n8n/`, {
+            method: 'POST'
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Error al cambiar estado');
+        return data;
+    },
+
+    async getN8nStatus() {
+        // Esta ruta es pública, no usa authFetch
+        const response = await fetch(`${BASE_URL}/n8n-status/`, { method: 'GET' });
+        if (!response.ok) throw new Error('Error al obtener estado de n8n');
+        return response.json();
+    },
 
     /**
      * Actualizar horario de un día específico

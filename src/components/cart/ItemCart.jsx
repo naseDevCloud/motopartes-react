@@ -3,8 +3,8 @@
 import '../../styles/cart/itemCart.css';
 import { MdDelete } from "react-icons/md";
 import { FaMoneyBillWave } from "react-icons/fa";
-import { useState, useCallback, useRef } from 'react';
-import {getImageUrl } from '../../services/api';
+import { useState, useCallback, useRef, useEffect } from 'react';
+import { getImageUrl } from '../../services/api';
 import { toast } from 'react-toastify';
 import api from '../../services/api';
 import { useCheckout } from '../../contexts/CheckoutContext';
@@ -12,29 +12,30 @@ import { useCheckout } from '../../contexts/CheckoutContext';
 const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, refreshCart }) => {
     const { updateCartItem: updateContextCartItem, removeCartItem: removeContextCartItem } = useCheckout();
 
-    const [quantity, setQuantity] = useState(item.cantidad);
+    // ✅ CAMBIO CLAVE: quantity como string
+    const [quantity, setQuantity] = useState(item.cantidad.toString());
     const [loading, setLoading] = useState(false);
     const [tipoPrecio, setTipoPrecio] = useState(item.tipo_precio_elegido || 'normal');
     const timeoutRef = useRef(null);
 
-    // ✅ Cálculo robusto del precio unitario
+    // Sincronizar si el item cambia desde afuera
+    useEffect(() => {
+        setQuantity(item.cantidad.toString());
+    }, [item.cantidad]);
+
     const getPrecioUnitario = () => {
-        // 1. Si el backend ya lo envía (número o string)
         if (item.precio_unitario !== undefined && item.precio_unitario !== null) {
             const precio = parseFloat(item.precio_unitario);
             if (!isNaN(precio)) return precio;
         }
-        // 2. Si viene dentro del producto
         if (item.producto?.precio_actual !== undefined) {
             const precio = parseFloat(item.producto.precio_actual);
             if (!isNaN(precio)) return precio;
         }
-        // 3. Si viene dentro del producto como precio_formateado
         if (item.producto?.precio_formateado) {
             const precio = parseFloat(item.producto.precio_formateado.replace('$', ''));
             if (!isNaN(precio)) return precio;
         }
-        // 4. Último recurso: calcular desde el total
         if (item.total && item.cantidad) {
             const precio = parseFloat(item.total) / parseInt(item.cantidad);
             if (!isNaN(precio)) return precio;
@@ -84,17 +85,17 @@ const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, 
         }
     };
 
-    const updateCartItem = useCallback((newQuantity) => {
-        const newTotalProducto = precioUnitario * newQuantity;
+    const updateCartItemBackend = useCallback((newQuantityNumber) => {
+        const newTotalProducto = precioUnitario * newQuantityNumber;
 
         setLoading(true);
-        api.patch('/update_quantity/', { quantity: newQuantity, item_id: item.id })
+        api.patch('/update_quantity/', { quantity: newQuantityNumber, item_id: item.id })
             .then(res => {
                 if (setCartItem) {
                     setCartItem(prevCart => {
                         const updatedCart = prevCart.map(c =>
                             c.id === item.id
-                                ? { ...c, cantidad: newQuantity, total: newTotalProducto }
+                                ? { ...c, cantidad: newQuantityNumber, total: newTotalProducto }
                                 : c
                         );
                         setCartTotal(updatedCart.reduce((acc, curr) => acc + (curr.total || 0), 0));
@@ -102,40 +103,52 @@ const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, 
                     });
                     toast.success('Cantidad actualizada');
                 }
-                updateContextCartItem(item.id, newQuantity, newTotalProducto);
+                updateContextCartItem(item.id, newQuantityNumber, newTotalProducto);
                 setLoading(false);
             })
             .catch(err => {
-                setQuantity(item.cantidad);
+                setQuantity(item.cantidad.toString());
                 setLoading(false);
                 toast.error(`Error: ${err.message}`);
             });
     }, [item.id, item.cantidad, precioUnitario, setCartItem, setCartTotal, updateContextCartItem]);
 
     const handleChange = (e) => {
-        let nuevoValor = parseInt(e.target.value) || 0;
-        if (nuevoValor < 1) nuevoValor = 1;
+        const valorTexto = e.target.value;
+        setQuantity(valorTexto); // ✅ Guardamos el string (puede ser vacío)
 
-        setQuantity(nuevoValor);
-
-        if (setCartItem) {
-            setCartItem(prevCart => {
-                const updatedCart = prevCart.map(c =>
-                    c.id === item.id
-                        ? { ...c, cantidad: nuevoValor, total: precioUnitario * nuevoValor }
-                        : c
-                );
-                setCartTotal(updatedCart.reduce((acc, curr) => acc + (curr.total || 0), 0));
-                updateContextCartItem(item.id, nuevoValor, precioUnitario * nuevoValor);
-                return updatedCart;
-            });
+        const valorNumero = parseInt(valorTexto);
+        
+        // Si es un número válido, actualizamos los totales locales de inmediato
+        if (!isNaN(valorNumero) && valorNumero >= 1) {
+            if (setCartItem) {
+                setCartItem(prevCart => {
+                    const updatedCart = prevCart.map(c =>
+                        c.id === item.id
+                            ? { ...c, cantidad: valorNumero, total: precioUnitario * valorNumero }
+                            : c
+                    );
+                    setCartTotal(updatedCart.reduce((acc, curr) => acc + (curr.total || 0), 0));
+                    updateContextCartItem(item.id, valorNumero, precioUnitario * valorNumero);
+                    return updatedCart;
+                });
+            }
         }
 
+        // Debounce para el backend
         if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        timeoutRef.current = setTimeout(() => updateCartItem(nuevoValor), 800);
+        timeoutRef.current = setTimeout(() => {
+            // Si está vacío o es menor a 1, forzamos a 1 antes de enviar
+            if (valorTexto === '' || valorNumero < 1) {
+                setQuantity("1");
+                updateCartItemBackend(1);
+            } else {
+                updateCartItemBackend(valorNumero);
+            }
+        }, 800);
     };
 
-    const currentTotal = (precioUnitario * quantity).toFixed(2);
+    const currentTotal = (precioUnitario * (parseInt(quantity) || 0)).toFixed(2);
 
     return (
         <tr className='row-item'>
@@ -191,6 +204,12 @@ const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, 
                     className='input-value'
                     value={quantity}
                     onChange={handleChange}
+                    // ✅ Al salir, si quedó vacío, forzamos "1" visualmente
+                    onBlur={() => {
+                        if (quantity === '' || parseInt(quantity) < 1) {
+                            setQuantity("1");
+                        }
+                    }}
                     disabled={loading}
                 />
             </td>

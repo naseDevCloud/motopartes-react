@@ -1,6 +1,6 @@
 // src/components/checkout/Resumen.jsx
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useCheckout } from '../../contexts/CheckoutContext';
@@ -21,14 +21,24 @@ const Resumen = ({ setNumCartItems }) => {
     const [captchaToken, setCaptchaToken] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const [respuesta, setRespuesta] = useState(null);
+    const [n8nActivo, setN8nActivo] = useState(true); // ✅ Estado para saber si n8n está activo
 
     const nombreCompleto = `${customerData.nombre_carrito} ${customerData.apellido_carrito}`.trim();
     const totalBs = cartData.totalUSD * vesRate;
 
-    // ✅ Verificar si hay items con pago en efectivo
     const tienePagoEfectivo = cartData.items?.some(
         item => item.tipo_precio_elegido === 'oferta_usd' || item.es_pago_efectivo
     );
+
+    // ✅ Verificamos el estado de N8N al cargar la página
+    useEffect(() => {
+        api.get('/n8n-status/')
+            .then(res => setN8nActivo(res.data.is_active))
+            .catch(err => {
+                console.warn("No se pudo verificar n8n, asumiendo caído por seguridad:", err);
+                setN8nActivo(false);
+            });
+    }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -74,8 +84,24 @@ const Resumen = ({ setNumCartItems }) => {
                     <span className="success-eyebrow">¡Éxito!</span>
                     <h2>Cotización enviada</h2>
                     <p>Referencia: <strong>{respuesta.referencia}</strong></p>
-                    <p>{respuesta.mensaje}</p>
-                    <p><strong>¿No te llegó el mensaje de WhatsApp?</strong> Haz click en el botón</p>
+                    
+                    {/* ✅ MENSAJE CONDICIONAL SI N8N ESTÁ CAÍDO */}
+                    {n8nActivo ? (
+                        <>
+                            <p>{respuesta.mensaje}</p>
+                            <p><strong>¿No te llegó el mensaje de WhatsApp?</strong> Haz click en el botón</p>
+                        </>
+                    ) : (
+                        <div style={{ background: 'rgba(243, 156, 18, 0.2)', padding: '1rem', borderRadius: '8px', margin: '1rem 0', border: '1px solid #f39c12' }}>
+                            <p style={{ margin: 0, fontWeight: 'bold', color: '#f39c12' }}>
+                                ⚠️ El envío automático por WhatsApp está en mantenimiento.
+                            </p>
+                            <p style={{ margin: '0.5rem 0 0 0' }}>
+                                Tu cotización fue creada con éxito. Por favor, selecciona el enlace para hablar directamente con la tienda y coordinar tu pedido.
+                            </p>
+                        </div>
+                    )}
+                    
                     <a href={respuesta.whatsapp_link} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
                         Ir a WhatsApp
                     </a>

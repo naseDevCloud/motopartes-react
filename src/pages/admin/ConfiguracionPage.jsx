@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaMotorcycle, FaTrash, FaPlus, FaBroom, FaExclamationTriangle } from 'react-icons/fa';
+import { FaMotorcycle, FaTrash, FaPlus, FaBroom, FaExclamationTriangle, FaRobot, FaToggleOn, FaToggleOff } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import AdminLayout from '../../components/admin/AdminLayout';
 import Spinner from '../../components/ui/Spinner';
@@ -9,6 +9,8 @@ const ConfiguracionPage = () => {
     const [marcas, setMarcas] = useState([]);
     const [modelos, setModelos] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [n8nActivo, setN8nActivo] = useState(true);
+    const [cambiandoN8n, setCambiandoN8n] = useState(false);
     const [nuevaMarca, setNuevaMarca] = useState('');
     const [nuevoModelo, setNuevoModelo] = useState({ marca: '', modelo: '', año: '' });
     const [carritosAntiguos, setCarritosAntiguos] = useState(0);
@@ -16,7 +18,21 @@ const ConfiguracionPage = () => {
 
     useEffect(() => {
         cargarDatos();
+        adminApi.getN8nStatus().then(data => setN8nActivo(data.is_active)).catch(console.error);
     }, []);
+
+    const handleToggleN8n = async () => {
+        setCambiandoN8n(true);
+        try {
+            const res = await adminApi.toggleN8nConfig();
+            setN8nActivo(res.n8n_activo);
+            toast.success(res.message);
+        } catch (err) {
+            toast.error(err.message);
+        } finally {
+            setCambiandoN8n(false);
+        }
+    };
 
     const cargarDatos = async () => {
         try {
@@ -96,6 +112,36 @@ const ConfiguracionPage = () => {
         <AdminLayout>
             <div className="dash-header">
                 <h1>Configuración</h1>
+            </div>
+
+            {/* Sección: n8n activo / desactivado */}
+            <div className="config-section">
+                <div className="config-section-header">
+                    <h2><FaRobot /> Automatización de WhatsApp (N8N)</h2>
+                </div>
+                <div className="limpieza-card" style={{ background: n8nActivo ? 'rgba(39, 174, 96, 0.1)' : 'rgba(231, 76, 60, 0.1)', borderColor: n8nActivo ? '#27ae60' : '#e74c3c' }}>
+                    <div style={{ fontSize: '2.5rem', color: n8nActivo ? '#27ae60' : '#e74c3c' }}>
+                        {n8nActivo ? <FaToggleOn /> : <FaToggleOff />}
+                    </div>
+                    <div className="limpieza-info">
+                        <p style={{ fontSize: '1.1rem', marginBottom: '0.5rem' }}>
+                            Estado actual: <strong>{n8nActivo ? 'Activo' : 'Desactivado'}</strong>
+                        </p>
+                        <small>
+                            {n8nActivo 
+                                ? 'Las cotizaciones se envían automáticamente por WhatsApp. El cliente recibe un mensaje del bot.' 
+                                : 'Las cotizaciones NO se enviarán solas. Se le mostrará al cliente un enlace para que hable directamente contigo por WhatsApp.'}
+                        </small>
+                    </div>
+                    <button 
+                        className={n8nActivo ? "btn-eliminar" : "btn-limpiar"} 
+                        onClick={handleToggleN8n}
+                        disabled={cambiandoN8n}
+                        style={{ padding: '1rem 2rem', minWidth: '200px' }}
+                    >
+                        {cambiandoN8n ? 'Cambiando...' : (n8nActivo ? 'Apagar Automatización' : 'Encender Automatización')}
+                    </button>
+                </div>
             </div>
 
             {/* Sección: Marcas de Moto */}

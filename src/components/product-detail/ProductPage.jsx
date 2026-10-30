@@ -22,7 +22,9 @@ const ProductPage = ({ setNumCartItems }) => {
     const [loading, setLoading] = useState(true);
     const [inCart, setInCart] = useState(false);
     const cart_code = localStorage.getItem('cart_code');
-    const [cantidad, setCantidad] = useState(1);
+    
+    // ✅ CAMBIO CLAVE: cantidad como string
+    const [cantidad, setCantidad] = useState("1");
     const [tipoPrecioElegido, setTipoPrecioElegido] = useState('normal');
 
     const motosDetailsRef = useRef(null);
@@ -30,14 +32,11 @@ const ProductPage = ({ setNumCartItems }) => {
 
     const { refreshCart } = useCartData();
 
-    // Inicializar tipoPrecioElegido según el producto
     useEffect(() => {
         if (product.id && product.opciones_precio && product.opciones_precio.length > 0) {
-            // Si el producto no requiere selección, tomar la única opción
             if (!product.requiere_seleccion) {
                 setTipoPrecioElegido(product.opciones_precio[0].tipo);
             } else {
-                // Si requiere selección, por defecto la primera opción
                 setTipoPrecioElegido(product.opciones_precio[0].tipo);
             }
         }
@@ -52,17 +51,20 @@ const ProductPage = ({ setNumCartItems }) => {
     }, [cart_code, product.id, inCart]);
 
     const add_item = async () => {
+        // ✅ Convertimos a número al momento de enviar
+        const cantidadNumerica = parseInt(cantidad) || 1;
+        
         try {
             await api.post('/add_producto/', {
                 cart_code,
                 product_id: product.id,
-                cantidad,
+                cantidad: cantidadNumerica,
                 tipo_precio_elegido: tipoPrecioElegido,
             });
-            setNumCartItems(curr => curr + cantidad);
+            setNumCartItems(curr => curr + cantidadNumerica);
             await refreshCart();
             setInCart(true);
-            toast.success(`Se han agregado ${cantidad} artículos al carrito`);
+            toast.success(`Se han agregado ${cantidadNumerica} artículos al carrito`);
         } catch (err) {
             toast.error(`Error: ${err.message}`);
         }
@@ -82,7 +84,6 @@ const ProductPage = ({ setNumCartItems }) => {
             });
     }, [slug]);
 
-    // Details excluyentes
     useEffect(() => {
         const motosDetails = motosDetailsRef.current;
         const descripcionDetails = descripcionDetailsRef.current;
@@ -152,9 +153,7 @@ const ProductPage = ({ setNumCartItems }) => {
             </div>
 
             <div className="container-add">
-                {/* ✅ SECCIÓN DE PRECIOS CON LÓGICA DE 3 ESCENARIOS */}
                 {product.requiere_seleccion ? (
-                    // ESCENARIO 2 y 3: El cliente DEBE elegir
                     <div className="selector-precios">
                         <p className="selector-titulo">Selecciona cómo deseas pagar:</p>
                         <div className="opciones-precio">
@@ -188,7 +187,6 @@ const ProductPage = ({ setNumCartItems }) => {
                         </div>
                     </div>
                 ) : product.tiene_oferta_bs ? (
-                    // ESCENARIO 1: Solo oferta Bs (sin selector)
                     <div className="precios-detalle">
                         <span className="price-original-detalle">
                             USD ${parseFloat(product.precio_producto).toFixed(2)}
@@ -201,7 +199,6 @@ const ProductPage = ({ setNumCartItems }) => {
                         </span>
                     </div>
                 ) : (
-                    // SIN OFERTA
                     <span className="price-product">
                         Precio: USD ${parseFloat(product.precio_producto).toFixed(2)}
                     </span>
@@ -213,7 +210,14 @@ const ProductPage = ({ setNumCartItems }) => {
                         min={1}
                         className="input-product_detail"
                         value={cantidad}
-                        onChange={(e) => setCantidad(parseInt(e.target.value) || 1)}
+                        // ✅ CAMBIO CLAVE: Guardamos el string tal cual
+                        onChange={(e) => setCantidad(e.target.value)}
+                        // ✅ Al salir del input, si está vacío, lo forzamos a 1
+                        onBlur={() => {
+                            if (cantidad === '' || parseInt(cantidad) < 1) {
+                                setCantidad("1");
+                            }
+                        }}
                     />
                     <button className="add-product_cart" onClick={add_item} disabled={inCart}>
                         {inCart ? 'Agregado al carrito' : 'Agregar al carrito'}

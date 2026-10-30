@@ -1,0 +1,171 @@
+/* ============================================
+   COTIZACIONES ADMIN - TABS Y FORMULARIO
+   ============================================ */
+
+/* ========== PESTAÑAS (TABS) ========== */
+.tabs-container {
+    display: flex;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: var(--space-4);
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: transparent;
+    border: none;
+    color: var(--fontcolor);
+    opacity: 0.6;
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+    padding: var(--space-3) var(--space-5);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+.tab-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn.active {
+    opacity: 1;
+    background: var(--bgItem);
+    color: var(--stepbg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== CONTENEDOR DEL FORMULARIO ========== */
+.tab-content {
+    width: 100%;
+    animation: fadeIn var(--transition-base);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.admin-form-card {
+    background: var(--bgItem);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.admin-form-card h2 {
+    font-size: var(--text-xl);
+    color: var(--stepbg);
+    margin-bottom: var(--space-4);
+    margin-top: var(--space-5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: var(--space-2);
+}
+
+.admin-form-card h2:first-child {
+    margin-top: 0;
+}
+
+/* ========== FILAS DE ITEMS DINÁMICOS ========== */
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.item-row {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-end;
+    background: rgba(0, 0, 0, 0.2);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-delete-item {
+    background: rgba(231, 76, 60, 0.2);
+    color: #e74c3c;
+    border: none;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-base);
+}
+
+.btn-delete-item:hover:not(:disabled) {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-delete-item:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ========== BOTÓN PEQUEÑO DE COPIAR ========== */
+.btn-copiar {
+    background: rgba(39, 174, 96, 0.2) !important;
+    color: #27ae60 !important;
+    transition: all 0.2s ease;
+}
+
+.btn-copiar:hover {
+    background: #27ae60 !important;
+    color: white !important;
+}
+
+/* ========== BOTÓN AGREGAR ITEM ========== */
+.btn-add-item {
+    background: transparent;
+    border: 1px dashed var(--stepbg);
+    color: var(--stepbg);
+    padding: var(--space-4);
+    width: 100%;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: var(--font-weight-semibold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    transition: all var(--transition-base);
+}
+
+.btn-add-item:hover {
+    background: rgba(255, 73, 73, 0.1);
+}
+
+/* ========== ACCIONES DEL FORMULARIO ========== */
+.admin-form-card .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Ajuste para que los inputs del form manual se vean bien */
+.admin-form-card .form-group {
+    margin-bottom: 0;
+}
+
+.admin-form-card .form-grid {
+    margin-bottom: var(--space-5);
+}
