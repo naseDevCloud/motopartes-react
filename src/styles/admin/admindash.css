@@ -35,6 +35,9 @@
 .dash-header {
     margin: var(--space-5) 0;
 }
+.dash-header p{
+    color: black;
+}
 
 /* ========== SIDEBAR ========== */
 .sidebar-admin {

@@ -1,7 +1,10 @@
 // src/components/product-detail/ItemRelated.jsx
 
 import { Link } from 'react-router-dom';
-import {getImageUrl } from '../../services/api';
+import { getImageUrl } from '../../services/api';
+
+const DEFAULT_IMAGE = '/default_product/producto-default.jpg';
+
 
 const ItemRelated = ({ item }) => {
     const tieneOfertaBs = item.tiene_oferta_bs;
@@ -22,18 +25,30 @@ const ItemRelated = ({ item }) => {
     const mejorPrecio = getMejorPrecio();
     const porcentaje = item.porcentaje_descuento || 0;
 
+    // ✅ LÓGICA: Buscar imagen en variantes o usar la por defecto
+    const getImagenRelacionado = () => {
+        if (item.image_producto) return getImageUrl(item.image_producto);
+        if (item.variantes && item.variantes.length > 0) {
+            const varianteConImagen = item.variantes.find(v => v.imagen);
+            if (varianteConImagen) return getImageUrl(varianteConImagen.imagen);
+        }
+        return DEFAULT_IMAGE;
+    };
+
     return (
         <div className='related-item_product'>
             <Link to={`/tienda/producto/${item.slug_producto}`} className='link-item_product'>
                 <div className="img-item_related">
-                    <img src={getImageUrl(item.image_producto)}  alt={item.nombre_producto} />
+                    <img 
+                        src={getImagenRelacionado()} 
+                        alt={item.nombre_producto} 
+                        onError={(e) => { e.target.src = DEFAULT_IMAGE; }}
+                    />
 
-                    {/* ✅ Badge de descuento (%) */}
                     {tieneOferta && porcentaje > 0 && (
                         <span className="badge-descuento">-{porcentaje}%</span>
                     )}
 
-                    {/* ✅ Badge efectivo en imagen */}
                     {tieneOfertaUsd && (
                         <span className="badge-efectivo-imagen">💵 Efectivo</span>
                     )}

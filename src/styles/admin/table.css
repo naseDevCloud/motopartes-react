@@ -70,7 +70,7 @@
     border-bottom: 2px solid var(--fontcolor);
     text-align: center;
     white-space: nowrap;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 .table-admin tbody .row-item {
@@ -90,7 +90,7 @@
 .table-admin tbody .row-item td {
     padding: var(--space-3);
     border-bottom: 0.5px solid rgba(211, 211, 211, 0.3);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     white-space: nowrap;
 }
 
@@ -188,7 +188,7 @@
 
 .btn-expand {
     background: rgba(255, 255, 255, 0.1);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 .btn-expand:hover {
@@ -214,7 +214,7 @@
     padding: var(--space-3);
     border: 1px solid rgba(255, 255, 255, 0.15);
     background: transparent;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     border-radius: var(--radius-sm);
     cursor: pointer;
     font-size: var(--text-sm);
@@ -238,7 +238,7 @@
     background: rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: var(--radius-md);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     font-size: var(--text-base);
     outline: none;
 }

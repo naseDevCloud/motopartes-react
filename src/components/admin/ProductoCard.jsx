@@ -2,7 +2,10 @@
 
 import React from 'react';
 import { FaEdit, FaEye, FaEyeSlash, FaTrash } from 'react-icons/fa';
-import {  getImageUrl } from '../../services/api';
+import { getImageUrl } from '../../services/api';
+
+const DEFAULT_IMAGE = '/default_product/producto-default.jpg';
+
 
 const ProductoCard = ({ producto, onEdit, onTogglePublicado, onDelete }) => {
     const tieneOfertaBs = producto.tiene_oferta_bs;
@@ -23,14 +26,24 @@ const ProductoCard = ({ producto, onEdit, onTogglePublicado, onDelete }) => {
     const mejorPrecio = getMejorPrecio();
     const porcentaje = producto.porcentaje_descuento || 0;
 
+    // ✅ LÓGICA: Buscar imagen en variantes o usar la por defecto
+    const getImagenAdmin = () => {
+        if (producto.image_producto) return getImageUrl(producto.image_producto);
+        if (producto.variantes && producto.variantes.length > 0) {
+            const varianteConImagen = producto.variantes.find(v => v.imagen);
+            if (varianteConImagen) return getImageUrl(varianteConImagen.imagen);
+        }
+        return DEFAULT_IMAGE;
+    };
+
     return (
         <div className={`producto-card ${!producto.publicado_producto ? 'no-publicado' : ''}`}>
             <div className="producto-imagen">
-                {producto.image_producto ? (
-                    <img src={getImageUrl(producto.image_producto)} alt={producto.nombre_producto} />
-                ) : (
-                    <div className="no-imagen">Sin imagen</div>
-                )}
+                <img 
+                    src={getImagenAdmin()} 
+                    alt={producto.nombre_producto} 
+                    onError={(e) => { e.target.src = DEFAULT_IMAGE; }} 
+                />
 
                 {tieneOferta && porcentaje > 0 && (
                     <span className="badge-descuento-admin">-{porcentaje}%</span>

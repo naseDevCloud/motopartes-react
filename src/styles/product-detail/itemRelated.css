@@ -83,7 +83,7 @@
     font-size: var(--text-sm);
     overflow: hidden;
     text-overflow: ellipsis;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 /* ===== Contenedor de precios exclusivo para related ===== */
@@ -100,7 +100,7 @@
     text-align: left;
     margin: 0;
     font-size: var(--text-sm);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     width: 100%;
 }
 
@@ -116,7 +116,7 @@
 
 .price-related_item.desde {
     font-size: 0.75rem;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     opacity: 0.85;
 }
 

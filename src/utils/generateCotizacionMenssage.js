@@ -26,6 +26,12 @@ const generarMensajeCotizacion = (cot) => {
             if (item.codigo_producto) {
                 mensaje += `   REF: ${item.codigo_producto}\n`;
             }
+            
+            // ✅ AGREGAMOS LA VARIANTE SI EXISTE
+            if (item.variante_elegida) {
+                mensaje += `   Color/Modelo: *${item.variante_elegida}*\n`;
+            }
+
             mensaje += `   Cantidad: ${item.cantidad} | Precio: $${precio} | Subtotal: $${item.subtotal || (precio * item.cantidad).toFixed(2)}\n`;
 
             if (item.es_pago_efectivo || item.tipo_precio_elegido === 'oferta_usd') {

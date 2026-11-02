@@ -89,8 +89,8 @@ const StoreScheduleManager = () => {
         <AdminLayout>
             <div className="dash-header">
                 <h1>Configuración de Horarios</h1>
-                <p style={{ opacity: 0.6, fontSize: '0.9rem', margin: 0 }}>
-                    Define los días y horas de atención de tu tienda
+                <p style={{fontWeight: '600', fontSize: '0.9rem', margin: 0 }}>
+                    Define los días y horas de atención de tu tienda.
                 </p>
             </div>
 

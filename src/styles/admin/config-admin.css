@@ -25,7 +25,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 .config-count {
@@ -51,7 +51,7 @@
     background: rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: var(--radius-sm);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     font-size: var(--text-sm);
 }
 
@@ -78,7 +78,7 @@
 
 .marca-nombre {
     font-weight: var(--font-weight-semibold);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 .btn-eliminar {
@@ -120,7 +120,7 @@
 
 .limpieza-info p {
     margin: 0;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 .limpieza-info strong {

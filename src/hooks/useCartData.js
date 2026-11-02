@@ -1,5 +1,5 @@
-// hooks/useCartData.js - MANTENER COMO ESTABA
-import { useState, useEffect, useCallback } from "react";
+// src/hooks/useCartData.js
+import { useState, useEffect, useCallback, useRef } from "react";
 import api from '../services/api';
 import { useCheckout } from "../contexts/CheckoutContext";
 import useVESPrice from "./useVESPrice";
@@ -12,33 +12,43 @@ const useCartData = () => {
   const [loading, setLoading] = useState(false);
   const [cartItem, setCartItem] = useState([]);
   const [cartTotal, setCartTotal] = useState(0);
-  const cart_code = localStorage.getItem('cart_code');  // ✅ DEJAR COMO ESTABA
+  const cart_code = localStorage.getItem('cart_code');
 
-  const fetchCartData = useCallback(async () => {
-    if (!cart_code || vesRate <= 0) {
-      return;
-    }
+  // ✅ Usamos una referencia para evitar que la función cambie en cada render
+  const fetchCartDataRef = useRef(null);
+
+  fetchCartDataRef.current = async () => {
+    if (!cart_code || vesRate <= 0) return;
     
     setLoading(true);
     try {
-      const response = await api.get(`/get_cart/?cart_code=${cart_code}`);  // ✅ URL CORRECTA
+      const response = await api.get(`/get_cart/?cart_code=${cart_code}`);
       const items = response.data.items;
       const totalUSD = response.data.sum_total;
       const totalVES = totalUSD * vesRate;
 
+      // Sanitizamos los datos para el componente
       const sanitizedItems = items.map(item => ({
           id: item.id,
           cantidad: item.cantidad,
           total: item.total,
+          precio_unitario: item.precio_unitario,
+          tipo_precio_elegido: item.tipo_precio_elegido,
+          variante_elegida: item.variante_elegida,
           producto: {
               id: item.producto?.id,
               nombre_producto: item.producto?.nombre_producto,
               precio_producto: item.producto?.precio_producto,
+              precio_actual: item.producto?.precio_actual,
               image_producto: item.producto?.image_producto,
               slug_producto: item.producto?.slug_producto,
               publicado_producto: item.producto?.publicado_producto,
               categoria_id: item.producto?.categoria_id,
               categoria_nombre: item.producto?.categoria_nombre,
+              variantes: item.producto?.variantes || [],
+              opciones_precio: item.producto?.opciones_precio || [],
+              requiere_seleccion: item.producto?.requiere_seleccion || false,
+              tiene_oferta: item.producto?.tiene_oferta || false,
           },
           disponible: item.disponible,
       }));
@@ -49,10 +59,7 @@ const useCartData = () => {
       if (response.data.productos_removidos && response.data.productos_removidos.length > 0) {
         const cantidad = response.data.productos_removidos.length;
         const nombres = response.data.productos_removidos.map(p => p.nombre).join(', ');
-        toast.warning(
-          `Se removió ${cantidad} producto(s): ${nombres}`,
-          { autoClose: 6000, pauseOnHover: true }
-        );
+        toast.warning(`Se removió ${cantidad} producto(s): ${nombres}`, { autoClose: 6000, pauseOnHover: true });
       }
 
       updateFullCart(items, totalUSD, totalVES, vesRate, cart_code);
@@ -61,31 +68,28 @@ const useCartData = () => {
     } finally {
       setLoading(false);
     }
-  }, [cart_code, vesRate, updateFullCart]);
+  };
 
+  // useEffect para cargar el carrito
   useEffect(() => {
     if (cart_code && vesRate > 0) {
-      fetchCartData();
+      fetchCartDataRef.current();
     }
-  }, [cart_code, vesRate]);
+  }, [cart_code, vesRate]); // No incluimos fetchCartDataRef porque es una ref estable
 
+  // useEffect para escuchar el evento de producto actualizado
   useEffect(() => {
     const handleProductoActualizado = (event) => {
       const { publicado } = event.detail || {};
-      if (!publicado) {
-        fetchCartData();
-      }
+      if (!publicado) fetchCartDataRef.current();
     };
-
     window.addEventListener('producto-actualizado', handleProductoActualizado);
-    return () => {
-      window.removeEventListener('producto-actualizado', handleProductoActualizado);
-    };
-  }, [fetchCartData]);
+    return () => window.removeEventListener('producto-actualizado', handleProductoActualizado);
+  }, []); // Sin dependencias para que no se re-suscriba
 
   const refreshCart = useCallback(() => {
-    fetchCartData();
-  }, [fetchCartData]);
+    fetchCartDataRef.current();
+  }, []); // Función estable
 
   const handleUpdateCartItem = (itemId, newQuantity, newTotal) => {
     updateCartItem(itemId, newQuantity, newTotal);

@@ -22,14 +22,14 @@
 
 .stat-card h3 {
     font-size: var(--text-xl);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     margin-bottom: var(--space-1);
 }
 
 .stat-card span {
     font-weight: var(--font-weight-bold);
     font-size: var(--text-lg);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 .stat-card span.warning { color: #f39c12; }
@@ -56,7 +56,7 @@
     left: var(--space-3);
     top: 50%;
     transform: translateY(-50%);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     opacity: 0.6;
 }
 
@@ -65,14 +65,14 @@
     padding: var(--space-3) var(--space-3) var(--space-3) 2.5rem;
     background: transparent;
     border: none;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     font-size: var(--text-base);
     border-radius: var(--radius-md);
     outline: none;
 }
 
 .busqueda-box input::placeholder {
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     opacity: 0.5;
 }
 
@@ -81,7 +81,7 @@
     background-color: var(--bgItem);
     border: none;
     border-radius: var(--radius-md);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     font-size: var(--text-base);
     min-width: 12.5rem; /* 200px */
     cursor: pointer;

@@ -18,7 +18,7 @@ const TablaItems = ({ items, columns, emptyMessage = 'No hay items para mostrar'
                 <thead>
                     <tr>
                         {columns.map((col, index) => (
-                            <th key={index}>
+                            <th key={index} style={col.style}>
                                 {col.header}
                             </th>
                         ))}
@@ -28,7 +28,7 @@ const TablaItems = ({ items, columns, emptyMessage = 'No hay items para mostrar'
                     {items.map((item, rowIndex) => (
                         <tr key={rowIndex}>
                             {columns.map((col, colIndex) => (
-                                <td key={colIndex}>
+                                <td key={colIndex} style={col.style}>
                                     {col.render 
                                         ? col.render(item[col.accessor], item) 
                                         : item[col.accessor]

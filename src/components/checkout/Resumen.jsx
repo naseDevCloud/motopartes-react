@@ -21,7 +21,7 @@ const Resumen = ({ setNumCartItems }) => {
     const [captchaToken, setCaptchaToken] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const [respuesta, setRespuesta] = useState(null);
-    const [n8nActivo, setN8nActivo] = useState(true); // ✅ Estado para saber si n8n está activo
+    const [n8nActivo, setN8nActivo] = useState(true);
 
     const nombreCompleto = `${customerData.nombre_carrito} ${customerData.apellido_carrito}`.trim();
     const totalBs = cartData.totalUSD * vesRate;
@@ -30,7 +30,7 @@ const Resumen = ({ setNumCartItems }) => {
         item => item.tipo_precio_elegido === 'oferta_usd' || item.es_pago_efectivo
     );
 
-    // ✅ Verificamos el estado de N8N al cargar la página
+    console.log('Items en el resumen:', cartData.items);
     useEffect(() => {
         api.get('/n8n-status/')
             .then(res => setN8nActivo(res.data.is_active))
@@ -85,7 +85,6 @@ const Resumen = ({ setNumCartItems }) => {
                     <h2>Cotización enviada</h2>
                     <p>Referencia: <strong>{respuesta.referencia}</strong></p>
                     
-                    {/* ✅ MENSAJE CONDICIONAL SI N8N ESTÁ CAÍDO */}
                     {n8nActivo ? (
                         <>
                             <p>{respuesta.mensaje}</p>
@@ -131,6 +130,14 @@ const Resumen = ({ setNumCartItems }) => {
                                     <p className='detail-product_text'>
                                         <span className='quantity-text'>{item.cantidad}x</span> 
                                         <span className="name-text">{item.producto?.nombre_producto || 'Producto'}</span>
+                                        
+                                        {/* ✅ MOSTRAMOS LA VARIANTE EN EL RESUMEN */}
+                                        {item.variante_elegida && (
+                                            <span style={{ fontSize: '0.85rem', color: '#ff4949', display: 'block', width: '100%', marginTop: '4px' }}>
+                                                <strong>Color:</strong> {item.variante_elegida}
+                                            </span>
+                                        )}
+
                                         <span className='price-text'>USD ${parseFloat(item.precio_unitario || item.producto?.precio_actual || 0).toFixed(2)}</span>
                                         {item.es_pago_efectivo && (
                                             <span className="badge-efectivo-inline">

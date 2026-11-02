@@ -38,6 +38,8 @@ const CotizacionDetalle = ({ data, isOpen, onClose, onReenviar, onCambiarEstado 
             accessor: 'producto',
             render: (value) => <span style={{ fontWeight: '500' }}>{value}</span>
         },
+
+        { header: 'Variante',  accessor: 'variante_elegida',  render: (value) => value ? <span style={{ color: '#ff4949', fontWeight: 'bold' }}>{value}</span> : '—'},
         { header: 'Cantidad', accessor: 'cantidad', style: { textAlign: 'center' } },
         { 
             header: 'Precio Unit.', 

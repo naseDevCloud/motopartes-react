@@ -38,7 +38,7 @@
 
 .detalle-header h3 {
     margin: 0;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     font-size: var(--text-lg);
 }
 
@@ -70,7 +70,7 @@
 .btn-cerrar {
     background: none;
     border: none;
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     cursor: pointer;
     font-size: var(--text-lg);
     padding: 5px;
@@ -114,7 +114,7 @@
 
 .detalle-campo {
     font-size: var(--text-sm);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
 }
 
 .detalle-campo strong {
@@ -127,7 +127,7 @@
 }
 
 .detalle-items h4 {
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     margin-bottom: var(--space-3);
 }
 
@@ -161,7 +161,7 @@
 }
 
 .tabla-items th {
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     padding: var(--space-3);
     font-size: var(--text-base);
     opacity: 0.8;
@@ -170,7 +170,7 @@
 .tabla-items td {
     padding: var(--space-2) var(--space-3);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--fontcolor);
+    color: var(--textfilterh);
     font-size: var(--text-base);
     height: 6vh;
     text-align: center;

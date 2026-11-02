@@ -207,6 +207,7 @@ const CotizacionesPage = () => {
     const columnasItems = [
         { header: 'Código', accessor: 'codigo_producto', render: (v) => v ? <span className="codigo_producto">{v}</span> : '—' },
         { header: 'Producto', accessor: 'producto', render: (v) => <span style={{ fontWeight: '500' }}>{v}</span> },
+        { header: 'Variante', accessor: 'variante_elegida', render: (v) => v ? <span style={{ color: '#ff4949', fontWeight: 'bold' }}>{v}</span> : '—'},
         { header: 'Cant.', accessor: 'cantidad', style: { textAlign: 'center' } },
         { header: 'Precio', accessor: 'precio_unitario', render: (v) => `$${v}`, style: { textAlign: 'right' } },
         { header: 'Subtotal', accessor: 'subtotal', render: (v) => <strong>${v}</strong>, style: { textAlign: 'right' } },
