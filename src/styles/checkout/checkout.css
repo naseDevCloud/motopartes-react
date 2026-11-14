@@ -5,30 +5,31 @@
 .section-checkout {
     width: 100%;
     min-height: 100vh;
-    padding:0 0 var(--space-6) 0;
+    padding: 0 0 var(--space-8) 0;
 }
 
 .content-checkout {
     width: 100%;
-    height: 100vh;
-    padding: var(--space-6);
+    min-height: 70vh;
+    padding: var(--space-8) var(--space-6);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-10);
+    gap: var(--space-8);
 }
 
 .div-form {
     width: 48%;
+    max-width: 46rem;
 }
 
 /* --- Header --- */
 .header-checkout {
     display: flex;
     flex-direction: column;
-    gap: var(--space-1);
-    margin-bottom: var(--space-4);
-    padding-left: var(--space-1);
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+    padding-left: var(--space-2);
 }
 
 .checkout-eyebrow {
@@ -52,30 +53,26 @@
 .form-checkout {
     background-color: var(--bgItem);
     width: 100%;
-    height: 65vh;
-    padding: var(--space-6);
+    padding: var(--space-8);
     border-radius: var(--radius-xl);
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(4, 1fr) 0.1fr;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-5);
     box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.45);
     border: 1px solid color-mix(in srgb, var(--fontcolor) 12%, transparent);
 }
 
 .container-form_checkout {
     width: 100%;
-    height: 100%;
+    height: auto;
     display: flex;
     flex-direction: column;
     text-align: left;
-    justify-content: center;
 }
 
 .container-form_checkout label {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-3);
     color: var(--fontcolor);
     font-size: var(--text-sm);
     font-weight: var(--font-weight-medium);
@@ -91,7 +88,7 @@
 .container-form_checkout.box_delivery { grid-area: 3/2/4/3; }
 .container-form_checkout.box_submit {
     grid-area: 4/1/5/3;
-    margin-top: var(--space-4);
+    margin-top: var(--space-5);
 }
 .texto_informativo-retiro {
     grid-area: 5/1/6/3;
@@ -104,10 +101,10 @@
 /* Inputs y Selects generales */
 .container-form_checkout input,
 .container-form_checkout select {
-    height: 3.2rem;
+    height: 3.4rem;
     border-radius: var(--radius-md);
     outline: none;
-    padding: 0 var(--space-3);
+    padding: 0 var(--space-4);
     font-size: var(--text-sm);
     background: color-mix(in srgb, var(--bgprimary) 60%, transparent);
     border: 1px solid color-mix(in srgb, var(--fontcolor) 20%, transparent);
@@ -129,12 +126,12 @@
 .container-form_checkout div {
     width: 100%;
     display: flex;
-    gap: var(--space-2);
+    gap: var(--space-3);
 }
 
 .document-container select,
 .cell-container select {
-    width: 25%;
+    width: 27%;
     padding: 0 var(--space-2);
     text-align: center;
     cursor: pointer;
@@ -142,7 +139,7 @@
 
 .document-container input,
 .cell-container input {
-    width: 75%;
+    width: 73%;
 }
 
 /* Selects de método de pago/envío */
@@ -162,7 +159,7 @@
 .container-form_checkout.box_submit button {
     width: 80%;
     margin: 0 auto;
-    padding: var(--space-3);
+    padding: var(--space-4);
     background: var(--textRed);
     color: #fff;
     font-size: var(--text-base);
@@ -228,14 +225,21 @@
    ============================================ */
 @media screen and (max-width: 40rem) {
     .section-checkout {
-        min-height: 90vh !important;
+        min-height: 90vh;
+        padding-bottom: var(--space-6);
     }
 
     .content-checkout {
         padding: 0;
-        gap: 0;
-        height: 80vh;
+        gap: var(--space-4);
+        min-height: auto;
     }
+
+    .header-checkout {
+        margin-bottom: var(--space-4);
+        padding-left: 0;
+    }
+
     .header-checkout h2 {
         text-align: center;
     }
@@ -246,36 +250,40 @@
     }
 
     .form-checkout {
-        padding: var(--space-3);
-        grid-template-rows: repeat(6, 1fr) 0.1fr;
-        align-items: center;
-        height: auto;
+        padding: var(--space-5) var(--space-4);
+        gap: var(--space-4);
+        grid-template-columns: 1fr;
+        align-items: stretch;
     }
 
-    .container-form_checkout.box_name { grid-area: 1/1/2/3; }
-    .container-form_checkout.box_lastname { grid-area: 2/1/3/3; }
-    .container-form_checkout.box_CI { grid-area: 3/1/4/3; }
-    .container-form_checkout.box_cell { grid-area: 4/1/5/3; }
-    .container-form_checkout.box_paid { grid-area: 5/1/6/2; }
-    .container-form_checkout.box_delivery { grid-area: 5/2/6/3; }
-    .container-form_checkout.box_submit {
-        grid-area: 6/1/7/3;
-        margin-top: var(--space-5);
+    /* En móvil todos los campos van uno debajo del otro */
+    .container-form_checkout.box_name,
+    .container-form_checkout.box_lastname,
+    .container-form_checkout.box_CI,
+    .container-form_checkout.box_cell,
+    .container-form_checkout.box_paid,
+    .container-form_checkout.box_delivery,
+    .container-form_checkout.box_submit,
+    .texto_informativo-retiro {
+        grid-area: auto;
     }
-    
+
+    .container-form_checkout.box_submit {
+        margin-top: var(--space-4);
+    }
+
     .container-form_checkout.box_submit button {
         width: 100%;
     }
 
     .texto_informativo-retiro {
-        grid-area: 7/1/8/3;
-        text-align: left;
+        text-align: center;
         font-size: var(--text-xs);
     }
 
     .container-form_checkout input,
     .container-form_checkout select {
-        height: 3rem;
+        height: 3.25rem;
     }
 
     .aviso-efectivo {
@@ -294,15 +302,23 @@
    ============================================ */
 @media screen and (min-width: 40.01rem) and (max-width: 64rem) {
     .div-form {
-        width: 70%;
+        width: 78%;
+        max-width: 42rem;
     }
 
     .content-checkout {
+        padding: var(--space-6) var(--space-4);
         gap: var(--space-6);
+        min-height: auto;
     }
 
     .form-checkout {
-        height: 60vh;
+        padding: var(--space-6);
+        gap: var(--space-4);
+    }
+
+    .container-form_checkout.box_submit {
+        margin-top: var(--space-4);
     }
 }
 
@@ -311,8 +327,8 @@
    Nombre, cédula y teléfono vienen del perfil
    ============================================ */
 .checkout-locked-note {
-    margin: var(--space-3) 0 0;
-    padding: var(--space-2) var(--space-3);
+    margin: var(--space-3) 0 var(--space-5);
+    padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--fontcolor) 6%, transparent);
     border: 1px solid color-mix(in srgb, var(--fontcolor) 14%, transparent);

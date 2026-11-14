@@ -1,23 +1,21 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { useSimpleTheme } from '../../hooks/useSimpleTheme';
 import { useAuth } from '../../contexts/AuthContext';
 import { FaCartShopping, FaCloudSun } from 'react-icons/fa6';
-import { FaSearch } from "react-icons/fa";
+import { FaSearch, FaSignOutAlt, FaUser } from 'react-icons/fa';
 import { IoMenu, IoClose } from "react-icons/io5";
 import { BsCloudMoon } from "react-icons/bs";
 import '../../styles/ui/navbar.css';
-import { useState } from 'react';
 
 const NavBar = ({ numCartItems }) => {
   const { isDark, toggleTheme } = useSimpleTheme();
-  const { isAuthenticated, isStaff, user } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
 
-  const esCliente = isAuthenticated && !isStaff;
-  
   // Estado para el menú móvil
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
+
   // Estado para el término de búsqueda
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -42,6 +40,54 @@ const NavBar = ({ numCartItems }) => {
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+    } finally {
+      setIsMenuOpen(false);
+      navigate('/');
+    }
+  };
+
+  // Se renderiza en desktop (junto al carrito) y en el menú móvil
+  const accountActions = (
+    <div className="account-actions">
+      {isAuthenticated ? (
+        <>
+          <Link to="/mi-cuenta" className="btn-account" onClick={closeMenu}>
+            <FaUser className="account-icon" aria-hidden="true" />
+            <span>Mi Cuenta</span>
+          </Link>
+
+          <button
+            type="button"
+            className="btn-logout-nav"
+            onClick={handleLogout}
+            title="Cerrar sesión"
+            aria-label="Cerrar sesión"
+          >
+            <FaSignOutAlt aria-hidden="true" />
+          </button>
+        </>
+      ) : (
+        <>
+          <Link to="/login" className="btn-account" onClick={closeMenu}>
+            <FaUser className="account-icon" aria-hidden="true" />
+            <span>Ingresar</span>
+          </Link>
+
+          <Link
+            to="/registro"
+            className="btn-account btn-account-primary"
+            onClick={closeMenu}
+          >
+            Regístrate
+          </Link>
+        </>
+      )}
+    </div>
+  );
 
   return (
     <div className='container-navbar'>
@@ -78,19 +124,15 @@ const NavBar = ({ numCartItems }) => {
           <li className="item-navbar" onClick={closeMenu}>
             <Link to={'/como-cotizar/'}>Cómo Cotizar</Link>
           </li>
-          <li className="item-navbar" onClick={closeMenu}>
-            <Link to={'consulta-cotizacion/'}>Tu Cotización</Link>
-          </li>
           <li className="item-navbar primary" onClick={closeMenu}>
             <Link to={'tienda/todos-los-productos/'}>Catálogo</Link>
           </li>
-          <li className="item-navbar" onClick={closeMenu}>
-            <Link to={esCliente ? '/mi-cuenta' : '/login'}>
-              {esCliente ? (user?.first_name || 'Mi cuenta') : 'Ingresar'}
-            </Link>
-          </li>
           <li className='item-navbar mode-page' onClick={toggleTheme}>
             {isDark ? <BsCloudMoon/> : <FaCloudSun/>} 
+          </li>
+          {/* Cuenta (solo dentro del menú móvil) */}
+          <li className="item-navbar account-item-mobile">
+            {accountActions}
           </li>
         </ul>
       </nav>
@@ -116,6 +158,11 @@ const NavBar = ({ numCartItems }) => {
         >
           <FaSearch />
         </button>
+      </div>
+
+      {/* CUENTA + CERRAR SESIÓN (pegados al carrito, a la derecha) */}
+      <div className='navbar-actions'>
+        {accountActions}
       </div>
       
       <div className='cart-navbar'>

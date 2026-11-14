@@ -4,16 +4,82 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import {
-    FaUserCircle,
     FaSignOutAlt,
     FaHistory,
     FaBoxOpen,
     FaStore,
+    FaWhatsapp,
+    FaTimes,
+    FaChevronRight,
+    FaEnvelope,
+    FaPhoneAlt,
+    FaIdCard,
 } from 'react-icons/fa';
-import api from '../../services/api';
+import api, { getImageUrl } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import Spinner from '../../components/ui/Spinner';
 import '../../styles/auth/auth.css';
+
+const formatearFecha = (cotizacion) => {
+    if (cotizacion?.fecha_formateada) return cotizacion.fecha_formateada;
+
+    if (cotizacion?.creado_el) {
+        const fecha = new Date(cotizacion.creado_el);
+        if (!Number.isNaN(fecha.getTime())) {
+            return fecha.toLocaleDateString('es-VE', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+            });
+        }
+    }
+
+    return 'Sin fecha';
+};
+
+const totalUnidades = (cotizacion) => (
+    (cotizacion?.carrito_detalle?.items || []).reduce(
+        (acumulado, item) => acumulado + (Number(item.cantidad) || 0),
+        0
+    )
+);
+
+const precio = (valor) => {
+    const numero = Number(valor);
+    return Number.isFinite(numero) ? numero.toFixed(2) : '0.00';
+};
+
+// Imagen del ítem respetando la variante elegida.
+// Los productos con variantes suelen tener la imagen SOLO en la variante,
+// por eso si no hay imagen de producto se usa la primera variante con imagen.
+const resolverImagenItem = (item) => {
+    const producto = item?.producto || {};
+    const variantes = producto.variantes || [];
+
+    const varianteElegida = item?.variante_elegida
+        ? variantes.find((variante) => variante.nombre_variante === item.variante_elegida)
+        : null;
+
+    const imagen = varianteElegida?.imagen
+        || producto.image_producto
+        || variantes.find((variante) => variante.imagen)?.imagen;
+
+    return getImageUrl(imagen);
+};
+
+// Número de la tienda para wa.me (se puede sobreescribir con VITE_WHATSAPP_NUMBER)
+const WHATSAPP_TIENDA = import.meta.env.VITE_WHATSAPP_NUMBER || '584125536602';
+
+const construirLinkWhatsapp = (cotizacion) => {
+    const texto = [
+        `Hola, soy ${cotizacion?.nombre_carrito || ''}.`,
+        `Mi cédula es ${cotizacion?.cedula_carrito || ''}.`,
+        `Quisiera información sobre mi cotización *${cotizacion?.ref_mensaje || ''}*.`,
+        `Total: ${cotizacion?.total_formateado || ''}`,
+    ].join('\n');
+
+    return `https://wa.me/${WHATSAPP_TIENDA}?text=${encodeURIComponent(texto)}`;
+};
 
 const ProfilePage = () => {
     const navigate = useNavigate();
@@ -23,14 +89,15 @@ const ProfilePage = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    // Detalle de la cotización seleccionada (modal)
+    const [detalle, setDetalle] = useState(null);
+
     useEffect(() => {
         if (!isAuthenticated) {
-            setLoading(false);
             return undefined;
         }
 
         let active = true;
-        setLoading(true);
 
         api.get('/mis-cotizaciones/')
             .then((res) => {
@@ -51,9 +118,40 @@ const ProfilePage = () => {
         };
     }, [isAuthenticated]);
 
+    // Bloquear scroll del body y cerrar el modal con Escape
+    useEffect(() => {
+        if (!detalle) return undefined;
+
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') setDetalle(null);
+        };
+
+        const overflowPrevio = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', onKeyDown);
+
+        return () => {
+            document.body.style.overflow = overflowPrevio;
+            document.removeEventListener('keydown', onKeyDown);
+        };
+    }, [detalle]);
+
     const handleLogout = async () => {
         await logout();
         navigate('/login', { replace: true });
+    };
+
+    const abrirDetalle = (cotizacion) => {
+        setDetalle(cotizacion);
+    };
+
+    const cerrarDetalle = () => {
+        setDetalle(null);
+    };
+
+    const handleContactarWhatsapp = () => {
+        if (!detalle) return;
+        window.open(construirLinkWhatsapp(detalle), '_blank', 'noopener,noreferrer');
     };
 
     if (initializing && !user) {
@@ -69,28 +167,49 @@ const ProfilePage = () => {
         || user?.username
         || 'Cliente';
 
-    const iniciales = nombreCompleto
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((parte) => parte[0]?.toUpperCase())
-        .join('');
+    const inicial = nombreCompleto.trim().charAt(0)?.toUpperCase() || 'C';
+
+    const itemsDetalle = detalle?.carrito_detalle?.items || [];
 
     return (
         <section className="profile-section">
             <div className="profile-wrapper">
-                <header className="profile-header">
-                    <div className="profile-avatar">
-                        {iniciales || <FaUserCircle />}
-                    </div>
-                    <div>
-                        <h1>Hola, {nombreCompleto}</h1>
-                        <p>Gestiona tus datos y revisa el historial de tus cotizaciones.</p>
-                    </div>
-                </header>
+                {/* ===== TARJETA DEL USUARIO ===== */}
+                <div className="profile-card profile-card-user">
+                    <div className="profile-hero">
+                        <div className="profile-avatar" aria-hidden="true">
+                            {inicial}
+                        </div>
 
-                <div className="profile-card">
-                    <h2>Datos personales</h2>
+                        <div className="profile-hero-info">
+                            <span className="profile-eyebrow">Mi cuenta</span>
+                            <h1>Hola, {nombreCompleto}</h1>
+                            <p className="profile-hero-sub">
+                                Gestiona tus datos y revisa el historial de tus cotizaciones.
+                            </p>
+
+                            <div className="profile-chips">
+                                {user?.email && (
+                                    <span className="profile-chip">
+                                        <FaEnvelope aria-hidden="true" />
+                                        {user.email}
+                                    </span>
+                                )}
+                                {user?.telefono && (
+                                    <span className="profile-chip">
+                                        <FaPhoneAlt aria-hidden="true" />
+                                        {user.telefono}
+                                    </span>
+                                )}
+                                {user?.cedula && (
+                                    <span className="profile-chip">
+                                        <FaIdCard aria-hidden="true" />
+                                        {user.cedula}
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+                    </div>
 
                     <div className="profile-data-grid">
                         <div className="profile-data-item">
@@ -115,7 +234,7 @@ const ProfilePage = () => {
                         </div>
                     </div>
 
-                    <p className="auth-help" style={{ marginTop: '1rem' }}>
+                    <p className="auth-help profile-data-note">
                         Estos datos se precargan automáticamente en el Checkout.
                     </p>
 
@@ -129,16 +248,22 @@ const ProfilePage = () => {
                     </div>
                 </div>
 
+                {/* ===== HISTORIAL DE COTIZACIONES ===== */}
                 <div className="profile-card">
-                    <h2>
-                        <FaHistory style={{ marginRight: '0.5rem' }} />
-                        Mis cotizaciones
-                        {!loading && (
-                            <span style={{ opacity: 0.55, fontWeight: 400, fontSize: '0.9rem' }}>
-                                {' '}({cotizaciones.length})
+                    <div className="profile-card-head">
+                        <h2>
+                            <FaHistory aria-hidden="true" />
+                            Mis cotizaciones
+                            {!loading && (
+                                <span className="profile-count">{cotizaciones.length}</span>
+                            )}
+                        </h2>
+                        {!loading && cotizaciones.length > 0 && (
+                            <span className="profile-card-hint">
+                                Toca una cotización para ver el detalle
                             </span>
                         )}
-                    </h2>
+                    </div>
 
                     {loading ? (
                         <Spinner loading={true} />
@@ -153,55 +278,201 @@ const ProfilePage = () => {
                             </Link>
                         </div>
                     ) : (
-                        <div className="cotizaciones-list">
+                        <div className="profile-quotes-list">
                             {cotizaciones.map((cotizacion) => {
-                                const items = cotizacion.carrito_detalle?.items || [];
+                                const unidades = totalUnidades(cotizacion);
 
                                 return (
-                                    <article className="cotizacion-card" key={cotizacion.id}>
-                                        <div className="cotizacion-head">
-                                            <span className="cotizacion-ref">
-                                                {cotizacion.ref_mensaje}
-                                            </span>
-                                            <span className={`estado-badge estado-${cotizacion.estado_mensaje}`}>
+                                    <div
+                                        className="profile-quote-card"
+                                        key={cotizacion.id}
+                                        role="button"
+                                        tabIndex={0}
+                                        onClick={() => abrirDetalle(cotizacion)}
+                                        onKeyDown={(event) => {
+                                            if (event.key === 'Enter' || event.key === ' ') {
+                                                event.preventDefault();
+                                                abrirDetalle(cotizacion);
+                                            }
+                                        }}
+                                        aria-label={`Ver detalle de la cotización ${cotizacion.ref_mensaje}`}
+                                    >
+                                        <div className="profile-quote-head">
+                                            <div className="profile-quote-ident">
+                                                <span className="profile-quote-ref">
+                                                    {cotizacion.ref_mensaje}
+                                                </span>
+                                                <span className="profile-quote-date">
+                                                    {formatearFecha(cotizacion)}
+                                                </span>
+                                            </div>
+
+                                            <span className={`profile-status profile-status-${cotizacion.estado_mensaje}`}>
                                                 {cotizacion.estado_display || cotizacion.estado_mensaje}
                                             </span>
-                                            <span className="cotizacion-total">
+                                        </div>
+
+                                        <div className="profile-quote-body">
+                                            <span className="profile-quote-total">
                                                 {cotizacion.total_formateado}
+                                            </span>
+                                            <span className="profile-quote-units">
+                                                {unidades} {unidades === 1 ? 'unidad' : 'unidades'}
                                             </span>
                                         </div>
 
-                                        <div className="cotizacion-meta">
-                                            <span>{cotizacion.fecha_formateada || cotizacion.creado_el}</span>
-                                            <span>Pago: {cotizacion.metodo_pago_display || cotizacion.metodo_pago}</span>
-                                            <span>Entrega: {cotizacion.metodo_envio_display || cotizacion.metodo_envio}</span>
-                                            {cotizacion.total_pagar_bs && (
-                                                <span>Total Bs: {Number(cotizacion.total_pagar_bs).toFixed(2)}</span>
-                                            )}
+                                        <div className="profile-quote-foot">
+                                            <span className="profile-quote-meta">
+                                                Pago: {cotizacion.metodo_pago_display || cotizacion.metodo_pago}
+                                            </span>
+                                            <span className="profile-quote-link">
+                                                Ver detalle <FaChevronRight aria-hidden="true" />
+                                            </span>
                                         </div>
-
-                                        {items.length > 0 && (
-                                            <div className="cotizacion-items">
-                                                {items.map((item) => (
-                                                    <span key={item.id}>
-                                                        {item.cantidad} ×{' '}
-                                                        {item.producto?.nombre_producto || 'Producto'}
-                                                        {item.variante_elegida && (
-                                                            <span className="variante">
-                                                                ({item.variante_elegida})
-                                                            </span>
-                                                        )}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </article>
+                                    </div>
                                 );
                             })}
                         </div>
                     )}
                 </div>
             </div>
+
+            {/* ===== MODAL DE DETALLE ===== */}
+            {detalle && (
+                <div
+                    className="quote-modal-overlay"
+                    role="presentation"
+                    onClick={cerrarDetalle}
+                >
+                    <div
+                        className="quote-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="quote-modal-title"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <header className="quote-modal-head">
+                            <div className="quote-modal-title">
+                                <span className="quote-modal-eyebrow">Detalle de cotización</span>
+                                <h3 id="quote-modal-title">{detalle.ref_mensaje}</h3>
+                                <p className="quote-modal-sub">
+                                    {formatearFecha(detalle)}
+                                    {detalle.metodo_pago_display && ` · ${detalle.metodo_pago_display}`}
+                                    {detalle.metodo_envio_display && ` · ${detalle.metodo_envio_display}`}
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                className="quote-modal-close"
+                                onClick={cerrarDetalle}
+                                aria-label="Cerrar detalle"
+                            >
+                                <FaTimes aria-hidden="true" />
+                            </button>
+                        </header>
+
+                        <div className="quote-modal-summary">
+                            <div className="quote-summary-item">
+                                <span className="quote-summary-label">Estado</span>
+                                <span className={`profile-status profile-status-${detalle.estado_mensaje}`}>
+                                    {detalle.estado_display || detalle.estado_mensaje}
+                                </span>
+                            </div>
+
+                            <div className="quote-summary-item">
+                                <span className="quote-summary-label">Total USD</span>
+                                <strong className="quote-summary-total">
+                                    {detalle.total_formateado}
+                                </strong>
+                            </div>
+
+                            {Number(detalle.total_pagar_bs) > 0 && (
+                                <div className="quote-summary-item">
+                                    <span className="quote-summary-label">Total Bs</span>
+                                    <strong className="quote-summary-bs">
+                                        {precio(detalle.total_pagar_bs)} Bs
+                                    </strong>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="quote-modal-items">
+                            {itemsDetalle.length === 0 ? (
+                                <p className="quote-modal-empty">
+                                    Esta cotización no tiene productos registrados.
+                                </p>
+                            ) : (
+                                itemsDetalle.map((item) => {
+                                    const producto = item.producto || {};
+                                    const imagen = resolverImagenItem(item);
+
+                                    return (
+                                        <div className="quote-item" key={item.id}>
+                                            <div className="quote-item-img">
+                                                {imagen ? (
+                                                    <img
+                                                        src={imagen}
+                                                        alt={producto.nombre_producto || 'Producto'}
+                                                        loading="lazy"
+                                                    />
+                                                ) : (
+                                                    <FaBoxOpen aria-hidden="true" />
+                                                )}
+                                            </div>
+
+                                            <div className="quote-item-info">
+                                                <span className="quote-item-name">
+                                                    {producto.nombre_producto || 'Producto'}
+                                                </span>
+
+                                                {item.variante_elegida && (
+                                                    <span className="quote-item-variant">
+                                                        Variante: {item.variante_elegida}
+                                                    </span>
+                                                )}
+
+                                                {item.tipo_precio_elegido_display && (
+                                                    <span className="quote-item-price-type">
+                                                        {item.tipo_precio_elegido_display}
+                                                    </span>
+                                                )}
+
+                                                <span className="quote-item-qty">
+                                                    {item.cantidad} × ${precio(item.precio_unitario)}
+                                                </span>
+                                            </div>
+
+                                            <span className="quote-item-subtotal">
+                                                ${precio(item.total)}
+                                            </span>
+                                        </div>
+                                    );
+                                })
+                            )}
+                        </div>
+
+                        <footer className="quote-modal-foot">
+                            <button
+                                type="button"
+                                className="btn-whatsapp-big"
+                                onClick={handleContactarWhatsapp}
+                            >
+                                <FaWhatsapp aria-hidden="true" />
+                                Contactar por WhatsApp
+                            </button>
+
+                            <button
+                                type="button"
+                                className="btn-secondary"
+                                onClick={cerrarDetalle}
+                            >
+                                Volver al historial
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            )}
         </section>
     );
 };

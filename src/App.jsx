@@ -17,7 +17,6 @@ import PrivateRoute from './components/admin/private-route/PrivateRoute';
 import LoginPage from './pages/admin/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import ProfilePage from './pages/auth/ProfilePage';
-import SeguimientoCotizacion from './components/tracking/SeguimientoCotizacion';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import StoreScheduleManager from './components/admin/StoreScheduleManager';
 import CotizacionesPage from './pages/admin/CotizacionesPage';
@@ -80,7 +79,6 @@ function App() {
                 <Route path='checkout-compras/' element={<Checkout/>}></Route>
                 <Route path="/checkout-compras/resumen" element={<Resumen setNumCartItems={setNumCartItems} />} ></Route>
 
-              <Route path='consulta-cotizacion/' element={<SeguimientoCotizacion/>}/>
               <Route path='politicas-privacidad/' element={<PrivacyPolicy/>}/>
               <Route path='como-cotizar/' element={<HowToUse/>}/>
               <Route path="/preguntas-frecuentes" element={<FAQ />} />

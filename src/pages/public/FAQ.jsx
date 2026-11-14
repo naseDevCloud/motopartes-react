@@ -98,8 +98,8 @@ const FAQ = () => {
                     <h3>¿No encuentras lo que buscas?</h3>
                     <p>Estamos aquí para ayudarte</p>
                     <div className="faq-cta-buttons">
-                        <Link to="/consulta-cotizacion/" className="btn-faq-primary">
-                            Consultar mi cotización
+                        <Link to="/como-cotizar/" className="btn-faq-primary">
+                            Cómo cotizar
                         </Link>
                         <Link to="/tienda/todos-los-productos/" className="btn-faq-secondary">
                             Ver productos

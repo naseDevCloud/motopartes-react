@@ -207,6 +207,7 @@ const Checkout = () => {
                 value={rawFormData.nombre_carrito}
                 placeholder="Ej. Juan"
                 readOnly={datosBloqueados}
+                autoComplete="given-name"
                 required
               />
             </div>
@@ -221,6 +222,7 @@ const Checkout = () => {
                 value={rawFormData.apellido_carrito}
                 placeholder="Ej. Pérez"
                 readOnly={datosBloqueados}
+                autoComplete="family-name"
                 required
               />
             </div>
@@ -245,6 +247,8 @@ const Checkout = () => {
                   onChange={handleChange}
                   value={rawFormData.numero_documento}
                   readOnly={datosBloqueados}
+                  inputMode="numeric"
+                  autoComplete="off"
                   required
                 />
               </div>
@@ -274,6 +278,8 @@ const Checkout = () => {
                   onChange={handleChange}
                   value={rawFormData.numero_telefono}
                   readOnly={datosBloqueados}
+                  inputMode="numeric"
+                  autoComplete="tel-national"
                 />
               </div>
             </div>
