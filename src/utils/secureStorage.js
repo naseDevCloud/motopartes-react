@@ -120,7 +120,12 @@ export const isTokenExpired = (token) => {
  */
 export const handleSessionExpired = () => {
   clearCredentials();
-  
+
+  if (typeof window === 'undefined') return;
+
+  // Notificar a AuthContext (clientes) para que limpie su estado
+  window.dispatchEvent(new Event('auth:logout'));
+
   if (window.location.pathname.startsWith('/admin')) {
     window.location.href = '/admin/login';
   }

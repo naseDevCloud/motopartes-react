@@ -31,20 +31,25 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-3);
     margin-bottom: var(--space-5);
     padding-bottom: var(--space-4);
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    flex-wrap: wrap;
 }
 
 .detalle-header h3 {
     margin: 0;
     color: var(--textfilterh);
     font-size: var(--text-lg);
+    word-break: break-word;
 }
 
 .detalle-header .detalle-actions {
     display: flex;
     gap: var(--space-2);
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .btn-copiar-mensaje {
@@ -60,6 +65,7 @@
     font-size: var(--text-sm);
     font-weight: var(--font-weight-medium);
     transition: all var(--transition-slow);
+    white-space: nowrap;
 }
 
 .btn-copiar-mensaje:hover {
@@ -86,7 +92,7 @@
 
 .detalle-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: var(--space-5);
     margin-bottom: var(--space-5);
 }
@@ -115,6 +121,7 @@
 .detalle-campo {
     font-size: var(--text-sm);
     color: var(--textfilterh);
+    word-break: break-word;
 }
 
 .detalle-campo strong {
@@ -139,6 +146,7 @@
 .tabla-items-container {
     overflow-x: auto;
     border-radius: var(--radius-md);
+    -webkit-overflow-scrolling: touch;
 }
 
 .detalle-items .tabla-items-container .tabla-items {
@@ -148,6 +156,7 @@
 .tabla-items {
     width: 100%;
     border-collapse: collapse;
+    min-width: 32rem;
 }
 
 .tabla-items thead tr {
@@ -165,6 +174,7 @@
     padding: var(--space-3);
     font-size: var(--text-base);
     opacity: 0.8;
+    white-space: nowrap;
 }
 
 .tabla-items td {
@@ -172,7 +182,6 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     color: var(--textfilterh);
     font-size: var(--text-base);
-    height: 6vh;
     text-align: center;
 }
 
@@ -198,6 +207,7 @@
     margin: var(--space-2) 0 0 0;
     color: var(--fontcolor);
     font-size: var(--text-sm);
+    word-break: break-word;
 }
 
 .error-box small {
@@ -210,12 +220,14 @@
     gap: var(--space-4);
     padding-top: var(--space-4);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
 }
 
 .btn-reenviar-detalle,
 .btn-cambiar-estado {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
     padding: var(--space-3) var(--space-5);
     border: none;
@@ -223,6 +235,7 @@
     cursor: pointer;
     font-size: var(--text-sm);
     transition: all var(--transition-slow);
+    white-space: nowrap;
 }
 
 .btn-reenviar-detalle {

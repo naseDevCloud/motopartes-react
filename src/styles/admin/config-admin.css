@@ -14,9 +14,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-3);
     margin-bottom: var(--space-4);
     padding-bottom: var(--space-3);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
 }
 
 .config-section-header h2 {
@@ -26,6 +28,7 @@
     align-items: center;
     gap: var(--space-2);
     color: var(--textfilterh);
+    flex-wrap: wrap;
 }
 
 .config-count {
@@ -34,6 +37,7 @@
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-lg);
     font-size: var(--text-xs);
+    white-space: nowrap;
 }
 
 .config-add-row {
@@ -41,18 +45,24 @@
     gap: var(--space-3);
     margin-bottom: var(--space-4);
     flex-wrap: wrap;
+    align-items: stretch;
 }
 
 .config-add-row input,
 .config-add-row select {
-    flex: 1;
-    min-width: 9.375rem;
+    flex: 1 1 9.375rem;
+    min-width: 0;
     padding: var(--space-3);
     background: rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: var(--radius-sm);
     color: var(--textfilterh);
     font-size: var(--text-sm);
+    outline: none;
+}
+
+.config-add-row button {
+    flex-shrink: 0;
 }
 
 .config-add-row select option {
@@ -70,15 +80,20 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-2);
     padding: var(--space-3) var(--space-4);
     background: rgba(0, 0, 0, 0.2);
     border-radius: var(--radius-md);
     border: 1px solid rgba(255, 255, 255, 0.08);
+    min-width: 0;
 }
 
 .marca-nombre {
     font-weight: var(--font-weight-semibold);
     color: var(--textfilterh);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .btn-eliminar {
@@ -89,6 +104,7 @@
     padding: var(--space-1) var(--space-3);
     cursor: pointer;
     transition: all var(--transition-base);
+    flex-shrink: 0;
 }
 
 .btn-eliminar:hover {
@@ -111,16 +127,18 @@
 .icon-warning {
     font-size: var(--text-3xl);
     color: #f39c12;
+    flex-shrink: 0;
 }
 
 .limpieza-info {
-    flex: 1;
-    min-width: 200px;
+    flex: 1 1 12.5rem;
+    min-width: 0;
 }
 
 .limpieza-info p {
     margin: 0;
     color: var(--textfilterh);
+    word-break: break-word;
 }
 
 .limpieza-info strong {
@@ -134,6 +152,7 @@
 .btn-limpiar {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
     padding: var(--space-3) var(--space-5);
     background: #f39c12;
@@ -143,6 +162,7 @@
     cursor: pointer;
     font-weight: var(--font-weight-medium);
     transition: opacity var(--transition-slow);
+    white-space: nowrap;
 }
 
 .btn-limpiar:hover {

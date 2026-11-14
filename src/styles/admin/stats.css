@@ -13,11 +13,14 @@
     border-radius: var(--radius-md);
     margin: 0 auto;
     flex-wrap: wrap;
+    gap: var(--space-3);
 }
 
 .stat-card {
     padding: var(--space-2);
     text-align: center;
+    flex: 1 1 auto;
+    min-width: 5rem;
 }
 
 .stat-card h3 {
@@ -34,14 +37,15 @@
 
 .stat-card span.warning { color: #f39c12; }
 .stat-card span.success { color: #27ae60; }
-.stat-card span.error { color: #e74c3c; }
+.stat-card span.error   { color: #e74c3c; }
 
 /* ========== FILTROS ========== */
 .filtros-bar {
     display: flex;
     gap: var(--space-4);
     width: 54%;
-    margin: var(--space-4) var(--space-2) var(--space-2) var(--space-2);
+    margin: var(--space-4) auto var(--space-2) auto;
+    align-items: stretch;
 }
 
 .busqueda-box {
@@ -49,6 +53,8 @@
     position: relative;
     background-color: var(--bgItem);
     border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
 }
 
 .busqueda-box .search-icon {
@@ -58,6 +64,7 @@
     transform: translateY(-50%);
     color: var(--textfilterh);
     opacity: 0.6;
+    pointer-events: none;
 }
 
 .busqueda-box input {
@@ -83,7 +90,7 @@
     border-radius: var(--radius-md);
     color: var(--textfilterh);
     font-size: var(--text-base);
-    min-width: 12.5rem; /* 200px */
+    min-width: 12.5rem;
     cursor: pointer;
     outline: none;
 }
@@ -91,4 +98,14 @@
 .filtro-estado option {
     background-color: var(--bgprimary);
     color: var(--fontcolor);
+}
+
+/* En móvil el filtros-bar hereda estilos de responsive.css */
+@media screen and (max-width: 40rem) {
+    .filtros-bar {
+        width: 100%;
+        flex-direction: column;
+        gap: var(--space-2);
+        margin: 0;
+    }
 }

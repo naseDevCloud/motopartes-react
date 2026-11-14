@@ -1,13 +1,25 @@
 // pages/admin/LoginPage.jsx
+// Login dual:
+//  - mode="client" (por defecto): clientes -> /login
+//  - mode="admin": administradores -> /admin/login
 
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FaUser, FaLock, FaSignInAlt, FaExclamationTriangle } from 'react-icons/fa';
-import { authService } from '../../services/authServices.js'; 
+import { authService } from '../../services/authServices.js';
+import { useAuth } from '../../contexts/AuthContext';
+import '../../styles/admin/login.css';
+import '../../styles/auth/auth.css';
 
+const LoginPage = ({ mode = 'client' }) => {
+    const isAdmin = mode === 'admin';
 
-const LoginPage = () => {
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const redirectTo = searchParams.get('redirect') || '/mi-cuenta';
+
+    const { login: loginCliente, isAuthenticated, isStaff } = useAuth();
+
     const [formData, setFormData] = useState({
         username: '',
         password: ''
@@ -15,12 +27,21 @@ const LoginPage = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
-    // Si ya está autenticado, redirigir al dashboard
-    React.useEffect(() => {
-        if (authService.isAuthenticated()) {
-            navigate('/admin/panel-admin-main/', { replace: true });
+    // Redirección si ya hay sesión
+    useEffect(() => {
+        if (isAdmin) {
+            const savedUser = authService.getUser();
+            if (authService.isAuthenticated() && savedUser?.is_staff) {
+                navigate('/admin/panel-admin-main/', { replace: true });
+            }
+            return;
         }
-    }, [navigate]);
+
+        // En modo cliente solo redirigimos sesiones de cliente
+        if (isAuthenticated && !isStaff) {
+            navigate(redirectTo, { replace: true });
+        }
+    }, [isAdmin, isAuthenticated, isStaff, navigate, redirectTo]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -30,7 +51,7 @@ const LoginPage = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        
+
         if (!formData.username || !formData.password) {
             setError('Todos los campos son requeridos');
             return;
@@ -40,14 +61,29 @@ const LoginPage = () => {
         setError('');
 
         try {
-            await authService.login(formData.username, formData.password);
-            navigate('/admin/panel-admin-main/', { replace: true });
+            if (isAdmin) {
+                await authService.login(formData.username, formData.password);
+                navigate('/admin/panel-admin-main/', { replace: true });
+            } else {
+                await loginCliente(formData.username, formData.password);
+                navigate(redirectTo, { replace: true });
+            }
         } catch (err) {
             setError(err.message);
         } finally {
             setLoading(false);
         }
     };
+
+    const titulo = isAdmin ? 'Panel Administrativo' : 'Iniciar sesión';
+    const subtitulo = isAdmin
+        ? 'Acceso exclusivo para administradores'
+        : 'Accede a tu cuenta para continuar con tu cotización';
+
+    // "Continuar como invitado" solo tiene sentido en el flujo de compra
+    const invitadoTarget = redirectTo.startsWith('/checkout')
+        ? redirectTo
+        : '/carrito-compras';
 
     return (
         <section className="login-section">
@@ -56,8 +92,8 @@ const LoginPage = () => {
                     <div className="login-icon">
                         <FaUser />
                     </div>
-                    <h1>Panel Administrativo</h1>
-                    <p>Acceso exclusivo para administradores</p>
+                    <h1>{titulo}</h1>
+                    <p>{subtitulo}</p>
                 </div>
 
                 {error && (
@@ -103,8 +139,8 @@ const LoginPage = () => {
                         />
                     </div>
 
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         className="btn-login"
                         disabled={loading}
                     >
@@ -113,8 +149,30 @@ const LoginPage = () => {
                     </button>
                 </form>
 
+                {isAdmin ? (
+                    <div className="auth-links">
+                        <Link className="auth-link" to="/">
+                            ← Volver a la tienda
+                        </Link>
+                    </div>
+                ) : (
+                    <div className="auth-links">
+                        <Link
+                            className="auth-link strong"
+                            to={`/registro?redirect=${encodeURIComponent(redirectTo)}`}
+                        >
+                            ¿No tienes cuenta? Regístrate
+                        </Link>
+                        <Link className="auth-link" to={invitadoTarget}>
+                            Continuar como invitado
+                        </Link>
+                    </div>
+                )}
+
                 <div className="login-footer">
-                    <small>© {new Date().getFullYear()} - Panel de Administración</small>
+                    <small>
+                        © {new Date().getFullYear()} - {isAdmin ? 'Panel de Administración' : 'Probiker'}
+                    </small>
                 </div>
             </div>
         </section>

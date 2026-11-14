@@ -7,8 +7,11 @@
     width: 100%;
     border-radius: var(--radius-md);
     padding: var(--space-5);
-    height: 70vh;
+    min-height: 60vh;
+    max-height: 75vh;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 .container-table h2 {
@@ -17,15 +20,16 @@
     text-align: left;
     color: var(--fontcolor);
     margin-bottom: var(--space-2);
+    flex-shrink: 0;
 }
 
 .content-table {
     background-color: var(--bgItem);
     width: 100%;
-    height: 85%;
+    flex: 1;
     border-radius: var(--radius-md);
     padding: 0 var(--space-2) var(--space-2) var(--space-2);
-    overflow-y: scroll;
+    overflow-y: auto;
     overflow-x: auto;
 }
 
@@ -44,7 +48,7 @@
 /* Tabla */
 .content-table .table-admin {
     width: 100%;
-    min-width: 50rem; /* 800px */
+    min-width: 50rem;
     border-collapse: separate;
     border-spacing: 0;
 }
@@ -54,7 +58,7 @@
     position: sticky;
     top: 0;
     background-color: var(--bgItem);
-    height: 6.5vh;
+    height: 3.5rem;
     z-index: 10;
 }
 
@@ -71,10 +75,12 @@
     text-align: center;
     white-space: nowrap;
     color: var(--textfilterh);
+    background-color: var(--bgItem);
 }
 
 .table-admin tbody .row-item {
-    height: 10vh;
+    height: auto;
+    min-height: 3.5rem;
     transition: background-color var(--transition-base);
     cursor: pointer;
 }
@@ -150,6 +156,8 @@
 .acciones-cell {
     display: flex;
     gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
 .btn-accion {
@@ -164,6 +172,7 @@
     cursor: pointer;
     transition: all var(--transition-base);
     font-size: var(--text-sm);
+    flex-shrink: 0;
 }
 
 .btn-reenviar {
@@ -207,6 +216,7 @@
     display: flex;
     gap: var(--space-2);
     margin-bottom: var(--space-4);
+    flex-wrap: wrap;
 }
 
 .btn-tipo-busqueda {
@@ -219,6 +229,7 @@
     cursor: pointer;
     font-size: var(--text-sm);
     transition: all var(--transition-base);
+    min-width: 6rem;
 }
 
 .btn-tipo-busqueda.active {
@@ -241,6 +252,7 @@
     color: var(--textfilterh);
     font-size: var(--text-base);
     outline: none;
+    min-width: 0;
 }
 
 .input-busqueda-row button {
@@ -256,6 +268,7 @@
     align-items: center;
     gap: var(--space-2);
     transition: opacity var(--transition-base);
+    white-space: nowrap;
 }
 
 .input-busqueda-row button:hover {

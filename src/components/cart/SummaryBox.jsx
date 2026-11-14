@@ -4,11 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import { useStoreSchedule } from '../../hooks/useStoreSchedule';
 import Spinner from "../ui/Spinner";
 
-const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus }) => {
+const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus, onProceed }) => {
     const totalUsd = (cartTotal).toFixed(2);
     const totalBcv = (cartTotal * bcv).toFixed(2);
     const navigate = useNavigate();
     const { loading } = useStoreSchedule();
+
+    // Si el padre no pasa handler, se mantiene el comportamiento anterior
+    const handleProceed = onProceed || (() => navigate('/checkout-compras'));
 
 
     if (loading) {
@@ -53,7 +56,7 @@ const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus }) => {
                 <button 
                     type="submit" 
                     className={`button-check ${!isOpen ? 'disabled' : ''}`}
-                    onClick={() => isOpen && navigate('/checkout-compras')}
+                    onClick={() => isOpen && handleProceed()}
                     disabled={!isOpen}
                     title={!isOpen ? "La tienda está cerrada en este momento" : "Proceder al checkout"}
                 >

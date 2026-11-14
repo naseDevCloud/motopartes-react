@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useSimpleTheme } from '../../hooks/useSimpleTheme';
+import { useAuth } from '../../contexts/AuthContext';
 import { FaCartShopping, FaCloudSun } from 'react-icons/fa6';
 import { FaSearch } from "react-icons/fa";
 import { IoMenu, IoClose } from "react-icons/io5";
@@ -9,7 +10,10 @@ import { useState } from 'react';
 
 const NavBar = ({ numCartItems }) => {
   const { isDark, toggleTheme } = useSimpleTheme();
+  const { isAuthenticated, isStaff, user } = useAuth();
   const navigate = useNavigate();
+
+  const esCliente = isAuthenticated && !isStaff;
   
   // Estado para el menú móvil
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -79,6 +83,11 @@ const NavBar = ({ numCartItems }) => {
           </li>
           <li className="item-navbar primary" onClick={closeMenu}>
             <Link to={'tienda/todos-los-productos/'}>Catálogo</Link>
+          </li>
+          <li className="item-navbar" onClick={closeMenu}>
+            <Link to={esCliente ? '/mi-cuenta' : '/login'}>
+              {esCliente ? (user?.first_name || 'Mi cuenta') : 'Ingresar'}
+            </Link>
           </li>
           <li className='item-navbar mode-page' onClick={toggleTheme}>
             {isDark ? <BsCloudMoon/> : <FaCloudSun/>} 

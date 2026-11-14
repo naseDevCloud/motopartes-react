@@ -1,7 +1,7 @@
 // src/components/cart/CartPage.jsx
 
 import '../../styles/cart/cartPage.css';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SummaryBox from './SummaryBox';
 import StepShop from '../ui/StepShop';
 import ItemCart from './ItemCart';
@@ -9,6 +9,7 @@ import useCartData from '../../hooks/useCartData';
 import useVESPrice from '../../hooks/useVESPrice';
 import { useStepValidation } from '../../hooks/useStepValidation';
 import { useCheckout } from '../../contexts/CheckoutContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { useStoreSchedule } from '../../hooks/useStoreSchedule';
 import { FiShoppingBag } from "react-icons/fi";
 import Spinner from '../ui/Spinner';
@@ -17,6 +18,8 @@ import { useEffect, useRef, useState } from 'react';
 const CartPage = ({ updateCartCount }) => {
     useStepValidation(1);
 
+    const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
     const { setCurrentStep } = useCheckout();
     const { cartItem, setCartItem, cartTotal, setCartTotal, loading: cartLoading, refreshCart } = useCartData();
     const { vesRate } = useVESPrice();
@@ -45,6 +48,15 @@ const CartPage = ({ updateCartCount }) => {
             dialogRef.current.close();
             setModalClosed(true);
         }
+    };
+
+    // ✅ Si no hay sesión de cliente, el checkout requiere iniciar sesión
+    const handleProceedToCheckout = () => {
+        if (!isAuthenticated) {
+            navigate('/login?redirect=/checkout-compras');
+            return;
+        }
+        navigate('/checkout-compras');
     };
 
     if (isLoading) return <section className='section-cart_shop'><Spinner loading={true} /></section>;
@@ -149,7 +161,13 @@ const CartPage = ({ updateCartCount }) => {
                         </table>
                     </div>
                 </div>
-                <SummaryBox cartTotal={cartTotal} bcv={vesRate} isOpen={isOpen} currentStatus={currentStatus} />
+                <SummaryBox
+                    cartTotal={cartTotal}
+                    bcv={vesRate}
+                    isOpen={isOpen}
+                    currentStatus={currentStatus}
+                    onProceed={handleProceedToCheckout}
+                />
             </div>
         </section>
     );

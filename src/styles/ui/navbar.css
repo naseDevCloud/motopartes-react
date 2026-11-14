@@ -19,12 +19,19 @@
     margin-left: 6em;
     margin-right: auto;
     overflow: hidden;
+    
+}
+.logo-navbar a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    align-content: center;
 }
 
 .logo-navbar img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: 80%;
+    object-fit: contain;
 }
 
 /* ========== BOTONES DE MENÚ (ocultos en desktop) ========== */

@@ -59,7 +59,7 @@ const ProductoForm = ({
             // ✅ Cargar variantes si existen
             if (producto.variantes) {
                 setVariantes(producto.variantes.map(v => ({
-                    id: v.id, // ✅ Guardamos el ID para saber que ya existe
+                    id: v.id,
                     nombre_variante: v.nombre_variante,
                     disponible: v.disponible,
                     imagen: null, 
@@ -182,13 +182,11 @@ const ProductoForm = ({
         if (permiteVariantes) {
             const variantesSinImagenes = variantes.map((v) => {
                 if (v.imagen) {
-                    // Si ya tiene un ID, usamos el ID para la llave (para que el backend actualice la correcta)
-                    // Si es nueva, usamos el nombre
                     const keyName = v.id ? `variante_img_${v.id}` : `variante_img_${v.nombre_variante.replace(/\s+/g, '_')}`;
                     data.append(keyName, v.imagen); 
                 }
                 return {
-                    id: v.id, // ✅ IMPORTANTE: Enviamos el ID de la variante
+                    id: v.id,
                     nombre_variante: v.nombre_variante,
                     disponible: v.disponible
                 };
@@ -424,65 +422,65 @@ const ProductoForm = ({
 
                 {/* ✅ SECCIÓN DE VARIANTES (Solo si la categoría lo permite) */}
                 {permiteVariantes && (
-                    <div className="form-group full-width" style={{ marginTop: '1.5rem', borderTop: '1px solid #444', paddingTop: '1.5rem' }}>
-                        <label style={{ fontSize: '1.1rem', color: '#ff4949', marginBottom: '1rem', display: 'block' }}>
+                    <div className="form-group full-width variantes-section">
+                        <span className="variantes-titulo">
                             Variantes (Colores / Modelos)
-                        </label>
+                        </span>
                         
                         {variantes.length > 0 && (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
-        {variantes.map((v, index) => (
-            <div key={index} style={{ display: 'flex', alignItems: 'center', gap: '1rem', background: 'rgba(255,255,255,0.05)', padding: '0.8rem', borderRadius: '8px' }}>
-                        {/* Imagen de la variante */}
-                        {v.imagen ? (
-                            <img src={URL.createObjectURL(v.imagen)} alt="preview" style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
-                        ) : v.imagen_preview ? (
-                            <img src={v.imagen_preview} alt="preview" style={{ width: '40px', height: '40px', objectFit: 'cover', borderRadius: '4px' }} />
-                        ) : (
-                            <div style={{ width: '40px', height: '40px', background: '#333', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><FaImage /></div>
+                            <div className="variantes-list">
+                                {variantes.map((v, index) => (
+                                    <div key={index} className="variante-item">
+                                        {/* Imagen de la variante */}
+                                        {v.imagen ? (
+                                            <img src={URL.createObjectURL(v.imagen)} alt="preview" className="variante-item-img" />
+                                        ) : v.imagen_preview ? (
+                                            <img src={v.imagen_preview} alt="preview" className="variante-item-img" />
+                                        ) : (
+                                            <div className="variante-item-placeholder"><FaImage /></div>
+                                        )}
+                                        
+                                        {/* Nombre de la variante */}
+                                        <span className="variante-item-nombre">{v.nombre_variante}</span>
+                                        
+                                        {/* Checkbox interactivo */}
+                                        <label className="variante-item-checkbox">
+                                            <input
+                                                type="checkbox"
+                                                checked={v.disponible}
+                                                onChange={(e) => {
+                                                    const nuevasVariantes = [...variantes];
+                                                    nuevasVariantes[index].disponible = e.target.checked;
+                                                    setVariantes(nuevasVariantes);
+                                                }}
+                                            />
+                                            Disponible
+                                        </label>
+
+                                        {/* Botón eliminar */}
+                                        <button type="button" onClick={() => eliminarVariante(index)} className="variante-item-delete">
+                                            <FaTrash />
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
                         )}
-                        
-                        {/* Nombre de la variante */}
-                        <span style={{ flex: 1, fontWeight: 'bold' }}>{v.nombre_variante}</span>
-                        
-                        {/* ✅ NUEVO: Checkbox interactivo para cambiar disponibilidad en variantes existentes */}
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.9rem' }}>
-                            <input
-                                type="checkbox"
-                                checked={v.disponible}
-                                onChange={(e) => {
-                                    const nuevasVariantes = [...variantes];
-                                    nuevasVariantes[index].disponible = e.target.checked;
-                                    setVariantes(nuevasVariantes);
-                                }}
-                                style={{ width: '18px', height: '18px', cursor: 'pointer' }}
-                            />
-                            Disponible
-                        </label>
 
-                        {/* Botón eliminar */}
-                        <button type="button" onClick={() => eliminarVariante(index)} style={{ background: 'transparent', border: 'none', color: '#e74c3c', cursor: 'pointer' }}>
-                            <FaTrash />
-                        </button>
-                    </div>
-                ))}
-            </div>
-        )}
-
-                        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1.5fr auto', gap: '0.5rem', alignItems: 'end', background: 'rgba(0,0,0,0.2)', padding: '1rem', borderRadius: '8px' }}>
-                            <div className="form-group" style={{ margin: 0 }}>
+                        {/* Formulario para agregar nueva variante */}
+                        <div className="variante-add-form">
+                            <div className="form-group">
                                 <label>Color / Modelo</label>
                                 <input type="text" name="nombre_variante" value={nuevaVariante.nombre_variante} onChange={handleVarianteChange} placeholder="Ej: Rojo Mate" />
                             </div>
-                            <div className="form-group" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem', height: '42px' }}>
-                                <label style={{ margin: 0 }}>Disponible</label>
-                                <input type="checkbox" name="disponible" checked={nuevaVariante.disponible} onChange={handleVarianteChange} style={{ width: '20px', height: '20px' }} />
+                            <div className="form-group variante-item-checkbox" style={{ height: '42px' }}>
+                                <input type="checkbox" name="disponible" checked={nuevaVariante.disponible} onChange={handleVarianteChange} />
+                                <span>Disponible</span>
                             </div>
-                            <div className="form-group" style={{ margin: 0 }}>
+                            <div className="form-group">
                                 <label>Imagen</label>
                                 <input type="file" name="imagen" onChange={handleVarianteChange} accept="image/*" style={{ fontSize: '0.8rem' }} />
                             </div>
-                            <button type="button" onClick={agregarVariante} className="btn-agregar" style={{ height: '42px', margin: 0 }}>
+                            <button type="button" onClick={agregarVariante} className="btn-agregar" style={{ margin: 0 }}>
                                 <FaPlus /> Añadir
                             </button>
                         </div>

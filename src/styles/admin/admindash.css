@@ -15,38 +15,42 @@
 
 .content-dash {
     width: 100%;
-    margin-left: 15.625rem; /* 250px */
+    margin-left: 15.625rem;
     padding: var(--space-4) var(--space-6) var(--space-6) var(--space-6);
     display: flex;
     flex-direction: column;
-    justify-content: start;
+    justify-content: flex-start;
     align-items: center;
     color: var(--fontcolor);
     gap: var(--space-4);
     transition: margin-left var(--transition-slow);
+    min-height: 90vh;
 }
 
 .content-dash h1 {
     margin-bottom: var(--space-2);
     color: var(--fontcolor);
     font-size: var(--text-3xl);
+    text-align: center;
+    width: 100%;
 }
 
 .dash-header {
     margin: var(--space-5) 0;
+    width: 100%;
 }
-.dash-header p{
-    color: black;
+.dash-header p {
+    color: var(--fontcolor);
 }
 
 /* ========== SIDEBAR ========== */
 .sidebar-admin {
-    width: 15.625rem; /* 250px */
+    width: 15.625rem;
     background: var(--bgNavbar);
     color: var(--fontcolor);
     display: flex;
     flex-direction: column;
-    position: absolute;  
+    position: absolute;   /* ✅ sale desde arriba, dentro del .section-dash */
     top: 0;
     left: 0;
     bottom: 0;
@@ -56,7 +60,6 @@
     overflow-x: hidden;
 }
 
-/* Scrollbar del sidebar */
 .sidebar-admin::-webkit-scrollbar {
     width: 4px;
 }
@@ -67,7 +70,7 @@
 }
 
 .sidebar-admin.collapsed {
-    width: 3.75rem; /* 60px */
+    width: 3.75rem;
 }
 
 .sidebar-header {
@@ -77,6 +80,7 @@
     padding: 1.2em;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     min-height: 60px;
+    gap: var(--space-2);
 }
 
 .sidebar-header h2 {
@@ -97,7 +101,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2rem; /* 32px */
+    width: 2rem;
     height: 2rem;
     min-width: 2rem;
     background: rgba(255, 255, 255, 0.1);
@@ -108,6 +112,7 @@
     transition: all var(--transition-base);
     font-size: var(--text-base);
     padding: 0;
+    flex-shrink: 0;
 }
 
 .btn-toggle-sidebar:hover {
@@ -140,10 +145,13 @@
 .nav-item svg {
     min-width: 1.25rem;
     font-size: var(--text-lg);
+    flex-shrink: 0;
 }
 
 .nav-item span {
     transition: opacity var(--transition-base);
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .nav-item:hover {
@@ -169,7 +177,7 @@
 /* Overlay para móvil */
 .sidebar-overlay {
     display: none;
-    position: fixed;
+    position: absolute;  /* ✅ solo dentro del .section-dash */
     top: 0;
     left: 0;
     right: 0;
@@ -186,5 +194,5 @@
 /* Cuando el sidebar está colapsado */
 .sidebar-admin.collapsed ~ .content-dash,
 .content-dash.sidebar-collapsed {
-    margin-left: 3.75rem; /* 60px */
+    margin-left: 3.75rem;
 }

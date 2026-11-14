@@ -11,9 +11,12 @@ import api from './services/api';
 import CartPage from './components/cart/CartPage';
 import Checkout from './components/checkout/Checkout';
 import { CheckoutProvider } from './contexts/CheckoutContext';
+import { AuthProvider } from './contexts/AuthContext';
 import Resumen from './components/checkout/Resumen';
 import PrivateRoute from './components/admin/private-route/PrivateRoute';
 import LoginPage from './pages/admin/LoginPage';
+import RegisterPage from './pages/auth/RegisterPage';
+import ProfilePage from './pages/auth/ProfilePage';
 import SeguimientoCotizacion from './components/tracking/SeguimientoCotizacion';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import StoreScheduleManager from './components/admin/StoreScheduleManager';
@@ -53,15 +56,20 @@ function App() {
 
   return (
     <>
-      <BrowserRouter>
-        <ScrollToTop />
-        <CheckoutProvider>
-          <CookieConsent />
-          <Routes>
-            <Route path='/' element={<MainLayout numCartItems={numCartItems}/>}>
-              <Route index element={<HomePage/>}/>
-              <Route path="/admin/login" element={<LoginPage />} />
-              <Route path='/garage-probiker-VE/' element={<LpGarage/>}/>
+      <AuthProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <CheckoutProvider>
+            <CookieConsent />
+            <Routes>
+              <Route path='/' element={<MainLayout numCartItems={numCartItems}/>}>
+                <Route index element={<HomePage/>}/>
+                <Route path="/admin/login" element={<LoginPage mode="admin" />} />
+                {/* Autenticación de clientes */}
+                <Route path="/login" element={<LoginPage mode="client" />} />
+                <Route path="/registro" element={<RegisterPage />} />
+                <Route path="/mi-cuenta" element={<ProfilePage />} />
+                <Route path='/garage-probiker-VE/' element={<LpGarage/>}/>
               <Route path='tienda/'>
                   <Route path='todos-los-productos/' element={<AllProducts/>}/>
                   {/* O si tienes un layout especial */}
@@ -108,8 +116,9 @@ function App() {
 
             </Route>
           </Routes>
-        </CheckoutProvider>
-      </BrowserRouter>
+          </CheckoutProvider>
+        </BrowserRouter>
+      </AuthProvider>
     </>
   )
 }

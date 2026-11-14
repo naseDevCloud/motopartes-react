@@ -4,15 +4,19 @@
 
 /* ===== MÓVIL (hasta 40rem / 640px) ===== */
 @media screen and (max-width: 40rem) {
-    /* Sidebar móvil */
+
+    /* ----- SIDEBAR MÓVIL (puede cubrir el navbar al abrirse) ----- */
     .sidebar-admin.mobile {
         transform: translateX(-100%);
-        width: 15.625rem;
-        position: fixed;     
-        height: 60vh;
-        z-index: 101;
-        border-radius: 0 0 8px 0;
-        overflow: hidden;
+        width: 16rem;
+        height: 100vh;                /* ✅ cubre todo el viewport */
+        position: fixed;              /* ✅ fixed: sale desde arriba y cubre el navbar */
+        top: 0;
+        left: 0;
+        z-index: 300;                 /* por encima del navbar */
+        border-radius: 0;
+        overflow-y: auto;
+        transition: transform var(--transition-slow);
     }
 
     .sidebar-admin.mobile .sidebar-header h2,
@@ -30,77 +34,99 @@
         transform: translateX(0);
     }
 
+    /* Overlay: cubre todo el viewport SOLO cuando el sidebar está abierto */
     .sidebar-overlay {
         display: block;
+        position: fixed;              /* ✅ cubre navbar también */
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 250;
     }
 
+    /* ----- BOTÓN HAMBURGUESA (abajo, a la IZQUIERDA, en el flujo) ----- */
     .btn-mobile-admin {
         display: flex;
         align-items: center;
         justify-content: center;
-        position: absolute;
-        top: 0;
-        left: 0;
-        z-index: 40;
+        position: static;             /* ✅ en el flujo normal, no tapa nada */
+        order: -1;                    /* primer elemento del content-dash */
+        align-self: flex-start;       /* ✅ alineado a la IZQUIERDA */
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: var(--space-3) auto var(--space-2) 0;  /* margen inferior + centrado horizontal */
         padding: 0;
-        width: 2.5rem;
-        height: 2.5rem;
         background: var(--bgNavbar);
         border: none;
         border-radius: var(--radius-md);
         color: var(--fontcolor);
         cursor: pointer;
         font-size: var(--text-lg);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        flex-shrink: 0;
     }
 
-    /* Contenido principal */
+    /* ----- CONTENIDO PRINCIPAL ----- */
     .content-dash {
-        padding: 3.8em 0.6em 1.5em 0.6em;
-        gap: var(--space-4);
-        position: relative;
+        margin-left: 0 !important;
+        padding: var(--space-4) var(--space-3) var(--space-4) var(--space-3);
+        gap: var(--space-3);
+        width: 100%;
     }
 
     .content-dash h1 {
         font-size: var(--text-xl);
         width: 100%;
         text-align: center;
+        line-height: var(--line-height-tight);
     }
 
     .dash-header {
-        margin: var(--space-3) 0;
+        margin: var(--space-2) 0;
+        flex-direction: column;
+        gap: var(--space-3);
+        align-items: stretch;
+        width: 100%;
     }
 
-    /* Estadísticas */
+    .dash-header h1 {
+        text-align: left;
+    }
+
+    /* ----- ESTADÍSTICAS ----- */
     .stats-grid {
         width: 100%;
+        padding: var(--space-3);
         gap: var(--space-2);
-        padding: var(--space-2);
         justify-content: space-around;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
     }
 
     .stat-card {
         padding: var(--space-1);
         flex: 1;
-        min-width: 5rem;
+        min-width: 0;
     }
 
     .stat-card h3 {
-        font-size: var(--text-sm);
+        font-size: var(--text-xs);
         margin-bottom: var(--space-1);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .stat-card span {
         font-size: var(--text-base);
     }
 
-    /* Filtros */
+    /* ----- FILTROS ----- */
     .filtros-bar {
         width: 100%;
         flex-direction: column;
         gap: var(--space-2);
-        margin: var(--space-2) 0;
+        margin: 0;
     }
 
     .busqueda-box {
@@ -119,12 +145,13 @@
         font-size: var(--text-sm);
     }
 
-    /* Tabla */
+    /* ----- TABLA ----- */
     .container-table {
         width: 100%;
         padding: var(--space-2);
         height: auto;
-        min-height: 45vh;
+        min-height: 50vh;
+        max-height: 80vh;
     }
 
     .container-table h2 {
@@ -136,17 +163,9 @@
 
     .content-table {
         height: auto;
-        max-height: 50vh;
-        padding: 0 var(--space-1) var(--space-1) var(--space-1);
+        max-height: 65vh;
+        padding: 0;
         -webkit-overflow-scrolling: touch;
-    }
-
-    .table-admin thead {
-        height: auto;
-    }
-
-    .table-admin thead tr {
-        font-size: var(--text-xs);
     }
 
     .table-admin thead tr th {
@@ -169,23 +188,29 @@
 
     .estado-badge {
         padding: var(--space-1) var(--space-2);
-        font-size: var(--text-sm);
+        font-size: var(--text-xs);
     }
 
-    /* Botones de acción */
+    /* ----- BOTONES DE ACCIÓN ----- */
     .acciones-cell {
         flex-wrap: wrap;
         gap: 3px;
+        justify-content: center;
     }
 
     .btn-accion {
-        width: 1.625rem;
-        height: 1.625rem;
+        width: 1.75rem;
+        height: 1.75rem;
         font-size: var(--text-xs);
         border-radius: var(--radius-sm);
     }
 
-    /* Detalle expandido */
+    .btn-accion.btn-editar-horario {
+        width:100%;
+        height: 2rem;
+    }
+
+    /* ----- DETALLE EXPANDIDO ----- */
     .detalle-expandido {
         padding: var(--space-3);
         margin: var(--space-1);
@@ -201,6 +226,11 @@
         font-size: var(--text-base);
     }
 
+    .detalle-header .detalle-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
     .detalle-grid {
         grid-template-columns: 1fr;
         gap: var(--space-3);
@@ -214,6 +244,7 @@
     .tabla-items td {
         padding: var(--space-1) var(--space-2);
         font-size: var(--text-xs);
+        height: auto;
     }
 
     .detalle-acciones {
@@ -221,9 +252,9 @@
         gap: var(--space-2);
     }
 
-    /* Modal */
+    /* ----- MODAL ----- */
     .modal-content {
-        width: 100%;
+        width: 95%;
         max-height: 85vh;
         overflow-y: auto;
     }
@@ -232,26 +263,38 @@
         flex-direction: column;
     }
 
-    /* Página de productos */
-    .dash-header {
-        flex-direction: column;
-        gap: var(--space-3);
-        align-items: flex-start;
+    .modal-footer button {
+        width: 100%;
     }
 
+    /* ----- PÁGINA DE PRODUCTOS ----- */
     .form-grid {
         grid-template-columns: 1fr;
     }
 
     .productos-grid {
         grid-template-columns: 1fr;
+        gap: var(--space-3);
     }
 
     .producto-imagen {
-        height: 9.375rem;
+        height: 11rem;
     }
 
-    /* Schedule */
+    .producto-acciones {
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    .producto-acciones .btn-accion,
+    .producto-acciones button {
+        flex: 1 1 calc(50% - var(--space-2));
+        min-width: 0;
+        padding: var(--space-2);
+        font-size: var(--text-xs);
+    }
+
+    /* ----- HORARIOS ----- */
     .schedule-grid {
         grid-template-columns: 1fr;
     }
@@ -261,17 +304,115 @@
         gap: var(--space-2);
     }
 
+    .time-group {
+        min-width: 0;
+        width: 100%;
+    }
+
     .button-group {
         flex-direction: column;
+    }
+
+    /* ----- COTIZACIONES: TABS ----- */
+    .tabs-container {
+        flex-direction: column;
+        gap: var(--space-2);
+        padding-bottom: var(--space-3);
+        max-width: 100%;
+    }
+
+    .tab-btn {
+        width: 100%;
+        justify-content: center;
+        font-size: var(--text-base);
+        padding: var(--space-2) var(--space-3);
+    }
+
+    .admin-form-card {
+        padding: var(--space-4);
+    }
+
+    .admin-form-card h2 {
+        font-size: var(--text-lg);
+    }
+
+    /* ----- ITEMS DEL FORM DE COTIZACIONES ----- */
+    .item-row {
+        flex-direction: column;
+        align-items: stretch;
+        padding: var(--space-3);
+    }
+
+    .item-row .form-group {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    .btn-delete-item {
+        width: 100%;
+        height: 2.5rem;
+    }
+
+    /* ----- BÚSQUEDA COTIZACIONES ----- */
+    .busqueda-cotizacion-card {
+        width: 100%;
+        padding: var(--space-4);
+    }
+
+    .tipo-busqueda-buttons {
+        flex-wrap: wrap;
+    }
+
+    .btn-tipo-busqueda {
+        flex: 1 1 calc(50% - var(--space-2));
+        font-size: var(--text-xs);
+        padding: var(--space-2);
+    }
+
+    .input-busqueda-row {
+        flex-direction: column;
+    }
+
+    .input-busqueda-row button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* ----- CONFIG ----- */
+    
+
+    .config-add-row input,
+    .config-add-row select,
+    .config-add-row button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .marcas-grid {
+        grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    }
+
+    .limpieza-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .btn-limpiar {
+        width: 100%;
+        justify-content: center;
     }
 }
 
 /* ===== TABLET (40.01rem a 64rem / 1024px) ===== */
 @media screen and (min-width: 40.01rem) and (max-width: 64rem) {
-   .sidebar-admin {
+
+    .sidebar-admin {
         width: var(--space-12);
-        position: absolute;  
-        height: auto;        
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        height: auto;
     }
 
     .sidebar-admin .sidebar-header h2,
@@ -301,18 +442,25 @@
         font-size: var(--text-2xl);
     }
 
+    .dash-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
     .stats-grid {
-        width: 80%;
+        width: 90%;
         gap: var(--space-3);
     }
 
     .filtros-bar {
-        width: 80%;
+        width: 90%;
         gap: var(--space-3);
     }
 
     .table-admin {
-        min-width: 37.5rem;
+        min-width: 45rem;
     }
 
     .detalle-grid {
@@ -323,6 +471,12 @@
     .productos-grid {
         grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
         gap: var(--space-4);
+    }
+
+    .producto-acciones .btn-accion,
+    .producto-acciones button {
+        flex: 1 1 100%;
+        font-size: var(--text-xs);
     }
 
     .form-grid {
@@ -336,26 +490,53 @@
     }
 
     .busqueda-cotizacion-card {
-        width: 80%;
+        width: 90%;
+    }
+
+    .tabs-container {
+        max-width: 90%;
+    }
+
+    .tab-btn {
+        font-size: var(--text-base);
+        padding: var(--space-2) var(--space-4);
+    }
+
+    .item-row {
+        flex-wrap: wrap;
+    }
+
+    .item-row .form-group {
+        flex: 1 1 calc(50% - var(--space-3)) !important;
+        min-width: 0;
+    }
+
+    .config-add-row {
+        flex-wrap: wrap;
+    }
+
+    .config-add-row input,
+    .config-add-row select {
+        flex: 1 1 calc(50% - var(--space-3));
     }
 }
 
 /* ===== DESKTOP PEQUEÑO (64.01rem a 80rem / 1280px) ===== */
 @media screen and (min-width: 64.01rem) and (max-width: 80rem) {
     .stats-grid {
-        width: 65%;
+        width: 75%;
     }
 
     .filtros-bar {
-        width: 60%;
+        width: 75%;
+    }
+
+    .busqueda-cotizacion-card {
+        width: 70%;
     }
 
     .productos-grid {
         grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    }
-
-    .busqueda-cotizacion-card {
-        width: 60%;
     }
 }
 

@@ -7,11 +7,14 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
+    gap: var(--space-3);
+    flex-wrap: wrap;
 }
 
 .btn-agregar {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--space-2);
     padding: var(--space-3) var(--space-5);
     background: var(--stepbg);
@@ -22,6 +25,7 @@
     font-size: var(--text-base);
     font-weight: var(--font-weight-medium);
     transition: opacity var(--transition-base);
+    white-space: nowrap;
 }
 
 .btn-agregar:hover {
@@ -40,9 +44,11 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-3);
     margin-bottom: var(--space-5);
     padding-bottom: var(--space-4);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
 }
 
 .form-header h2 {
@@ -59,6 +65,10 @@
 
 .form-grid .full-width {
     grid-column: 1 / -1;
+}
+
+.form-group {
+    min-width: 0;
 }
 
 .form-group label {
@@ -79,6 +89,7 @@
     border-radius: var(--radius-sm);
     color: var(--textfilterh);
     font-size: var(--text-base);
+    outline: none;
 }
 
 .form-group select option {
@@ -122,6 +133,7 @@
     width: 1.125rem;
     height: 1.125rem;
     accent-color: var(--stepbg);
+    flex-shrink: 0;
 }
 
 .image-upload {
@@ -167,9 +179,7 @@
     border-color: var(--stepbg);
 }
 
-
 /* ========== SELECTOR DE TIPO DE OFERTA ========== */
-
 .tipo-oferta-selector {
     display: flex;
     gap: 0.8em;
@@ -189,6 +199,9 @@
     font-size: 0.9rem;
     color: var(--fontcolor);
     user-select: none;
+    flex: 1 1 auto;
+    min-width: 8rem;
+    justify-content: center;
 }
 
 .tipo-oferta-option:hover {
@@ -212,10 +225,12 @@
     display: flex;
     align-items: center;
     gap: 0.5em;
+    flex-wrap: wrap;
 }
 
 .input-with-badge input {
     flex: 1;
+    min-width: 0;
 }
 
 .badge-efectivo {
@@ -249,6 +264,7 @@
     padding: 4px;
     border-radius: var(--radius-sm);
     transition: background var(--transition-base);
+    min-width: 0;
 }
 
 .moto-checkbox:hover {
@@ -257,6 +273,13 @@
 
 .moto-checkbox input[type="checkbox"] {
     accent-color: var(--stepbg);
+    flex-shrink: 0;
+}
+
+.moto-checkbox span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .form-actions {
@@ -266,6 +289,7 @@
     margin-top: var(--space-5);
     padding-top: var(--space-5);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+    flex-wrap: wrap;
 }
 
 /* Grid de productos */
@@ -281,6 +305,8 @@
     border-radius: var(--radius-md);
     overflow: hidden;
     transition: transform var(--transition-base), box-shadow var(--transition-base);
+    display: flex;
+    flex-direction: column;
 }
 
 .producto-card:hover {
@@ -294,10 +320,11 @@
 
 .producto-imagen {
     width: 100%;
-    height: 11.25rem; /* 180px */
+    height: 11.25rem;
     overflow: hidden;
     background: rgba(0, 0, 0, 0.2);
     position: relative;
+    flex-shrink: 0;
 }
 
 .producto-imagen img {
@@ -331,12 +358,16 @@
 
 .producto-info {
     padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .producto-info h3 {
     margin: 0 0 var(--space-2) 0;
     font-size: var(--text-base);
     color: var(--textfilterh);
+    word-break: break-word;
 }
 
 .producto-info h5 {
@@ -344,6 +375,7 @@
     font-size: var(--text-sm);
     color: var(--textfilterh);
     text-align: left;
+    opacity: 0.7;
 }
 
 .producto-detalles {
@@ -351,6 +383,8 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: var(--space-2);
+    gap: var(--space-2);
+    flex-wrap: wrap;
 }
 
 .producto-categoria {
@@ -358,6 +392,10 @@
     opacity: 0.7;
     font-weight: var(--font-weight-semibold);
     color: var(--textfilterh);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
 }
 
 .producto-precio,
@@ -384,8 +422,9 @@
 .producto-precios-admin {
     width: 60%;
     display: flex;
-    justify-content: right;
+    justify-content: flex-end;
     gap: var(--space-2);
+    flex-wrap: wrap;
 }
 
 .precio-original-admin {
@@ -401,18 +440,20 @@
 }
 
 .estado-publicado { color: #27ae60; display: flex; align-items: center; gap: 5px; }
-.estado-oculto { color: #e74c3c; display: flex; align-items: center; gap: 5px; }
+.estado-oculto    { color: #e74c3c; display: flex; align-items: center; gap: 5px; }
 
 .producto-acciones {
     display: flex;
     gap: var(--space-2);
+    margin-top: auto;
+    flex-wrap: wrap;
 }
 
 .btn-editar,
 .btn-ocultar,
 .btn-publicar,
 .btn-eliminar-producto {
-    flex: 1;
+    flex: 1 1 auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -423,6 +464,8 @@
     cursor: pointer;
     font-size: var(--text-sm);
     transition: all var(--transition-base);
+    white-space: nowrap;
+    min-width: 0;
 }
 
 .btn-editar {
@@ -465,5 +508,155 @@
 
 @keyframes pulse-badge {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.7; }
+    50%      { opacity: 0.7; }
+}
+
+
+
+/* ============================================
+   SECCIÓN DE VARIANTES EN EL FORMULARIO
+   ============================================ */
+
+.variantes-section {
+    margin-top: var(--space-5);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: var(--space-5);
+}
+
+.variantes-titulo {
+    font-size: var(--text-lg);
+    color: var(--stepbg);
+    margin-bottom: var(--space-4);
+    display: block;
+    font-weight: var(--font-weight-bold);
+}
+
+/* Lista de variantes ya agregadas */
+.variantes-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+/* Tarjeta de variante (se mantiene horizontal en mobile y desktop) */
+.variante-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    background: rgba(0, 0, 0, 0.2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.variante-item-img {
+    width: 2.5rem;
+    height: 2.5rem;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: #333;
+    flex-shrink: 0;
+}
+
+.variante-item-placeholder {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #333;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--textfilterh);
+    flex-shrink: 0;
+}
+
+.variante-item-nombre {
+    flex: 1;
+    font-weight: var(--font-weight-bold);
+    color: var(--textfilterh);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.variante-item-checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    cursor: pointer;
+    font-size: var(--text-xs);
+    color: var(--textfilterh);
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.variante-item-checkbox input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--stepbg);
+    cursor: pointer;
+}
+
+.variante-item-delete {
+    background: transparent;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: var(--text-sm);
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    transition: background var(--transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.variante-item-delete:hover {
+    background: rgba(231, 76, 60, 0.2);
+}
+
+/* Formulario para agregar nueva variante */
+.variante-add-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr auto;
+    gap: var(--space-3);
+    align-items: end;
+    background: rgba(0, 0, 0, 0.3);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.variante-add-form .form-group {
+    margin-bottom: 0;
+    min-width: 0;
+    width: 100%;
+}
+
+/* Forzar que el input de archivo no se desborde */
+.variante-add-form input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+    font-size: var(--text-xs);
+    padding: var(--space-1);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Responsive solo para el formulario de agregar, no para las tarjetas */
+@media screen and (max-width: 40rem) {
+    .variante-add-form {
+        grid-template-columns: 1fr; /* 1 columna en mobile */
+        gap: var(--space-3);
+    }
+    
+    .variante-add-form button {
+        width: 100%;
+        justify-content: center;
+        height: 3rem; /* Botón más grande para tocar fácil */
+    }
 }
