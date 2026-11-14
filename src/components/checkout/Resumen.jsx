@@ -1,22 +1,22 @@
 // src/components/checkout/Resumen.jsx
 
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useCheckout } from '../../contexts/CheckoutContext';
+import { useAuth } from '../../contexts/AuthContext';
 import { useStepValidation } from '../../hooks/useStepValidation';
 import useVESPrice from '../../hooks/useVESPrice';
 import StepShop from '../ui/StepShop';
 import Spinner from '../ui/Spinner';
 import api from '../../services/api';
 import '../../styles/checkout/resumen.css';
-import { FaWhatsapp, FaMoneyBillWave } from "react-icons/fa";
+import { FaWhatsapp, FaMoneyBillWave, FaBirthdayCake } from "react-icons/fa";
 
 const Resumen = ({ setNumCartItems }) => {
     useStepValidation(3);
 
-    const navigate = useNavigate();
     const { cartData, customerData, clearCheckoutData } = useCheckout();
+    const { user } = useAuth();
     const { vesRate } = useVESPrice();
     const [captchaToken, setCaptchaToken] = useState(null);
     const [enviando, setEnviando] = useState(false);
@@ -25,6 +25,17 @@ const Resumen = ({ setNumCartItems }) => {
 
     const nombreCompleto = `${customerData.nombre_carrito} ${customerData.apellido_carrito}`.trim();
     const totalBs = cartData.totalUSD * vesRate;
+
+    // El backend vuelve a calcular este descuento y es la fuente de verdad.
+    // El frontend solo lo muestra como vista previa.
+    const porcentajeDescuento = Number(user?.porcentaje_descuento_cumpleanos) || 0;
+    const aplicaDescuento = Boolean(user?.es_cumpleanos_hoy) && porcentajeDescuento > 0;
+    const descuentoUSD = aplicaDescuento
+        ? (cartData.totalUSD * porcentajeDescuento) / 100
+        : 0;
+    const descuentoBs = aplicaDescuento ? (totalBs * porcentajeDescuento) / 100 : 0;
+    const totalConDescuentoUSD = cartData.totalUSD - descuentoUSD;
+    const totalConDescuentoBs = totalBs - descuentoBs;
 
     const tienePagoEfectivo = cartData.items?.some(
         item => item.tipo_precio_elegido === 'oferta_usd' || item.es_pago_efectivo
@@ -56,6 +67,8 @@ const Resumen = ({ setNumCartItems }) => {
             metodo_envio: customerData.metodo_envio,
             codigo_carrito: cartData.cart_code,
             captcha: captchaToken,
+            // Se envía el total bruto: el backend aplica el descuento de
+            // cumpleaños con la configuración vigente y el perfil del cliente.
             total_bs: totalBs.toFixed(2),
             tasa_bcv: vesRate.toString(),
         };
@@ -84,6 +97,15 @@ const Resumen = ({ setNumCartItems }) => {
                     <span className="success-eyebrow">¡Éxito!</span>
                     <h2>Cotización enviada</h2>
                     <p>Referencia: <strong>{respuesta.referencia}</strong></p>
+
+                    {respuesta.descuento_cumpleanos?.aplicado && (
+                        <p className="success-discount">
+                            <FaBirthdayCake aria-hidden="true" />
+                            {' '}Descuento por cumpleaños aplicado:
+                            {' '}-${Number(respuesta.descuento_cumpleanos.monto_usd || 0).toFixed(2)} USD
+                            {' '}({Number(respuesta.descuento_cumpleanos.porcentaje || 0).toFixed(2)}%).
+                        </p>
+                    )}
                     
                     {n8nActivo ? (
                         <>
@@ -160,9 +182,25 @@ const Resumen = ({ setNumCartItems }) => {
 
                         <div className="totales">
                             <h3>Monto a Cancelar</h3>
+
+                            {aplicaDescuento && (
+                                <>
+                                    <div className='flex-price'>
+                                        <p>Subtotal USD</p>
+                                        <span className='total-span'>${cartData.totalUSD.toFixed(2)}</span>
+                                    </div>
+                                    <div className='flex-price descuento-cumpleanos'>
+                                        <p>Descuento cumpleaños ({porcentajeDescuento.toFixed(2)}%)</p>
+                                        <span className='total-span descuento'>-${descuentoUSD.toFixed(2)}</span>
+                                    </div>
+                                </>
+                            )}
+
                             <div className='flex-price'>
                                 <p>Total USD</p>
-                                <span className='total-span'>${cartData.totalUSD.toFixed(2)}</span>
+                                <span className='total-span'>
+                                    ${(aplicaDescuento ? totalConDescuentoUSD : cartData.totalUSD).toFixed(2)}
+                                </span>
                             </div>
                             <div className='flex-price'>
                                 <p>Tasa BCV</p>
@@ -170,13 +208,26 @@ const Resumen = ({ setNumCartItems }) => {
                             </div>
                             <div className='flex-price row-total-resumen'>
                                 <p>Total Bs</p>
-                                <span className='total-span'>Bs. {totalBs.toFixed(2)}</span>
+                                <span className='total-span'>
+                                    Bs. {(aplicaDescuento ? totalConDescuentoBs : totalBs).toFixed(2)}
+                                </span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div className="avisos"> 
+                    {aplicaDescuento && (
+                        <div className="aviso-cumpleanos">
+                            <FaBirthdayCake className="icon-cumpleanos" aria-hidden="true" />
+                            <p>
+                                <strong>¡Feliz cumpleaños!</strong> Aplicamos un
+                                <strong> {porcentajeDescuento.toFixed(2)}% de descuento</strong>
+                                {' '}a tu cotización de hoy.
+                            </p>
+                        </div>
+                    )}
+
                     {tienePagoEfectivo && (
                         <div className="aviso-efectivo">
                             <FaMoneyBillWave className="icon-efectivo" />

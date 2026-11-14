@@ -14,6 +14,10 @@ import {
     FaEnvelope,
     FaPhoneAlt,
     FaIdCard,
+    FaBirthdayCake,
+    FaUserShield,
+    FaEdit,
+    FaSave,
 } from 'react-icons/fa';
 import api, { getImageUrl } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
@@ -47,6 +51,26 @@ const totalUnidades = (cotizacion) => (
 const precio = (valor) => {
     const numero = Number(valor);
     return Number.isFinite(numero) ? numero.toFixed(2) : '0.00';
+};
+
+// La fecha llega como "YYYY-MM-DD"; se formatea sin pasar por Date para
+// evitar corrimientos de zona horaria.
+const formatearFechaNacimiento = (fecha) => {
+    if (!fecha) return 'No registrada';
+
+    const [anio, mes, dia] = String(fecha).split('-');
+    if (!anio || !mes || !dia) return 'No registrada';
+
+    return `${dia}/${mes}/${anio}`;
+};
+
+const extraerMensajeError = (data) => {
+    if (!data) return '';
+    if (typeof data === 'string') return data;
+
+    const primero = Object.values(data)[0];
+    if (Array.isArray(primero)) return primero[0];
+    return primero ? String(primero) : '';
 };
 
 // Imagen del ítem respetando la variante elegida.
@@ -83,17 +107,44 @@ const construirLinkWhatsapp = (cotizacion) => {
 
 const ProfilePage = () => {
     const navigate = useNavigate();
-    const { user, isAuthenticated, initializing, logout } = useAuth();
+    const {
+        user,
+        isAuthenticated,
+        initializing,
+        logout,
+        isStaff,
+        refreshUser,
+    } = useAuth();
+
+    const esAdmin = Boolean(isStaff || user?.is_superuser);
 
     const [cotizaciones, setCotizaciones] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
+    // Edición de nombre, apellido y teléfono (cédula y cumpleaños son fijos).
+    // Mientras no haya cambios locales se usan los datos del usuario; al
+    // guardar se limpia el borrador para reflejar los valores normalizados.
+    const [editDraft, setEditDraft] = useState(null);
+    const [savingProfile, setSavingProfile] = useState(false);
+    const [profileMessage, setProfileMessage] = useState('');
+    const [profileError, setProfileError] = useState('');
+
     // Detalle de la cotización seleccionada (modal)
     const [detalle, setDetalle] = useState(null);
 
+    // Modal de edición del perfil
+    const [editModalOpen, setEditModalOpen] = useState(false);
+
+    const editForm = editDraft ?? {
+        first_name: user?.first_name || '',
+        last_name: user?.last_name || '',
+        telefono: user?.telefono || '',
+    };
+
     useEffect(() => {
-        if (!isAuthenticated) {
+        // Un administrador nunca debe cargar el historial de cliente.
+        if (!isAuthenticated || esAdmin) {
             return undefined;
         }
 
@@ -116,7 +167,7 @@ const ProfilePage = () => {
         return () => {
             active = false;
         };
-    }, [isAuthenticated]);
+    }, [isAuthenticated, esAdmin]);
 
     // Bloquear scroll del body y cerrar el modal con Escape
     useEffect(() => {
@@ -136,9 +187,92 @@ const ProfilePage = () => {
         };
     }, [detalle]);
 
+    // Bloquear scroll y cerrar el modal de edición con Escape
+    useEffect(() => {
+        if (!editModalOpen) return undefined;
+
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape' && !savingProfile) {
+                setEditModalOpen(false);
+                setEditDraft(null);
+                setProfileError('');
+            }
+        };
+
+        const overflowPrevio = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', onKeyDown);
+
+        return () => {
+            document.body.style.overflow = overflowPrevio;
+            document.removeEventListener('keydown', onKeyDown);
+        };
+    }, [editModalOpen, savingProfile]);
+
     const handleLogout = async () => {
         await logout();
         navigate('/login', { replace: true });
+    };
+
+    const handleAdminLogout = async () => {
+        await logout();
+        navigate('/admin/login', { replace: true });
+    };
+
+    const abrirEditarPerfil = () => {
+        setEditDraft(null);
+        setProfileError('');
+        setProfileMessage('');
+        setEditModalOpen(true);
+    };
+
+    const cerrarEditarPerfil = () => {
+        if (savingProfile) return;
+        setEditModalOpen(false);
+        setEditDraft(null);
+        setProfileError('');
+    };
+
+    const handleEditChange = (event) => {
+        const { name, value } = event.target;
+        setEditDraft((prev) => ({
+            ...(prev ?? editForm),
+            [name]: value,
+        }));
+        setProfileError('');
+        setProfileMessage('');
+    };
+
+    const handleGuardarPerfil = async (event) => {
+        event.preventDefault();
+
+        if (!editForm.first_name.trim() || !editForm.last_name.trim()) {
+            setProfileError('Nombre y apellido son obligatorios.');
+            return;
+        }
+
+        setSavingProfile(true);
+        setProfileError('');
+        setProfileMessage('');
+
+        try {
+            await api.patch('/auth/me/', {
+                first_name: editForm.first_name.trim(),
+                last_name: editForm.last_name.trim(),
+                telefono: editForm.telefono.trim(),
+            });
+
+            await refreshUser();
+            setEditDraft(null);
+            setEditModalOpen(false);
+            setProfileMessage('Datos actualizados correctamente.');
+        } catch (err) {
+            const mensaje = extraerMensajeError(err.response?.data)
+                || 'No se pudieron guardar los cambios. Inténtalo de nuevo.';
+            setProfileError(mensaje);
+        } finally {
+            setSavingProfile(false);
+        }
     };
 
     const abrirDetalle = (cotizacion) => {
@@ -162,6 +296,47 @@ const ProfilePage = () => {
         return <Navigate to="/login?redirect=/mi-cuenta" replace />;
     }
 
+    // ===== MODO ADMINISTRADOR =====
+    // El staff comparte el token del cliente en sessionStorage; por eso se
+    // corta aquí antes de mostrar cualquier dato o consultar cotizaciones.
+    if (esAdmin) {
+        return (
+            <section className="profile-section">
+                <div className="profile-wrapper">
+                    <div className="profile-card profile-admin-mode">
+                        <div className="profile-admin-icon" aria-hidden="true">
+                            <FaUserShield />
+                        </div>
+
+                        <span className="profile-eyebrow">Mi cuenta</span>
+                        <h1>Modo administrador</h1>
+
+                        <p className="profile-admin-message">
+                            Estás en modo administrador. Ve al panel de administración
+                            para gestionar las cotizaciones.
+                        </p>
+
+                        <div className="profile-actions">
+                            <Link to="/admin/panel-admin-main" className="btn-admin-panel">
+                                <FaUserShield aria-hidden="true" />
+                                Ir al panel de administración
+                            </Link>
+
+                            <button
+                                type="button"
+                                className="btn-logout"
+                                onClick={handleAdminLogout}
+                            >
+                                <FaSignOutAlt aria-hidden="true" />
+                                Cerrar sesión
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
     const nombreCompleto = user?.nombre_completo
         || `${user?.first_name || ''} ${user?.last_name || ''}`.trim()
         || user?.username
@@ -176,13 +351,32 @@ const ProfilePage = () => {
             <div className="profile-wrapper">
                 {/* ===== TARJETA DEL USUARIO ===== */}
                 <div className="profile-card profile-card-user">
+                    <div className="profile-card-topbar">
+                        <span className="profile-eyebrow">Mi cuenta</span>
+
+                        <button
+                            type="button"
+                            className="btn-edit-profile"
+                            onClick={abrirEditarPerfil}
+                        >
+                            <FaEdit aria-hidden="true" />
+                            Editar perfil
+                        </button>
+                    </div>
+
+                    {profileMessage && (
+                        <p className="profile-edit-success profile-update-success" role="status">
+                            <FaSave aria-hidden="true" />
+                            {profileMessage}
+                        </p>
+                    )}
+
                     <div className="profile-hero">
                         <div className="profile-avatar" aria-hidden="true">
                             {inicial}
                         </div>
 
                         <div className="profile-hero-info">
-                            <span className="profile-eyebrow">Mi cuenta</span>
                             <h1>Hola, {nombreCompleto}</h1>
                             <p className="profile-hero-sub">
                                 Gestiona tus datos y revisa el historial de tus cotizaciones.
@@ -211,6 +405,20 @@ const ProfilePage = () => {
                         </div>
                     </div>
 
+                    {user?.es_cumpleanos_hoy && (
+                        <div className="profile-birthday-banner">
+                            <FaBirthdayCake aria-hidden="true" />
+                            <div>
+                                <strong>¡Feliz cumpleaños!</strong>
+                                <span>
+                                    {Number(user?.porcentaje_descuento_cumpleanos) > 0
+                                        ? ` Hoy tienes ${precio(user.porcentaje_descuento_cumpleanos)}% de descuento en tu cotización.`
+                                        : ' Disfruta tu día.'}
+                                </span>
+                            </div>
+                        </div>
+                    )}
+
                     <div className="profile-data-grid">
                         <div className="profile-data-item">
                             <span className="label">Nombre</span>
@@ -223,6 +431,15 @@ const ProfilePage = () => {
                         <div className="profile-data-item">
                             <span className="label">Teléfono</span>
                             <strong>{user?.telefono || 'No registrado'}</strong>
+                        </div>
+                        <div className="profile-data-item">
+                            <span className="label">Cumpleaños</span>
+                            <strong>
+                                {formatearFechaNacimiento(user?.fecha_nacimiento)}
+                                {user?.es_cumpleanos_hoy && (
+                                    <span className="profile-birthday-badge">¡Hoy!</span>
+                                )}
+                            </strong>
                         </div>
                         <div className="profile-data-item">
                             <span className="label">Usuario</span>
@@ -247,6 +464,138 @@ const ProfilePage = () => {
                         </button>
                     </div>
                 </div>
+
+                {/* ===== MODAL DE EDICIÓN DE PERFIL ===== */}
+                {editModalOpen && (
+                    <div
+                        className="quote-modal-overlay"
+                        role="presentation"
+                        onClick={cerrarEditarPerfil}
+                    >
+                        <div
+                            className="quote-modal profile-edit-modal"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="profile-edit-title"
+                            onClick={(event) => event.stopPropagation()}
+                        >
+                            <header className="quote-modal-head">
+                                <div className="quote-modal-title">
+                                    <span className="quote-modal-eyebrow">Mi cuenta</span>
+                                    <h3 id="profile-edit-title">Editar perfil</h3>
+                                    <p className="quote-modal-sub">
+                                        Actualiza tu nombre, apellido y teléfono.
+                                        La cédula y la fecha de nacimiento no se pueden modificar.
+                                    </p>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    className="quote-modal-close"
+                                    onClick={cerrarEditarPerfil}
+                                    aria-label="Cerrar edición de perfil"
+                                    disabled={savingProfile}
+                                >
+                                    <FaTimes aria-hidden="true" />
+                                </button>
+                            </header>
+
+                            <div className="profile-data-grid profile-edit-readonly">
+                                <div className="profile-data-item">
+                                    <span className="label">Cédula / RIF</span>
+                                    <strong>{user?.cedula || 'No registrada'}</strong>
+                                </div>
+                                <div className="profile-data-item">
+                                    <span className="label">Fecha de nacimiento</span>
+                                    <strong>{formatearFechaNacimiento(user?.fecha_nacimiento)}</strong>
+                                </div>
+                                <div className="profile-data-item">
+                                    <span className="label">Usuario</span>
+                                    <strong>{user?.username}</strong>
+                                </div>
+                                <div className="profile-data-item">
+                                    <span className="label">Correo</span>
+                                    <strong>{user?.email || 'No registrado'}</strong>
+                                </div>
+                            </div>
+
+                            <form
+                                className="profile-edit-form profile-edit-form-modal"
+                                onSubmit={handleGuardarPerfil}
+                            >
+                                <div className="profile-edit-grid">
+                                    <div className="profile-edit-field">
+                                        <label htmlFor="perfil-nombre">Nombre</label>
+                                        <input
+                                            id="perfil-nombre"
+                                            name="first_name"
+                                            type="text"
+                                            value={editForm.first_name}
+                                            onChange={handleEditChange}
+                                            autoComplete="given-name"
+                                            disabled={savingProfile}
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="profile-edit-field">
+                                        <label htmlFor="perfil-apellido">Apellido</label>
+                                        <input
+                                            id="perfil-apellido"
+                                            name="last_name"
+                                            type="text"
+                                            value={editForm.last_name}
+                                            onChange={handleEditChange}
+                                            autoComplete="family-name"
+                                            disabled={savingProfile}
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="profile-edit-field">
+                                        <label htmlFor="perfil-telefono">Teléfono</label>
+                                        <input
+                                            id="perfil-telefono"
+                                            name="telefono"
+                                            type="tel"
+                                            value={editForm.telefono}
+                                            onChange={handleEditChange}
+                                            placeholder="0414-1234567"
+                                            autoComplete="tel"
+                                            disabled={savingProfile}
+                                        />
+                                    </div>
+                                </div>
+
+                                {profileError && (
+                                    <p className="profile-edit-error" role="alert">
+                                        {profileError}
+                                    </p>
+                                )}
+
+                                <div className="profile-edit-actions">
+                                    <button
+                                        type="button"
+                                        className="btn-secondary"
+                                        onClick={cerrarEditarPerfil}
+                                        disabled={savingProfile}
+                                    >
+                                        Cancelar
+                                    </button>
+
+                                    <button
+                                        type="submit"
+                                        className="btn-admin-panel"
+                                        disabled={savingProfile}
+                                    >
+                                        <FaSave aria-hidden="true" />
+                                        {savingProfile ? 'Guardando...' : 'Guardar cambios'}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                )}
 
                 {/* ===== HISTORIAL DE COTIZACIONES ===== */}
                 <div className="profile-card">
@@ -307,9 +656,18 @@ const ProfilePage = () => {
                                                 </span>
                                             </div>
 
-                                            <span className={`profile-status profile-status-${cotizacion.estado_mensaje}`}>
-                                                {cotizacion.estado_display || cotizacion.estado_mensaje}
-                                            </span>
+                                            <div className="profile-quote-badges">
+                                                {Number(cotizacion.monto_descuento_cumpleanos) > 0 && (
+                                                    <span className="profile-discount-badge">
+                                                        <FaBirthdayCake aria-hidden="true" />
+                                                        {precio(cotizacion.porcentaje_descuento_cumpleanos)}%
+                                                    </span>
+                                                )}
+
+                                                <span className={`profile-status profile-status-${cotizacion.estado_mensaje}`}>
+                                                    {cotizacion.estado_display || cotizacion.estado_mensaje}
+                                                </span>
+                                            </div>
                                         </div>
 
                                         <div className="profile-quote-body">
@@ -386,6 +744,16 @@ const ProfilePage = () => {
                                     {detalle.total_formateado}
                                 </strong>
                             </div>
+
+                            {Number(detalle.monto_descuento_cumpleanos) > 0 && (
+                                <div className="quote-summary-item">
+                                    <span className="quote-summary-label">Descuento cumpleaños</span>
+                                    <strong className="quote-summary-discount">
+                                        -${precio(detalle.monto_descuento_cumpleanos)} USD
+                                        {` (${precio(detalle.porcentaje_descuento_cumpleanos)}%)`}
+                                    </strong>
+                                </div>
+                            )}
 
                             {Number(detalle.total_pagar_bs) > 0 && (
                                 <div className="quote-summary-item">

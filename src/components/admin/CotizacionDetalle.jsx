@@ -69,6 +69,13 @@ const CotizacionDetalle = ({ data, isOpen, onClose, onReenviar, onCambiarEstado 
     const seccionFinanciera = {
         title: 'Información Financiera',
         fields: [
+            ...(Number(data.monto_descuento_cumpleanos) > 0
+                ? [{
+                    label: 'Descuento cumpleaños',
+                    value: `-$${data.monto_descuento_cumpleanos} (${data.porcentaje_descuento_cumpleanos}%)`
+                }]
+                : []
+            ),
             { label: 'Total USD', value: `$${data.total_pagar}` },
             { label: 'Total Bs', value: `Bs. ${data.total_pagar_bs || '0'}` },
             { label: 'Tasa BCV', value: data.tasa_bcv || '0' },

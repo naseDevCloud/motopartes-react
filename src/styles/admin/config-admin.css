@@ -112,6 +112,65 @@
     color: white;
 }
 
+/* Descuento de cumpleaños */
+.config-birthday-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    background: color-mix(in srgb, var(--bgprimary) 35%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fontcolor) 12%, transparent);
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+}
+
+.config-birthday-info {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+.config-birthday-info p {
+    margin: 0;
+    color: var(--textfilterh);
+    line-height: var(--line-height-normal);
+}
+
+.config-birthday-info small {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--fontcolor);
+    opacity: 0.6;
+}
+
+.config-birthday-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.config-birthday-controls input {
+    width: 7.5rem;
+    padding: var(--space-3);
+    background: color-mix(in srgb, var(--bgprimary) 65%, #000);
+    border: 1px solid color-mix(in srgb, var(--fontcolor) 18%, transparent);
+    border-radius: var(--radius-sm);
+    color: var(--textfilterh);
+    font-size: var(--text-sm);
+    outline: none;
+    transition: border-color var(--transition-base);
+}
+
+.config-birthday-controls input:focus {
+    border-color: var(--stepbg);
+}
+
+.config-birthday-controls input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* Limpieza de carritos */
 .limpieza-card {
     display: flex;

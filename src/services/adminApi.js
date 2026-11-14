@@ -121,7 +121,7 @@ const authFetch = async (url, options = {}, isFormData = false) => {
                     ...options.headers,
                 },
             });
-        } catch (refreshError) {
+        } catch {
             // Si no se puede refrescar, redirigir al login
             clearAuthData();
             
@@ -369,6 +369,36 @@ export const adminApi = {
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'Error al cambiar estado');
+        return data;
+    },
+
+    /**
+     * Configuración global (n8n + descuento de cumpleaños)
+     */
+    async getConfiguracionSistema() {
+        const response = await authFetch(`${BASE_URL}/admin/configuracion/`);
+        if (!response.ok) throw new Error('Error al cargar la configuración');
+        return response.json();
+    },
+
+    /**
+     * Actualizar el porcentaje global de descuento de cumpleaños
+     */
+    async actualizarDescuentoCumpleanos(porcentaje) {
+        const response = await authFetch(`${BASE_URL}/admin/configuracion/`, {
+            method: 'PATCH',
+            body: JSON.stringify({
+                porcentaje_descuento_cumpleanos: porcentaje
+            })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(
+                data.detail ||
+                data.porcentaje_descuento_cumpleanos?.[0] ||
+                'Error al actualizar el descuento'
+            );
+        }
         return data;
     },
 

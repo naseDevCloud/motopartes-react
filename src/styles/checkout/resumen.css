@@ -241,6 +241,58 @@
     font-family: var(--font-family-mono);
 }
 
+/* --- Descuento de cumpleaños --- */
+.totales .flex-price.descuento-cumpleanos p {
+    color: color-mix(in srgb, var(--textRed) 45%, var(--fontcolor));
+    font-weight: var(--font-weight-semibold);
+}
+
+.totales .flex-price .total-span.descuento {
+    color: color-mix(in srgb, var(--textRed) 45%, var(--fontcolor));
+}
+
+.aviso-cumpleanos {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-2);
+    max-width: 600px;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--textRed) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--textRed) 30%, transparent);
+    color: var(--fontcolor);
+    font-size: var(--text-sm);
+}
+
+.aviso-cumpleanos .icon-cumpleanos {
+    flex-shrink: 0;
+    color: color-mix(in srgb, var(--textRed) 45%, var(--fontcolor));
+    font-size: var(--text-2xl);
+}
+
+.aviso-cumpleanos p {
+    margin: 0;
+    line-height: var(--line-height-normal);
+}
+
+.aviso-cumpleanos strong {
+    color: var(--fontcolor);
+}
+
+.success-message .success-discount {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--textRed) 25%, transparent);
+    border: 1px solid color-mix(in srgb, var(--textRed) 45%, transparent);
+    color: #fff;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
 /* --- Formulario --- */
 .form-resumen {
     display: flex;

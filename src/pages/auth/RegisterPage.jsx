@@ -11,6 +11,7 @@ import {
     FaLock,
     FaUserPlus,
     FaExclamationTriangle,
+    FaBirthdayCake,
 } from 'react-icons/fa';
 import { useAuth } from '../../contexts/AuthContext';
 import '../../styles/admin/login.css';
@@ -23,9 +24,17 @@ const initialForm = {
     email: '',
     cedula: '',
     telefono: '',
+    fecha_nacimiento: '',
     password: '',
     password2: '',
 };
+
+const hoyISO = (() => {
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    return `${hoy.getFullYear()}-${mes}-${dia}`;
+})();
 
 const RegisterPage = () => {
     const navigate = useNavigate();
@@ -89,6 +98,7 @@ const RegisterPage = () => {
                 email: formData.email.trim(),
                 cedula: formData.cedula.trim(),
                 telefono: formData.telefono.trim(),
+                fecha_nacimiento: formData.fecha_nacimiento || null,
                 password: formData.password,
             });
 
@@ -247,6 +257,29 @@ const RegisterPage = () => {
                             />
                             {fieldErrors.telefono && (
                                 <small className="auth-field-error">{fieldErrors.telefono}</small>
+                            )}
+                        </div>
+
+                        <div className="form-group auth-full">
+                            <label htmlFor="fecha_nacimiento">
+                                <FaBirthdayCake className="input-icon" />
+                                Fecha de nacimiento (opcional)
+                            </label>
+                            <input
+                                type="date"
+                                id="fecha_nacimiento"
+                                name="fecha_nacimiento"
+                                value={formData.fecha_nacimiento}
+                                onChange={handleChange}
+                                max={hoyISO}
+                                min="1900-01-01"
+                                disabled={loading}
+                            />
+                            <small className="auth-help">
+                                La usamos para aplicarte un descuento el día de tu cumpleaños.
+                            </small>
+                            {fieldErrors.fecha_nacimiento && (
+                                <small className="auth-field-error">{fieldErrors.fecha_nacimiento}</small>
                             )}
                         </div>
 

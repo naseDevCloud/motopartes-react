@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaMotorcycle, FaTrash, FaPlus, FaBroom, FaExclamationTriangle, FaRobot, FaToggleOn, FaToggleOff } from 'react-icons/fa';
+import { FaMotorcycle, FaTrash, FaPlus, FaBroom, FaExclamationTriangle, FaRobot, FaToggleOn, FaToggleOff, FaBirthdayCake } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import AdminLayout from '../../components/admin/AdminLayout';
 import Spinner from '../../components/ui/Spinner';
@@ -7,19 +7,15 @@ import { adminApi} from '../../services/adminApi';
 
 const ConfiguracionPage = () => {
     const [marcas, setMarcas] = useState([]);
-    const [modelos, setModelos] = useState([]);
     const [loading, setLoading] = useState(true);
     const [n8nActivo, setN8nActivo] = useState(true);
     const [cambiandoN8n, setCambiandoN8n] = useState(false);
+    const [porcentajeCumpleanos, setPorcentajeCumpleanos] = useState('0');
+    const [guardandoCumpleanos, setGuardandoCumpleanos] = useState(false);
     const [nuevaMarca, setNuevaMarca] = useState('');
     const [nuevoModelo, setNuevoModelo] = useState({ marca: '', modelo: '', año: '' });
     const [carritosAntiguos, setCarritosAntiguos] = useState(0);
     const [limpiando, setLimpiando] = useState(false);
-
-    useEffect(() => {
-        cargarDatos();
-        adminApi.getN8nStatus().then(data => setN8nActivo(data.is_active)).catch(console.error);
-    }, []);
 
     const handleToggleN8n = async () => {
         setCambiandoN8n(true);
@@ -34,9 +30,30 @@ const ConfiguracionPage = () => {
         }
     };
 
+    const handleGuardarDescuentoCumpleanos = async () => {
+        const valor = Number(porcentajeCumpleanos);
+
+        if (!Number.isFinite(valor) || valor < 0 || valor > 100) {
+            toast.warning('Ingresa un porcentaje entre 0 y 100');
+            return;
+        }
+
+        setGuardandoCumpleanos(true);
+        try {
+            const res = await adminApi.actualizarDescuentoCumpleanos(valor.toFixed(2));
+            setPorcentajeCumpleanos(
+                String(res.porcentaje_descuento_cumpleanos ?? valor.toFixed(2))
+            );
+            toast.success('Descuento de cumpleaños actualizado');
+        } catch (err) {
+            toast.error(err.message);
+        } finally {
+            setGuardandoCumpleanos(false);
+        }
+    };
+
     const cargarDatos = async () => {
         try {
-            setLoading(true);
             const [marcasData, carritosData] = await Promise.all([
                 adminApi.getMarcas(),
                 adminApi.getCarritosAntiguos(),
@@ -50,6 +67,25 @@ const ConfiguracionPage = () => {
             setLoading(false);
         }
     };
+
+    useEffect(() => {
+        // cargarDatos es un cargador async: sus setState ocurren después
+        // del primer await, no de forma síncrona en el efecto.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        cargarDatos();
+
+        adminApi.getN8nStatus()
+            .then(data => setN8nActivo(data.is_active))
+            .catch(console.error);
+
+        adminApi.getConfiguracionSistema()
+            .then(data => {
+                setPorcentajeCumpleanos(
+                    String(data.porcentaje_descuento_cumpleanos ?? '0')
+                );
+            })
+            .catch(console.error);
+    }, []);
 
     const handleCrearMarca = async () => {
         if (!nuevaMarca.trim()) {
@@ -141,6 +177,49 @@ const ConfiguracionPage = () => {
                     >
                         {cambiandoN8n ? 'Cambiando...' : (n8nActivo ? 'Apagar Automatización' : 'Encender Automatización')}
                     </button>
+                </div>
+            </div>
+
+            {/* Sección: Descuento de cumpleaños */}
+            <div className="config-section">
+                <div className="config-section-header">
+                    <h2><FaBirthdayCake /> Descuento de cumpleaños</h2>
+                    <span className="config-count">
+                        {Number(porcentajeCumpleanos || 0).toFixed(2)}%
+                    </span>
+                </div>
+
+                <div className="config-birthday-card">
+                    <div className="config-birthday-info">
+                        <p>
+                            Porcentaje global que se aplica a la cotización de los
+                            clientes que cumplen años hoy.
+                        </p>
+                        <small>
+                            0 = sin descuento. Solo afecta a las cotizaciones nuevas.
+                        </small>
+                    </div>
+
+                    <div className="config-birthday-controls">
+                        <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                            inputMode="decimal"
+                            value={porcentajeCumpleanos}
+                            onChange={(event) => setPorcentajeCumpleanos(event.target.value)}
+                            disabled={guardandoCumpleanos}
+                            aria-label="Porcentaje de descuento de cumpleaños"
+                        />
+                        <button
+                            className="btn-agregar"
+                            onClick={handleGuardarDescuentoCumpleanos}
+                            disabled={guardandoCumpleanos}
+                        >
+                            {guardandoCumpleanos ? 'Guardando...' : 'Guardar'}
+                        </button>
+                    </div>
                 </div>
             </div>
 

@@ -45,6 +45,9 @@ const generarMensajeCotizacion = (cot) => {
     mensaje += `━━━━━━━━━━━━━━━━\n\n`;
 
     // Totales
+    if (Number(cot.monto_descuento_cumpleanos) > 0) {
+        mensaje += `🎂 *Descuento cumpleaños:* -$${cot.monto_descuento_cumpleanos} (${cot.porcentaje_descuento_cumpleanos}%)\n`;
+    }
     mensaje += `💰 *TOTAL $: $${cot.total_pagar}*\n`;
     if (cot.total_pagar_bs && cot.total_pagar_bs !== '0') {
         mensaje += `💰 *TOTAL Bs: ${cot.total_pagar_bs}*\n`;
