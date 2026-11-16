@@ -22,6 +22,7 @@ import {
 import api, { getImageUrl } from '../../services/api';
 import { useAuth } from '../../contexts/AuthContext';
 import Spinner from '../../components/ui/Spinner';
+import { sanitizeDisplayText } from '../../utils/sanitizeXSS';
 import '../../styles/auth/auth.css';
 
 const formatearFecha = (cotizacion) => {
@@ -337,10 +338,20 @@ const ProfilePage = () => {
         );
     }
 
-    const nombreCompleto = user?.nombre_completo
-        || `${user?.first_name || ''} ${user?.last_name || ''}`.trim()
-        || user?.username
-        || 'Cliente';
+    const nombreCompleto = sanitizeDisplayText(
+        user?.nombre_completo
+            || `${user?.first_name || ''} ${user?.last_name || ''}`.trim()
+            || user?.username
+            || 'Cliente',
+        150
+    );
+
+    // Defensa en profundidad frente a XSS: aunque React escapa por defecto,
+    // saneamos explícitamente los datos que se muestran en el perfil.
+    const cedulaSegura = sanitizeDisplayText(user?.cedula, 20) || 'No registrada';
+    const telefonoSeguro = sanitizeDisplayText(user?.telefono, 20) || 'No registrado';
+    const emailSeguro = sanitizeDisplayText(user?.email, 254) || 'No registrado';
+    const usernameSeguro = sanitizeDisplayText(user?.username, 150);
 
     const inicial = nombreCompleto.trim().charAt(0)?.toUpperCase() || 'C';
 
@@ -386,19 +397,19 @@ const ProfilePage = () => {
                                 {user?.email && (
                                     <span className="profile-chip">
                                         <FaEnvelope aria-hidden="true" />
-                                        {user.email}
+                                        {emailSeguro}
                                     </span>
                                 )}
                                 {user?.telefono && (
                                     <span className="profile-chip">
                                         <FaPhoneAlt aria-hidden="true" />
-                                        {user.telefono}
+                                        {telefonoSeguro}
                                     </span>
                                 )}
                                 {user?.cedula && (
                                     <span className="profile-chip">
                                         <FaIdCard aria-hidden="true" />
-                                        {user.cedula}
+                                        {cedulaSegura}
                                     </span>
                                 )}
                             </div>
@@ -426,11 +437,11 @@ const ProfilePage = () => {
                         </div>
                         <div className="profile-data-item">
                             <span className="label">Cédula / RIF</span>
-                            <strong>{user?.cedula || 'No registrada'}</strong>
+                            <strong>{cedulaSegura}</strong>
                         </div>
                         <div className="profile-data-item">
                             <span className="label">Teléfono</span>
-                            <strong>{user?.telefono || 'No registrado'}</strong>
+                            <strong>{telefonoSeguro}</strong>
                         </div>
                         <div className="profile-data-item">
                             <span className="label">Cumpleaños</span>
@@ -443,11 +454,11 @@ const ProfilePage = () => {
                         </div>
                         <div className="profile-data-item">
                             <span className="label">Usuario</span>
-                            <strong>{user?.username}</strong>
+                            <strong>{usernameSeguro}</strong>
                         </div>
                         <div className="profile-data-item">
                             <span className="label">Correo</span>
-                            <strong>{user?.email || 'No registrado'}</strong>
+                            <strong>{emailSeguro}</strong>
                         </div>
                     </div>
 
@@ -503,7 +514,7 @@ const ProfilePage = () => {
                             <div className="profile-data-grid profile-edit-readonly">
                                 <div className="profile-data-item">
                                     <span className="label">Cédula / RIF</span>
-                                    <strong>{user?.cedula || 'No registrada'}</strong>
+                                    <strong>{cedulaSegura}</strong>
                                 </div>
                                 <div className="profile-data-item">
                                     <span className="label">Fecha de nacimiento</span>
@@ -511,11 +522,11 @@ const ProfilePage = () => {
                                 </div>
                                 <div className="profile-data-item">
                                     <span className="label">Usuario</span>
-                                    <strong>{user?.username}</strong>
+                                    <strong>{usernameSeguro}</strong>
                                 </div>
                                 <div className="profile-data-item">
                                     <span className="label">Correo</span>
-                                    <strong>{user?.email || 'No registrado'}</strong>
+                                    <strong>{emailSeguro}</strong>
                                 </div>
                             </div>
 

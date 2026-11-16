@@ -15,6 +15,24 @@ export const sanitizeText = (text) => {
 };
 
 /**
+ * Sanitizar texto para MOSTRARLO como contenido React (no como HTML).
+ *
+ * React ya escapa por defecto, así que esto es defensa en profundidad:
+ * elimina cualquier etiqueta/entidad HTML y caracteres de control para que
+ * valores tipo nombre, cédula o teléfono nunca inyecten markup.
+ */
+export const sanitizeDisplayText = (value, maxLength = 150) => {
+  if (value === null || value === undefined) return '';
+  return String(value)
+    .replace(/<[^>]*>/g, '')
+    .replace(/[<>]/g, '')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim()
+    .slice(0, maxLength);
+};
+
+/**
  * Sanitizar URL (evitar javascript:)
  */
 export const sanitizeUrl = (url) => {

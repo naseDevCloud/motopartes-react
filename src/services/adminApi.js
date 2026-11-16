@@ -402,6 +402,35 @@ export const adminApi = {
         return data;
     },
 
+    /**
+     * Configuración de la tasa BCV manual
+     */
+    async getTasaBcvConfig() {
+        const response = await authFetch(`${BASE_URL}/admin/configuracion-tasa/`);
+        if (!response.ok) throw new Error('Error al cargar la tasa BCV');
+        return response.json();
+    },
+
+    /**
+     * Actualizar la tasa BCV manual y/o el switch "usar tasa manual"
+     */
+    async actualizarTasaBcvConfig(data) {
+        const response = await authFetch(`${BASE_URL}/admin/configuracion-tasa/`, {
+            method: 'PATCH',
+            body: JSON.stringify(data)
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            const detalle = result.tasa_bcv_manual?.[0]
+                || result.usar_tasa_manual?.[0]
+                || result.non_field_errors?.[0]
+                || result.detail
+                || 'Error al actualizar la tasa BCV';
+            throw new Error(detalle);
+        }
+        return result;
+    },
+
     async getN8nStatus() {
         // Esta ruta es pública, no usa authFetch
         const response = await fetch(`${BASE_URL}/n8n-status/`, { method: 'GET' });

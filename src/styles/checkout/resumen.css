@@ -589,3 +589,19 @@
         margin: 0; 
     }
 }
+
+/* ============================================
+   ERROR AMIGABLE DEL CHECKOUT
+   ============================================ */
+.resumen-error {
+    width: 100%;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid #e74c3c;
+    color: #e74c3c;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    text-align: left;
+    margin: 0 0 var(--space-3) 0;
+}

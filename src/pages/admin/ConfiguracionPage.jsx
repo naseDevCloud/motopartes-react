@@ -1,9 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { FaMotorcycle, FaTrash, FaPlus, FaBroom, FaExclamationTriangle, FaRobot, FaToggleOn, FaToggleOff, FaBirthdayCake } from 'react-icons/fa';
+import { FaMotorcycle, FaTrash, FaPlus, FaBroom, FaExclamationTriangle, FaRobot, FaToggleOn, FaToggleOff, FaBirthdayCake, FaExchangeAlt } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import AdminLayout from '../../components/admin/AdminLayout';
 import Spinner from '../../components/ui/Spinner';
 import { adminApi} from '../../services/adminApi';
+
+const ETIQUETAS_FUENTE = {
+    manual: 'manual',
+    manual_respaldo: 'manual (respaldo)',
+    api: 'API',
+    cache: 'caché',
+    ultima_conocida: 'última conocida',
+    config: 'variable de entorno',
+    fallback: 'respaldo',
+};
 
 const ConfiguracionPage = () => {
     const [marcas, setMarcas] = useState([]);
@@ -12,6 +22,11 @@ const ConfiguracionPage = () => {
     const [cambiandoN8n, setCambiandoN8n] = useState(false);
     const [porcentajeCumpleanos, setPorcentajeCumpleanos] = useState('0');
     const [guardandoCumpleanos, setGuardandoCumpleanos] = useState(false);
+    const [tasaManual, setTasaManual] = useState('0.00');
+    const [usarTasaManual, setUsarTasaManual] = useState(false);
+    const [guardandoTasa, setGuardandoTasa] = useState(false);
+    const [tasaEfectiva, setTasaEfectiva] = useState('');
+    const [fuenteTasa, setFuenteTasa] = useState('');
     const [nuevaMarca, setNuevaMarca] = useState('');
     const [nuevoModelo, setNuevoModelo] = useState({ marca: '', modelo: '', año: '' });
     const [carritosAntiguos, setCarritosAntiguos] = useState(0);
@@ -52,6 +67,38 @@ const ConfiguracionPage = () => {
         }
     };
 
+    const handleGuardarTasa = async () => {
+        const valor = Number(tasaManual);
+
+        if (!Number.isFinite(valor) || valor < 0) {
+            toast.warning('Ingresa una tasa válida (mayor o igual a 0)');
+            return;
+        }
+
+        if (usarTasaManual && valor <= 0) {
+            toast.warning('Para usar la tasa manual debes indicar un valor mayor a 0');
+            return;
+        }
+
+        setGuardandoTasa(true);
+        try {
+            const res = await adminApi.actualizarTasaBcvConfig({
+                tasa_bcv_manual: valor.toFixed(2),
+                usar_tasa_manual: usarTasaManual,
+            });
+
+            setTasaManual(String(res.tasa_bcv_manual ?? valor.toFixed(2)));
+            setUsarTasaManual(Boolean(res.usar_tasa_manual));
+            setTasaEfectiva(String(res.tasa_efectiva ?? ''));
+            setFuenteTasa(String(res.fuente ?? ''));
+            toast.success('Configuración de tasa BCV actualizada');
+        } catch (err) {
+            toast.error(err.message);
+        } finally {
+            setGuardandoTasa(false);
+        }
+    };
+
     const cargarDatos = async () => {
         try {
             const [marcasData, carritosData] = await Promise.all([
@@ -83,6 +130,15 @@ const ConfiguracionPage = () => {
                 setPorcentajeCumpleanos(
                     String(data.porcentaje_descuento_cumpleanos ?? '0')
                 );
+            })
+            .catch(console.error);
+
+        adminApi.getTasaBcvConfig()
+            .then(data => {
+                setTasaManual(String(data.tasa_bcv_manual ?? '0.00'));
+                setUsarTasaManual(Boolean(data.usar_tasa_manual));
+                setTasaEfectiva(String(data.tasa_efectiva ?? ''));
+                setFuenteTasa(String(data.fuente ?? ''));
             })
             .catch(console.error);
     }, []);
@@ -218,6 +274,71 @@ const ConfiguracionPage = () => {
                             disabled={guardandoCumpleanos}
                         >
                             {guardandoCumpleanos ? 'Guardando...' : 'Guardar'}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            {/* Sección: Tasa BCV manual */}
+            <div className="config-section">
+                <div className="config-section-header">
+                    <h2><FaExchangeAlt /> Tasa BCV (USD → VES)</h2>
+                    <span className="config-count">
+                        Efectiva: {tasaEfectiva || '—'}
+                        {fuenteTasa ? ` (${ETIQUETAS_FUENTE[fuenteTasa] || fuenteTasa})` : ''}
+                    </span>
+                </div>
+
+                <div className="config-birthday-card">
+                    <div className="config-birthday-info">
+                        <p>
+                            Fija una tasa manual cuando la API externa falle o
+                            quieras priorizar un valor concreto.
+                        </p>
+                        <small>
+                            Si el switch está activo, el checkout y la tienda usan
+                            la tasa manual. Si está apagado, se consulta la API y la
+                            tasa manual solo se usa como respaldo.
+                        </small>
+
+                        {(fuenteTasa === 'fallback' || fuenteTasa === 'config') && (
+                            <small className="config-rate-warning">
+                                ⚠️ La tasa actual proviene de un valor de respaldo.
+                                Configura EXCHANGE_RATE_API_KEY en el backend o activa
+                                la tasa manual para usar un valor real.
+                            </small>
+                        )}
+                    </div>
+
+                    <div className="config-birthday-controls">
+                        <label className="config-switch">
+                            <input
+                                type="checkbox"
+                                checked={usarTasaManual}
+                                onChange={(event) => setUsarTasaManual(event.target.checked)}
+                                disabled={guardandoTasa}
+                            />
+                            <span>Usar tasa manual</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            inputMode="decimal"
+                            value={tasaManual}
+                            onChange={(event) => setTasaManual(event.target.value)}
+                            disabled={guardandoTasa}
+                            aria-label="Tasa BCV manual"
+                            placeholder="0.00"
+                        />
+
+                        <button
+                            className="btn-agregar"
+                            onClick={handleGuardarTasa}
+                            disabled={guardandoTasa}
+                        >
+                            {guardandoTasa ? 'Guardando...' : 'Guardar'}
                         </button>
                     </div>
                 </div>

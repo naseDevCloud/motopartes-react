@@ -9,6 +9,7 @@ import { useStepValidation } from '../../hooks/useStepValidation';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Spinner from '../ui/Spinner';
+import { sanitizeDisplayText } from '../../utils/sanitizeXSS';
 
 // Convierte "V12345678" / "v-12.345.678" a { tipo: 'V', numero: '12345678' }
 const parseCedula = (cedula) => {
@@ -63,8 +64,8 @@ const Checkout = () => {
       const tel = parseTelefono(user.telefono);
 
       return {
-        nombre_carrito: user.first_name || '',
-        apellido_carrito: user.last_name || '',
+        nombre_carrito: sanitizeDisplayText(user.first_name, 150),
+        apellido_carrito: sanitizeDisplayText(user.last_name, 150),
         tipo_documento: ced.tipo,
         numero_documento: ced.numero,
         codigo_telefono: tel.codigo,
@@ -76,8 +77,8 @@ const Checkout = () => {
     }
 
     return {
-      nombre_carrito: customerData.nombre_carrito || '',
-      apellido_carrito: customerData.apellido_carrito || '',
+      nombre_carrito: sanitizeDisplayText(customerData.nombre_carrito, 150),
+      apellido_carrito: sanitizeDisplayText(customerData.apellido_carrito, 150),
       tipo_documento: customerData.cedula_carrito ? customerData.cedula_carrito.charAt(0) : 'V',
       numero_documento: customerData.cedula_carrito ? customerData.cedula_carrito.substring(1) : '',
       codigo_telefono: customerData.telefono_carrito ? customerData.telefono_carrito.substring(0, 4) : '0412',
@@ -97,8 +98,8 @@ const Checkout = () => {
 
     setRawFormData(prev => ({
       ...prev,
-      nombre_carrito: user.first_name || '',
-      apellido_carrito: user.last_name || '',
+      nombre_carrito: sanitizeDisplayText(user.first_name, 150),
+      apellido_carrito: sanitizeDisplayText(user.last_name, 150),
       tipo_documento: ced.tipo,
       numero_documento: ced.numero,
       codigo_telefono: tel.codigo,
@@ -208,6 +209,7 @@ const Checkout = () => {
                 placeholder="Ej. Juan"
                 readOnly={datosBloqueados}
                 autoComplete="given-name"
+                maxLength={150}
                 required
               />
             </div>
@@ -223,6 +225,7 @@ const Checkout = () => {
                 placeholder="Ej. Pérez"
                 readOnly={datosBloqueados}
                 autoComplete="family-name"
+                maxLength={150}
                 required
               />
             </div>
@@ -249,6 +252,7 @@ const Checkout = () => {
                   readOnly={datosBloqueados}
                   inputMode="numeric"
                   autoComplete="off"
+                  maxLength={10}
                   required
                 />
               </div>

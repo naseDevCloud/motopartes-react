@@ -12,6 +12,25 @@ import api from '../../services/api';
 import '../../styles/checkout/resumen.css';
 import { FaWhatsapp, FaMoneyBillWave, FaBirthdayCake } from "react-icons/fa";
 
+// Mensajes amigables: nunca mostramos el error crudo que devuelve el backend.
+const MENSAJES_ERROR = {
+    400: 'Revisa los datos de tu cotización e inténtalo de nuevo.',
+    401: 'Tu sesión expiró. Inicia sesión nuevamente.',
+    403: 'No tienes permiso para realizar esta acción.',
+    404: 'Tu carrito ya no está disponible. Actualízalo e inténtalo de nuevo.',
+    429: 'Demasiados intentos. Espera unos minutos antes de intentar de nuevo.',
+    500: 'Ocurrió un error en el servidor. Inténtalo de nuevo en unos minutos.',
+    503: 'El servicio no está disponible en este momento. Inténtalo más tarde.',
+};
+
+const getFriendlyError = (error) => {
+    if (!error?.response) {
+        return 'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.';
+    }
+    return MENSAJES_ERROR[error.response.status]
+        || 'No pudimos procesar tu cotización. Inténtalo de nuevo.';
+};
+
 const Resumen = ({ setNumCartItems }) => {
     useStepValidation(3);
 
@@ -21,6 +40,7 @@ const Resumen = ({ setNumCartItems }) => {
     const [captchaToken, setCaptchaToken] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const [respuesta, setRespuesta] = useState(null);
+    const [submitError, setSubmitError] = useState('');
     const [n8nActivo, setN8nActivo] = useState(true);
 
     const nombreCompleto = `${customerData.nombre_carrito} ${customerData.apellido_carrito}`.trim();
@@ -58,6 +78,7 @@ const Resumen = ({ setNumCartItems }) => {
             return;
         }
         setEnviando(true);
+        setSubmitError('');
 
         const payload = {
             nombre_carrito: nombreCompleto,
@@ -67,10 +88,8 @@ const Resumen = ({ setNumCartItems }) => {
             metodo_envio: customerData.metodo_envio,
             codigo_carrito: cartData.cart_code,
             captcha: captchaToken,
-            // Se envía el total bruto: el backend aplica el descuento de
-            // cumpleaños con la configuración vigente y el perfil del cliente.
-            total_bs: totalBs.toFixed(2),
-            tasa_bcv: vesRate.toString(),
+            // SEGURIDAD (A2): ya NO se envían total_bs ni tasa_bcv.
+            // El backend recalcula ambos en el servidor.
         };
 
         try {
@@ -79,12 +98,8 @@ const Resumen = ({ setNumCartItems }) => {
             setNumCartItems(0);
             clearCheckoutData();
         } catch (error) {
-            if (error.response?.data) {
-                alert(error.response.data.error || 'Error al procesar la cotización');
-            } else {
-                alert('Error de conexión. Intenta de nuevo.');
-            }
-            console.error(error);
+            setSubmitError(getFriendlyError(error));
+            console.error('Error en el checkout:', error?.response?.status || 'sin respuesta');
         } finally {
             setEnviando(false);
         }
@@ -250,6 +265,11 @@ const Resumen = ({ setNumCartItems }) => {
                 </div>
 
                 <form onSubmit={handleSubmit} className='form-resumen'>
+                    {submitError && (
+                        <p className="resumen-error" role="alert">
+                            {submitError}
+                        </p>
+                    )}
                     <ReCAPTCHA
                         sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
                         onChange={setCaptchaToken}

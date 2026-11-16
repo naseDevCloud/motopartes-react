@@ -16,7 +16,13 @@ const LoginPage = ({ mode = 'client' }) => {
 
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
-    const redirectTo = searchParams.get('redirect') || '/mi-cuenta';
+
+    // Solo se aceptan rutas internas para evitar open-redirect.
+    const rawRedirect = searchParams.get('redirect');
+    const redirectTo =
+        rawRedirect && rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
+            ? rawRedirect
+            : '/mi-cuenta';
 
     const { login: loginCliente, isAuthenticated, isStaff } = useAuth();
 
@@ -80,10 +86,10 @@ const LoginPage = ({ mode = 'client' }) => {
         ? 'Acceso exclusivo para administradores'
         : 'Accede a tu cuenta para continuar con tu cotización';
 
-    // "Continuar como invitado" solo tiene sentido en el flujo de compra
-    const invitadoTarget = redirectTo.startsWith('/checkout')
-        ? redirectTo
-        : '/carrito-compras';
+    // "Continuar como invitado" solo tiene sentido en el flujo de compra.
+    // El checkout ahora exige sesión, así que se lleva al carrito para no
+    // crear un bucle login -> checkout -> login.
+    const invitadoTarget = '/carrito-compras';
 
     return (
         <section className="login-section">

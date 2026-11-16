@@ -14,6 +14,7 @@ import { CheckoutProvider } from './contexts/CheckoutContext';
 import { AuthProvider } from './contexts/AuthContext';
 import Resumen from './components/checkout/Resumen';
 import PrivateRoute from './components/admin/private-route/PrivateRoute';
+import ClientRoute from './components/auth/ClientRoute';
 import LoginPage from './pages/admin/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import ProfilePage from './pages/auth/ProfilePage';
@@ -67,7 +68,11 @@ function App() {
                 {/* Autenticación de clientes */}
                 <Route path="/login" element={<LoginPage mode="client" />} />
                 <Route path="/registro" element={<RegisterPage />} />
-                <Route path="/mi-cuenta" element={<ProfilePage />} />
+                <Route path="/mi-cuenta" element={
+                  <ClientRoute>
+                    <ProfilePage />
+                  </ClientRoute>
+                } />
                 <Route path='/garage-probiker-VE/' element={<LpGarage/>}/>
               <Route path='tienda/'>
                   <Route path='todos-los-productos/' element={<AllProducts/>}/>
@@ -76,8 +81,16 @@ function App() {
                   <Route path='producto/:slug' element={<ProductPage setNumCartItems={setNumCartItems}/>}/>
               </Route>
                 <Route path='carrito-compras/' element={<CartPage updateCartCount={updateCartCount}/>}></Route>
-                <Route path='checkout-compras/' element={<Checkout/>}></Route>
-                <Route path="/checkout-compras/resumen" element={<Resumen setNumCartItems={setNumCartItems} />} ></Route>
+                <Route path='checkout-compras/' element={
+                  <ClientRoute>
+                    <Checkout/>
+                  </ClientRoute>
+                }></Route>
+                <Route path="/checkout-compras/resumen" element={
+                  <ClientRoute>
+                    <Resumen setNumCartItems={setNumCartItems} />
+                  </ClientRoute>
+                } ></Route>
 
               <Route path='politicas-privacidad/' element={<PrivacyPolicy/>}/>
               <Route path='como-cotizar/' element={<HowToUse/>}/>

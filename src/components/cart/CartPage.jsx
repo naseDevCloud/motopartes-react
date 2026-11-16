@@ -53,7 +53,7 @@ const CartPage = ({ updateCartCount }) => {
     // ✅ Si no hay sesión de cliente, el checkout requiere iniciar sesión
     const handleProceedToCheckout = () => {
         if (!isAuthenticated) {
-            navigate('/login?redirect=/checkout-compras');
+            navigate(`/login?redirect=${encodeURIComponent('/checkout-compras')}`);
             return;
         }
         navigate('/checkout-compras');
