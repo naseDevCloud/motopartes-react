@@ -1,16 +1,35 @@
 // components/admin/CotizacionDetalle.jsx
 
-import React from 'react';
-import { FaTimes, FaRedo, FaEdit, FaCopy } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { FaTimes, FaRedo, FaEdit, FaCopy, FaFilePdf, FaSpinner } from 'react-icons/fa';
 import { FormatDate } from '../../hooks/FormatDate';
 import EstadoBadge from './EstadoBadge';
 import DetalleSeccion from './DetalleSeccion';
 import TablaItems from './TablaItems';
 import { toast } from 'react-toastify';
 import generarMensajeCotizacion from '../../utils/generateCotizacionMenssage';
+import { descargarBlob } from '../../utils/descargarBlob';
+import adminApi from '../../services/adminApi';
 
 const CotizacionDetalle = ({ data, isOpen, onClose, onReenviar, onCambiarEstado }) => {
+    const [descargandoPDF, setDescargandoPDF] = useState(false);
+
     if (!isOpen || !data) return null;
+
+    const descargarRecibo = async () => {
+        if (descargandoPDF || !data?.id) return;
+
+        setDescargandoPDF(true);
+        try {
+            const { blob, filename } = await adminApi.descargarCotizacionPDF(data.id);
+            descargarBlob(blob, filename);
+            toast.success('📄 Recibo PDF descargado', { autoClose: 3000 });
+        } catch (error) {
+            toast.error(error.message || 'No se pudo descargar el recibo PDF');
+        } finally {
+            setDescargandoPDF(false);
+        }
+    };
 
     const copiarMensajeCotizacion = () => {
         const mensaje = generarMensajeCotizacion(data);
@@ -112,6 +131,17 @@ const CotizacionDetalle = ({ data, isOpen, onClose, onReenviar, onCambiarEstado 
                         <div className="detalle-actions">
                             <button className="btn-copiar-mensaje" onClick={copiarMensajeCotizacion} title="Copiar mensaje al portapapeles">
                                 <FaCopy /> Copiar Mensaje
+                            </button>
+                            <button
+                                className="btn-descargar-pdf"
+                                onClick={descargarRecibo}
+                                disabled={descargandoPDF}
+                                title="Generar y descargar el recibo en PDF"
+                            >
+                                {descargandoPDF
+                                    ? <FaSpinner className="fa-spin" />
+                                    : <FaFilePdf />}
+                                {descargandoPDF ? 'Generando...' : 'Descargar Recibo PDF'}
                             </button>
                             <button className="btn-cerrar" onClick={onClose}>
                                 <FaTimes />

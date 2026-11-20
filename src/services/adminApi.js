@@ -1,6 +1,58 @@
 // services/adminApi.js
 
-import { BASE_URL } from "./api";
+import api, { BASE_URL } from "./api";
+
+/**
+ * Extrae el nombre de archivo del header Content-Disposition.
+ * Si el navegador no puede leerlo (CORS), usa un nombre de respaldo.
+ */
+const obtenerNombreArchivo = (contentDisposition, id) => {
+    if (typeof contentDisposition === 'string') {
+        const coincidencia = contentDisposition.match(
+            /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i
+        );
+        if (coincidencia?.[1]) {
+            try {
+                return decodeURIComponent(coincidencia[1].trim());
+            } catch {
+                return coincidencia[1].trim();
+            }
+        }
+    }
+    return `Cotizacion_${id}.pdf`;
+};
+
+/**
+ * Convierte el error de una descarga blob en un mensaje legible.
+ */
+const obtenerMensajeErrorDescarga = async (error) => {
+    if (typeof error === 'string') return error;
+
+    const data = error?.response?.data;
+
+    if (data instanceof Blob) {
+        try {
+            const texto = await data.text();
+            const json = JSON.parse(texto);
+            return json.error || json.detail || 'No se pudo generar el recibo PDF.';
+        } catch {
+            // El cuerpo no era JSON.
+        }
+    }
+
+    if (data && typeof data === 'object') {
+        return data.error || data.detail || 'No se pudo generar el recibo PDF.';
+    }
+
+    if (error?.response?.status === 403) {
+        return 'No tienes permisos para descargar este recibo.';
+    }
+    if (error?.response?.status === 404) {
+        return 'La cotización ya no existe.';
+    }
+
+    return 'No se pudo generar el recibo PDF. Inténtalo de nuevo.';
+};
 
 /**
  * Obtener el token de acceso desde sessionStorage
@@ -177,6 +229,30 @@ export const adminApi = {
         const response = await authFetch(`${BASE_URL}/admin/cotizaciones/${id}/`);
         if (!response.ok) throw new Error('Error al cargar detalle');
         return response.json();
+    },
+
+    /**
+     * Descargar el recibo PDF de una cotización (solo admin).
+     * Usa la instancia Axios compartida para reutilizar el refresh del JWT.
+     * @returns {Promise<{blob: Blob, filename: string}>}
+     */
+    async descargarCotizacionPDF(id) {
+        try {
+            const response = await api.get(
+                `/admin/cotizaciones/${id}/pdf/`,
+                { responseType: 'blob' }
+            );
+
+            return {
+                blob: response.data,
+                filename: obtenerNombreArchivo(
+                    response.headers?.['content-disposition'],
+                    id
+                ),
+            };
+        } catch (error) {
+            throw new Error(await obtenerMensajeErrorDescarga(error));
+        }
     },
 
     /**

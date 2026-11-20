@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { 
     FaSearch, FaRedo, FaEdit, FaChevronDown, FaChevronUp, FaTimes, 
-    FaBox, FaDollarSign, FaUser, FaPlus, FaTrash, FaFileInvoice, FaCopy 
+    FaBox, FaDollarSign, FaUser, FaPlus, FaTrash, FaFileInvoice, FaCopy,
+    FaFilePdf, FaSpinner
 } from 'react-icons/fa';
 import AdminLayout from '../../components/admin/AdminLayout';
 import EstadoBadge from '../../components/admin/EstadoBadge';
@@ -15,6 +16,7 @@ import { FormatDate } from '../../hooks/FormatDate';
 import { adminApi } from '../../services/adminApi';
 import Spinner from '../../components/ui/Spinner';
 import generarMensajeCotizacion from '../../utils/generateCotizacionMenssage';
+import { descargarBlob } from '../../utils/descargarBlob';
 import '../../styles/admin/cotizaciones.css';
 
 const CotizacionesPage = () => {
@@ -29,6 +31,7 @@ const CotizacionesPage = () => {
     const [expandedId, setExpandedId] = useState(null);
     const [showEstadoModal, setShowEstadoModal] = useState(false);
     const [cotizacionParaModal, setCotizacionParaModal] = useState(null);
+    const [descargandoPDFId, setDescargandoPDFId] = useState(null);
 
     // ESTADOS DE CREACIÓN MANUAL
     const [productosDisponibles, setProductosDisponibles] = useState([]);
@@ -103,6 +106,23 @@ const CotizacionesPage = () => {
         navigator.clipboard.writeText(mensaje)
             .then(() => toast.success('📋 Mensaje copiado al portapapeles'))
             .catch(() => toast.error('No se pudo copiar'));
+    };
+
+    const descargarReciboPDF = async (cotizacion) => {
+        if (!cotizacion?.id || descargandoPDFId) return;
+
+        setDescargandoPDFId(cotizacion.id);
+        try {
+            const { blob, filename } = await adminApi.descargarCotizacionPDF(cotizacion.id);
+            descargarBlob(blob, filename);
+            toast.success(`📄 Recibo ${cotizacion.ref_mensaje} descargado`, {
+                autoClose: 3000,
+            });
+        } catch (error) {
+            toast.error(error.message || 'No se pudo descargar el recibo PDF');
+        } finally {
+            setDescargandoPDFId(null);
+        }
     };
 
     // --- LÓGICA DE CREACIÓN MANUAL ---
@@ -286,6 +306,19 @@ const CotizacionesPage = () => {
                                                                     <h3><FaBox /> Cotización {cotizacionExpandida.ref_mensaje}</h3>
                                                                     <div className="detalle-actions">
                                                                         <button className="btn-copiar-mensaje" onClick={() => copiarDesdeBusqueda(cotizacionExpandida)}><FaCopy /> Copiar Mensaje</button>
+                                                                        <button
+                                                                            className="btn-descargar-pdf"
+                                                                            onClick={() => descargarReciboPDF(cotizacionExpandida)}
+                                                                            disabled={Boolean(descargandoPDFId)}
+                                                                            title="Generar y descargar el recibo en PDF"
+                                                                        >
+                                                                            {descargandoPDFId === cotizacionExpandida.id
+                                                                                ? <FaSpinner className="fa-spin" />
+                                                                                : <FaFilePdf />}
+                                                                            {descargandoPDFId === cotizacionExpandida.id
+                                                                                ? 'Generando...'
+                                                                                : 'Descargar Recibo PDF'}
+                                                                        </button>
                                                                         <button className="btn-cerrar" onClick={() => setExpandedId(null)}><FaTimes /></button>
                                                                     </div>
                                                                 </div>
