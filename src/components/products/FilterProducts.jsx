@@ -191,8 +191,16 @@ const FilterProducts = ({
     }));
   };
 
-  const clearDraft = () => {
+  // Limpiar aplica el reset inmediatamente y cierra el drawer,
+  // sin obligar a pulsar "Aplicar filtros" después.
+  const clearAllFilters = () => {
     setDraftFilters({ ...EMPTY_FILTERS });
+
+    if (typeof resetFilters === 'function') {
+      resetFilters();
+    }
+
+    closeDrawer();
   };
 
   const applyDraft = () => {
@@ -356,7 +364,8 @@ const FilterProducts = ({
                 <button
                   type="button"
                   className="filter-btn filter-btn--ghost"
-                  onClick={clearDraft}
+                  onClick={clearAllFilters}
+                  aria-label="Limpiar todos los filtros y aplicar"
                 >
                   Limpiar
                 </button>
