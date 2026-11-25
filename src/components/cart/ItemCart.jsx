@@ -140,7 +140,12 @@ const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, 
             <td className='cell-flex'>
                 <div className="container-img_item">
                     {/* ✅ Se usa la nueva función para la imagen */}
-                    <img src={getImagenAMostrar()} alt={producto.nombre_producto} />
+                    <img
+                        src={getImagenAMostrar()}
+                        alt={producto.nombre_producto}
+                        loading="lazy"
+                        decoding="async"
+                    />
                 </div>
                 <div className='container-info_item'>
                     <h5>{producto.nombre_producto || 'Producto'}</h5>

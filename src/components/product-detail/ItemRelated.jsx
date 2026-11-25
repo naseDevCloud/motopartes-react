@@ -42,6 +42,8 @@ const ItemRelated = ({ item }) => {
                     <img 
                         src={getImagenRelacionado()} 
                         alt={item.nombre_producto} 
+                        loading="lazy"
+                        decoding="async"
                         onError={(e) => { e.target.src = DEFAULT_IMAGE; }}
                     />
 

@@ -5,8 +5,6 @@ import { Link } from 'react-router-dom';
 import { getImageUrl } from '../../services/api';
 
 
-
-
 const DEFAULT_IMAGE = '/default_product/producto-default.jpg';
 
 
@@ -39,71 +37,84 @@ const ItemProduct = ({ product }) => {
         return DEFAULT_IMAGE;
     };
 
+    // "Desde" solo se muestra cuando la oferta es en efectivo USD,
+    // igual que el comportamiento original de la tarjeta.
+    const mostrarDesde = Boolean(tieneOferta && tieneOfertaUsd);
+
+    const renderPrecios = () => {
+        if (!tieneOferta) {
+            return (
+                <div className="product-card__pricing">
+                    <span className="product-card__price-label">Precio</span>
+                    <p className="product-card__price-row">
+                        <span className="product-card__currency">USD</span>
+                        <span className="product-card__price">${precioNormal.toFixed(2)}</span>
+                    </p>
+                </div>
+            );
+        }
+
+        return (
+            <div className="product-card__pricing">
+                <p className="product-card__price-row product-card__price-row--original">
+                    <span className="product-card__currency">USD</span>
+                    <span className="product-card__price-old">${precioNormal.toFixed(2)}</span>
+                </p>
+
+                <p className="product-card__price-row">
+                    {mostrarDesde && (
+                        <span className="product-card__price-prefix">Desde</span>
+                    )}
+                    <span className="product-card__currency">USD</span>
+                    <span className="product-card__price product-card__price--offer">
+                        ${mejorPrecio.toFixed(2)}
+                    </span>
+                </p>
+            </div>
+        );
+    };
+
     return (
-        <div className='detail-item_product'>
-            <Link to={`/tienda/producto/${product.slug_producto}`} className='link-item_product'>
+        <article className="detail-item_product">
+            <Link
+                to={`/tienda/producto/${product.slug_producto}`}
+                className="link-item_product product-card__link"
+            >
                 <div className="img-item_product">
-                    <img 
-                        src={getImagenCatalogo()} 
-                        alt={product.nombre_producto} 
+                    <img
+                        src={getImagenCatalogo()}
+                        alt={product.nombre_producto}
+                        loading="lazy"
+                        decoding="async"
                         onError={(e) => { e.target.src = DEFAULT_IMAGE; }}
                     />
 
-                    {tieneOferta && porcentaje > 0 && (
-                        <span className="badge-descuento">-{porcentaje}%</span>
-                    )}
+                    <div className="product-card__badges">
+                        {tieneOferta && porcentaje > 0 && (
+                            <span className="badge-descuento">-{porcentaje}%</span>
+                        )}
 
-                    {tieneOfertaUsd && (
-                        <span className="badge-efectivo-imagen">💵 Efectivo</span>
-                    )}
+                        {tieneOfertaUsd && (
+                            <span className="badge-efectivo-imagen">
+                                <span className="badge-efectivo-imagen__icon" aria-hidden="true">💵</span>
+                                Efectivo
+                            </span>
+                        )}
+                    </div>
                 </div>
 
                 <div className="details-item_product">
-                    <h4 className='title-product'>{product.nombre_producto}</h4>
+                    <h4 className="title-product">{product.nombre_producto}</h4>
 
-                    {tieneOferta ? (
-                        <div className="precios-container">
-                            {tieneOfertaBs && !tieneOfertaUsd && (
-                                <>
-                                    <h5 className='price-product original'>
-                                        USD <span>${precioNormal.toFixed(2)}</span>
-                                    </h5>
-                                    <h5 className='price-product'>
-                                        USD <span className='oferta'>${mejorPrecio.toFixed(2)}</span>
-                                    </h5>
-                                </>
-                            )}
-
-                            {tieneOfertaUsd && !tieneOfertaBs && (
-                                <>
-                                    <h5 className='price-product'>
-                                        USD <span>${precioNormal.toFixed(2)}</span>
-                                    </h5>
-                                    <h5 className='price-product desde'>
-                                        Desde USD <span className='oferta'>${mejorPrecio.toFixed(2)}</span>
-                                    </h5>
-                                </>
-                            )}
-
-                            {tieneOfertaBs && tieneOfertaUsd && (
-                                <>
-                                    <h5 className='price-product original'>
-                                        USD <span>${precioNormal.toFixed(2)}</span>
-                                    </h5>
-                                    <h5 className='price-product desde'>
-                                        Desde USD <span className='oferta'>${mejorPrecio.toFixed(2)}</span>
-                                    </h5>
-                                </>
-                            )}
-                        </div>
-                    ) : (
-                        <h5 className='price-product'>
-                            Precio: USD <span>${precioNormal.toFixed(2)}</span>
-                        </h5>
-                    )}
+                    {renderPrecios()}
                 </div>
+
+                <span className="product-card__cta" aria-hidden="true">
+                    Ver producto
+                    <span className="product-card__cta-arrow">→</span>
+                </span>
             </Link>
-        </div>
+        </article>
     );
 };
 

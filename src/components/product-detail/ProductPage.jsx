@@ -202,6 +202,8 @@ const ProductPage = ({ setNumCartItems }) => {
                                         src={getImageUrl(product.image_producto)}
                                         alt="Principal"
                                         className="miniatura-img"
+                                        loading="lazy"
+                                        decoding="async"
                                         onError={(e) => { e.target.src = DEFAULT_IMAGE; }}
                                     />
                                 </div>
@@ -222,6 +224,8 @@ const ProductPage = ({ setNumCartItems }) => {
                                         src={v.imagen ? getImageUrl(v.imagen) : DEFAULT_IMAGE}
                                         alt={v.nombre_variante}
                                         className="miniatura-img"
+                                        loading="lazy"
+                                        decoding="async"
                                         onError={(e) => { e.target.src = DEFAULT_IMAGE; }}
                                     />
                                 </div>

@@ -2,99 +2,234 @@
    PAGINATION - CONTROLES DE PAGINACIÓN
    ============================================ */
 
-.paginator-all_product {
-
-    padding-bottom: var(--space-6);
-}
-
-.pagination-wrapper {
-    width: 100%;
-    height: 100%;
-}
-
-.pagination-wrapper .pagination-info,
-.pagination-wrapper .pagination-page-size {
-    font-weight: var(--font-weight-bold);
-    font-size: var(--text-lg);
-    color: var(--fontcolor);
-}
-
-.pagination-page-size select {
-    font-size: var(--text-base);
-    margin-left: var(--space-4);
-    background: var(--bgItem);
-    color: var(--fontcolor);
-    border: 1px solid var(--fontcolor);
-    border-radius: var(--radius-sm);
-    padding: var(--space-1) var(--space-2);
-    cursor: pointer;
-}
-
-.pagination-wrapper .pagination-controls {
+.pagination {
     display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: var(--space-3) 0;
-    gap: var(--space-2);
+    flex-direction: column;
+    gap: var(--space-3);
+    width: 100%;
+}
+
+.pagination__meta {
+    display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid color-mix(in srgb, #ffffff 7%, transparent);
 }
 
-.pagination-controls button {
-    transition: all var(--transition-base);
-    background: var(--bgItem);
+.pagination__info {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: color-mix(in srgb, var(--fontcolor) 55%, transparent);
+}
+
+.pagination__info strong {
+    font-weight: var(--font-weight-semibold);
     color: var(--fontcolor);
-    border: 1px solid transparent;
-    padding: var(--space-2) var(--space-3);
+}
+
+/* ===== Selector de cantidad por página ===== */
+.pagination__size {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: color-mix(in srgb, var(--fontcolor) 50%, transparent);
+    white-space: nowrap;
+}
+
+.pagination__size select {
+    padding: 6px 30px 6px 12px;
+    border: 1px solid color-mix(in srgb, #ffffff 12%, transparent);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--bgItem) 18%, var(--bgprimary));
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23dedede' d='M1.4.6 6 5.2 10.6.6 12 2 6 8 0 2z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    color: var(--fontcolor);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+    transition:
+        border-color var(--transition-base),
+        box-shadow var(--transition-base),
+        background-color var(--transition-base);
+}
+
+.pagination__size select:hover {
+    border-color: color-mix(in srgb, #ffffff 24%, transparent);
+}
+
+.pagination__size select:focus {
+    border-color: color-mix(in srgb, var(--stepbg) 70%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--stepbg) 16%, transparent);
+}
+
+.pagination__size select option {
+    background-color: var(--bgprimary);
+    color: var(--fontcolor);
+}
+
+/* ===== Controles ===== */
+.pagination__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-1) 0;
+}
+
+.pagination__pages {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.pagination__page,
+.pagination__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
     min-width: 2.5rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, #ffffff 10%, transparent);
+    border-radius: var(--radius-md);
+    background-color: color-mix(in srgb, var(--bgItem) 14%, transparent);
+    color: color-mix(in srgb, var(--fontcolor) 78%, transparent);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background-color var(--transition-base),
+        border-color var(--transition-base),
+        color var(--transition-base),
+        transform var(--transition-base);
 }
 
-.pagination-controls button:hover {
-    transform: scale(1.1);
-    background-color: var(--bglphome);
-    border: 1px solid var(--bordercategoryd);
+.pagination__page:hover,
+.pagination__arrow:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--textRed) 22%, transparent);
+    border-color: color-mix(in srgb, var(--textRed) 48%, transparent);
+    color: #ffffff;
+    transform: translateY(-1px);
 }
 
-.pagination-controls button:disabled {
-    opacity: 0.4;
+.pagination__page:focus-visible,
+.pagination__arrow:focus-visible {
+    outline: 2px solid var(--stepbg);
+    outline-offset: 2px;
+}
+
+.pagination__page.is-active {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--textRed) 88%, #000000),
+        var(--textRed)
+    );
+    border-color: color-mix(in srgb, var(--stepbg) 55%, transparent);
+    color: #ffffff;
+    box-shadow: 0 10px 20px -14px rgba(146, 37, 37, 0.95);
+    cursor: default;
+}
+
+.pagination__page.is-active:hover {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--textRed) 96%, #000000),
+        color-mix(in srgb, var(--textRed) 82%, #ffffff)
+    );
+    transform: none;
+}
+
+.pagination__arrow {
+    font-size: var(--text-xl);
+    color: var(--fontcolor);
+}
+
+.pagination__arrow:disabled {
+    opacity: 0.35;
     cursor: not-allowed;
     transform: none;
 }
 
-.pagination-controls button.active {
-    background: var(--stepbg);
-    color: white;
-    border-color: var(--stepbg);
+.pagination__dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    height: 2.5rem;
+    color: color-mix(in srgb, var(--fontcolor) 40%, transparent);
+    font-size: var(--text-base);
+    line-height: 1;
+    user-select: none;
 }
 
 /* ============================================
    RESPONSIVE - MÓVIL
    ============================================ */
 @media screen and (max-width: 40rem) {
-    .pagination-wrapper .pagination-controls {
-        justify-content: center;
-        gap: var(--space-1);
+    .pagination {
+        gap: var(--space-2);
     }
 
-    .pagination-page {
-        font-size: var(--text-sm);
-        max-width: 30%;
-    }
-
-    .pagination-pages {
-        display: flex;
-        justify-content: space-between;
+    .pagination__meta {
+        flex-direction: column;
         align-items: center;
         gap: var(--space-1);
+        padding-bottom: var(--space-2);
     }
 
-    .pagination-btn {
-        font-size: var(--text-sm);
-        padding: var(--space-1) var(--space-2);
+    .pagination__info {
+        font-size: var(--text-xs);
+        text-align: center;
+    }
+
+    .pagination__size-label {
+        display: none;
+    }
+
+    .pagination__size select {
+        padding: 5px 28px 5px 10px;
+        font-size: var(--text-xs);
+    }
+
+    .pagination__controls {
+        gap: 3px;
+        padding: 0;
+    }
+
+    .pagination__pages {
+        gap: 3px;
+    }
+
+    .pagination__page,
+    .pagination__arrow {
+        width: 2rem;
+        height: 2rem;
         min-width: 2rem;
+        border-radius: var(--radius-sm);
+        font-size: var(--text-xs);
     }
 
-    .pagination-wrapper .pagination-info,
-    .pagination-wrapper .pagination-page-size {
+    .pagination__arrow {
+        font-size: var(--text-lg);
+    }
+
+    .pagination__dots {
+        min-width: 1rem;
+        height: 2rem;
         font-size: var(--text-sm);
     }
 }
@@ -103,8 +238,29 @@
    RESPONSIVE - TABLET
    ============================================ */
 @media screen and (min-width: 40.01rem) and (max-width: 64rem) {
-    .pagination-controls button {
-        padding: var(--space-2) var(--space-3);
-        font-size: var(--text-sm);
+    .pagination__info {
+        font-size: var(--text-xs);
+    }
+
+    .pagination__page,
+    .pagination__arrow {
+        width: 2.25rem;
+        height: 2.25rem;
+        min-width: 2.25rem;
+    }
+}
+
+/* ============================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .pagination__page,
+    .pagination__arrow {
+        transition: none;
+    }
+
+    .pagination__page:hover,
+    .pagination__arrow:hover:not(:disabled) {
+        transform: none;
     }
 }

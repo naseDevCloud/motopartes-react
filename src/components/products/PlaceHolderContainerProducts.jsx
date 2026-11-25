@@ -7,14 +7,15 @@ const PlaceHolderContainerProducts = () => {
 
   return (
     <>
-      <div className="container-filter_product placeholder">
+      <div className="container-filter_product placeholder" aria-hidden="true">
         
       </div>
-      <div className="container-all_product">
+      <div className="base-container_product">
+        <div className="container-all_product">
 
-          
-        {placeNumbers.map(num => <PlaceHolderItem key={num}/>)}
+          {placeNumbers.map(num => <PlaceHolderItem key={num}/>)}
 
+        </div>
       </div>
     </>
   )

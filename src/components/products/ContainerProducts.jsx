@@ -219,6 +219,12 @@ const ContainerProducts = () => {
     setCurrentPage(1);
   };
 
+  // ✅ Aplica el borrador del drawer móvil y vuelve a la primera página
+  const handleApplyFilters = (filters) => {
+    setActiveFilters({ ...filters });
+    setCurrentPage(1);
+  };
+
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {
       setCurrentPage(newPage);
@@ -292,6 +298,7 @@ const ContainerProducts = () => {
         resetFilters={resetFilters}
         totalItems={totalItems}
         getModelosDisponibles={getModelosDisponibles}
+        onApplyFilters={handleApplyFilters}
       />
 
       <div className='base-container_product'>
