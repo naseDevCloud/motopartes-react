@@ -422,14 +422,21 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    background: rgba(231, 76, 60, 0.18);
-    border: 1px solid rgba(231, 76, 60, 0.45);
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: color-mix(in srgb, #e74c3c 26%, transparent);
+    border: 1px solid color-mix(in srgb, #e74c3c 65%, transparent);
     border-radius: var(--radius-md);
-    color: #ff9b91;
+    color: #ffb3ab;
     cursor: pointer;
     transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.cm-btn-eliminar svg {
+    display: block;
+    width: 1rem;
+    height: 1rem;
 }
 
 .cm-btn-eliminar:hover:not(:disabled) {
@@ -438,7 +445,7 @@
 }
 
 .cm-btn-eliminar:disabled {
-    opacity: 0.35;
+    opacity: 0.55;
     cursor: not-allowed;
 }
 

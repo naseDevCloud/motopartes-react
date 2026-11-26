@@ -540,7 +540,7 @@ const CotizacionManualForm = () => {
                                                     }
                                                     aria-label="Eliminar producto"
                                                 >
-                                                    <FaTrash aria-hidden="true" />
+                                                    <FaTrash size={15} aria-hidden="true" />
                                                 </button>
                                             </td>
                                         </tr>
