@@ -431,6 +431,22 @@ export const adminApi = {
         return result;
     },
 
+    /**
+     * Buscar clientes registrados para autocompletar la cotización manual.
+     * Devuelve una lista ligera: { id, nombre_completo, cedula, telefono, ... }.
+     */
+    async buscarClientes(search) {
+        const params = new URLSearchParams({ search: search.trim() });
+        const response = await authFetch(`${BASE_URL}/admin/clientes/?${params.toString()}`);
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || result.detail || 'Error al buscar clientes');
+        }
+
+        return result.clientes || [];
+    },
+
     async getListaProductosAdmin() {
         const response = await authFetch(`${BASE_URL}/admin/lista-productos/`, {
             method: 'GET'
