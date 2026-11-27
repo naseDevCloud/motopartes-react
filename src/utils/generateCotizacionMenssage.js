@@ -45,9 +45,18 @@ const generarMensajeCotizacion = (cot) => {
     mensaje += `━━━━━━━━━━━━━━━━\n\n`;
 
     // Totales
-    if (Number(cot.monto_descuento_cumpleanos) > 0) {
-        mensaje += `🎂 *Descuento cumpleaños:* -$${cot.monto_descuento_cumpleanos} (${cot.porcentaje_descuento_cumpleanos}%)\n`;
+    // Los montos llegan del backend como string decimal ('8.00'), así que se
+    // convierten a número para mostrarlos siempre con 2 decimales.
+    const descuentoCumpleanos = Number(cot.monto_descuento_cumpleanos || 0);
+    const porcentajeCumpleanos = Number(cot.porcentaje_descuento_cumpleanos || 0);
+
+    if (descuentoCumpleanos > 0) {
+        // Subtotal antes del descuento: deja ver la cascada (base -> cumpleaños).
+        const subtotalBruto = Number(cot.total_pagar || 0) + descuentoCumpleanos;
+        mensaje += `🧾 *Subtotal:* $${subtotalBruto.toFixed(2)}\n`;
+        mensaje += `🎂 *Descuento de Cumpleaños (-${porcentajeCumpleanos.toFixed(2)}%):* -$${descuentoCumpleanos.toFixed(2)}\n`;
     }
+
     mensaje += `💰 *TOTAL $: $${cot.total_pagar}*\n`;
     if (cot.total_pagar_bs && cot.total_pagar_bs !== '0') {
         mensaje += `💰 *TOTAL Bs: ${cot.total_pagar_bs}*\n`;

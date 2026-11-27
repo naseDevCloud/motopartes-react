@@ -31,6 +31,16 @@ const getFriendlyError = (error) => {
         || 'No pudimos procesar tu cotización. Inténtalo de nuevo.';
 };
 
+// La fecha de disponibilidad llega como 'YYYY-MM-DD'. Se formatea a mano para
+// no depender de `new Date(...)`, que interpreta el ISO como UTC y en
+// America/Caracas mostraría el día anterior.
+const formatearFechaISO = (iso) => {
+    if (!iso) return '';
+    const [anio, mes, dia] = String(iso).split('-');
+    if (!anio || !mes || !dia) return iso;
+    return `${dia}/${mes}/${anio}`;
+};
+
 const Resumen = ({ setNumCartItems }) => {
     useStepValidation(3);
 
@@ -48,8 +58,18 @@ const Resumen = ({ setNumCartItems }) => {
 
     // El backend vuelve a calcular este descuento y es la fuente de verdad.
     // El frontend solo lo muestra como vista previa.
+    //
+    // `descuento_cumpleanos_disponible` llega en /auth/me/ y es false cuando el
+    // cliente ya consumió el beneficio en los últimos 365 días. Se compara con
+    // `!== false` para no ocultar la vista previa mientras la sesión aún no se
+    // ha sincronizado (ahí el campo todavía no existe en el objeto local).
     const porcentajeDescuento = Number(user?.porcentaje_descuento_cumpleanos) || 0;
-    const aplicaDescuento = Boolean(user?.es_cumpleanos_hoy) && porcentajeDescuento > 0;
+    const descuentoDisponible = user?.descuento_cumpleanos_disponible !== false;
+    const aplicaDescuento = Boolean(user?.es_cumpleanos_hoy)
+        && porcentajeDescuento > 0
+        && descuentoDisponible;
+    const yaUsoDescuento = Boolean(user?.es_cumpleanos_hoy) && !descuentoDisponible;
+    const fechaDisponible = formatearFechaISO(user?.descuento_cumpleanos_disponible_el);
     const descuentoUSD = aplicaDescuento
         ? (cartData.totalUSD * porcentajeDescuento) / 100
         : 0;
@@ -119,6 +139,19 @@ const Resumen = ({ setNumCartItems }) => {
                             {' '}Descuento por cumpleaños aplicado:
                             {' '}-${Number(respuesta.descuento_cumpleanos.monto_usd || 0).toFixed(2)} USD
                             {' '}({Number(respuesta.descuento_cumpleanos.porcentaje || 0).toFixed(2)}%).
+                        </p>
+                    )}
+
+                    {!respuesta.descuento_cumpleanos?.aplicado
+                        && respuesta.descuento_cumpleanos?.motivo === 'ya_usado_este_ano' && (
+                        <p className="success-discount-note">
+                            <FaBirthdayCake aria-hidden="true" />
+                            {' '}Ya habías usado tu descuento de cumpleaños en los últimos
+                            365 días, así que esta cotización se generó al precio normal.
+                            {respuesta.descuento_cumpleanos?.disponible_el && (
+                                <> Podrás volver a usarlo el
+                                    {' '}{formatearFechaISO(respuesta.descuento_cumpleanos.disponible_el)}.</>
+                            )}
                         </p>
                     )}
                     
@@ -205,7 +238,7 @@ const Resumen = ({ setNumCartItems }) => {
                                         <span className='total-span'>${cartData.totalUSD.toFixed(2)}</span>
                                     </div>
                                     <div className='flex-price descuento-cumpleanos'>
-                                        <p>Descuento cumpleaños ({porcentajeDescuento.toFixed(2)}%)</p>
+                                        <p>Descuento de Cumpleaños (-{porcentajeDescuento.toFixed(2)}%)</p>
                                         <span className='total-span descuento'>-${descuentoUSD.toFixed(2)}</span>
                                     </div>
                                 </>
@@ -239,6 +272,20 @@ const Resumen = ({ setNumCartItems }) => {
                                 <strong>¡Feliz cumpleaños!</strong> Aplicamos un
                                 <strong> {porcentajeDescuento.toFixed(2)}% de descuento</strong>
                                 {' '}a tu cotización de hoy.
+                            </p>
+                        </div>
+                    )}
+
+                    {yaUsoDescuento && (
+                        <div className="aviso-cumpleanos">
+                            <FaBirthdayCake className="icon-cumpleanos" aria-hidden="true" />
+                            <p>
+                                <strong>¡Feliz cumpleaños!</strong> Ya usaste tu descuento de
+                                cumpleaños en los últimos 365 días, así que esta vez no se
+                                aplica.
+                                {fechaDisponible && (
+                                    <> Podrás volver a usarlo el <strong>{fechaDisponible}</strong>.</>
+                                )}
                             </p>
                         </div>
                     )}
