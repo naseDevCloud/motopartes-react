@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { toast } from 'react-toastify';
 import {
     FaUser,
     FaEnvelope,
@@ -12,8 +13,10 @@ import {
     FaUserPlus,
     FaExclamationTriangle,
     FaBirthdayCake,
+    FaShieldAlt,
 } from 'react-icons/fa';
 import { useAuth } from '../../contexts/AuthContext';
+import { authService } from '../../services/authServices.js';
 import '../../styles/admin/login.css';
 import '../../styles/auth/auth.css';
 
@@ -27,6 +30,10 @@ const initialForm = {
     fecha_nacimiento: '',
     password: '',
     password2: '',
+    pregunta_seguridad_1: '',
+    respuesta_seguridad_1: '',
+    pregunta_seguridad_2: '',
+    respuesta_seguridad_2: '',
 };
 
 const hoyISO = (() => {
@@ -48,6 +55,10 @@ const RegisterPage = () => {
     const [error, setError] = useState('');
     const [fieldErrors, setFieldErrors] = useState({});
 
+    const [preguntasSeguridad, setPreguntasSeguridad] = useState([]);
+    const [loadingPreguntas, setLoadingPreguntas] = useState(true);
+    const [preguntasError, setPreguntasError] = useState('');
+
     // Si ya hay sesión de cliente, no tiene sentido mostrar el registro
     useEffect(() => {
         if (isAuthenticated) {
@@ -55,9 +66,41 @@ const RegisterPage = () => {
         }
     }, [isAuthenticated, navigate, redirectTo]);
 
+    // Catálogo de preguntas: la fuente de verdad vive en el backend.
+    useEffect(() => {
+        let activo = true;
+
+        authService.getSecurityQuestions()
+            .then((preguntas) => {
+                if (activo) setPreguntasSeguridad(preguntas);
+            })
+            .catch((err) => {
+                if (!activo) return;
+                setPreguntasError(err.message);
+                toast.error(err.message);
+            })
+            .finally(() => {
+                if (activo) setLoadingPreguntas(false);
+            });
+
+        return () => {
+            activo = false;
+        };
+    }, []);
+
     const handleChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setFormData(prev => {
+            const next = { ...prev, [name]: value };
+            // Si cambia la pregunta 1 y coincide con la 2, se limpia la 2.
+            if (
+                name === 'pregunta_seguridad_1' &&
+                next.pregunta_seguridad_2 === value
+            ) {
+                next.pregunta_seguridad_2 = '';
+            }
+            return next;
+        });
         setError('');
         setFieldErrors(prev => ({ ...prev, [name]: undefined }));
     };
@@ -85,6 +128,21 @@ const RegisterPage = () => {
             setError('Las contraseñas no coinciden');
             return;
         }
+        if (!formData.pregunta_seguridad_1 || !formData.pregunta_seguridad_2) {
+            setError('Elige tus dos preguntas de seguridad');
+            return;
+        }
+        if (formData.pregunta_seguridad_1 === formData.pregunta_seguridad_2) {
+            setError('Las dos preguntas de seguridad deben ser distintas');
+            return;
+        }
+        if (
+            formData.respuesta_seguridad_1.trim().length < 2 ||
+            formData.respuesta_seguridad_2.trim().length < 2
+        ) {
+            setError('Cada respuesta de seguridad debe tener al menos 2 caracteres');
+            return;
+        }
 
         setLoading(true);
         setError('');
@@ -100,16 +158,22 @@ const RegisterPage = () => {
                 telefono: formData.telefono.trim(),
                 fecha_nacimiento: formData.fecha_nacimiento || null,
                 password: formData.password,
+                pregunta_seguridad_1: formData.pregunta_seguridad_1,
+                respuesta_seguridad_1: formData.respuesta_seguridad_1.trim(),
+                pregunta_seguridad_2: formData.pregunta_seguridad_2,
+                respuesta_seguridad_2: formData.respuesta_seguridad_2.trim(),
             });
 
+            toast.success('Cuenta creada exitosamente. ¡Bienvenido!');
             navigate(redirectTo, { replace: true });
         } catch (err) {
             setFieldErrors(err.fieldErrors || {});
-            setError(
+            const mensaje =
                 err.fieldErrors?.non_field_errors ||
                 err.message ||
-                'No se pudo crear la cuenta'
-            );
+                'No se pudo crear la cuenta';
+            setError(mensaje);
+            toast.error(mensaje);
         } finally {
             setLoading(false);
         }
@@ -283,6 +347,137 @@ const RegisterPage = () => {
                             )}
                         </div>
 
+                        <div className="form-group auth-full">
+                            <span className="auth-section-title">
+                                <FaShieldAlt className="input-icon" />
+                                Preguntas de seguridad
+                            </span>
+                            <small className="auth-help">
+                                Las usarás para recuperar tu cuenta si olvidas la contraseña.
+                                Elige dos preguntas distintas.
+                            </small>
+                            {preguntasError && (
+                                <small className="auth-field-error">{preguntasError}</small>
+                            )}
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="pregunta_seguridad_1">
+                                <FaShieldAlt className="input-icon" />
+                                Pregunta 1
+                            </label>
+                            <select
+                                id="pregunta_seguridad_1"
+                                name="pregunta_seguridad_1"
+                                value={formData.pregunta_seguridad_1}
+                                onChange={handleChange}
+                                disabled={loading || loadingPreguntas}
+                                required
+                            >
+                                <option value="">
+                                    {loadingPreguntas
+                                        ? 'Cargando preguntas...'
+                                        : 'Selecciona una pregunta'}
+                                </option>
+                                {preguntasSeguridad.map((pregunta) => (
+                                    <option key={pregunta.value} value={pregunta.value}>
+                                        {pregunta.label}
+                                    </option>
+                                ))}
+                            </select>
+                            {fieldErrors.pregunta_seguridad_1 && (
+                                <small className="auth-field-error">
+                                    {fieldErrors.pregunta_seguridad_1}
+                                </small>
+                            )}
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="respuesta_seguridad_1">
+                                <FaLock className="input-icon" />
+                                Respuesta 1
+                            </label>
+                            <input
+                                type="text"
+                                id="respuesta_seguridad_1"
+                                name="respuesta_seguridad_1"
+                                value={formData.respuesta_seguridad_1}
+                                onChange={handleChange}
+                                placeholder="Tu respuesta"
+                                autoComplete="off"
+                                disabled={loading}
+                                required
+                            />
+                            {fieldErrors.respuesta_seguridad_1 && (
+                                <small className="auth-field-error">
+                                    {fieldErrors.respuesta_seguridad_1}
+                                </small>
+                            )}
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="pregunta_seguridad_2">
+                                <FaShieldAlt className="input-icon" />
+                                Pregunta 2
+                            </label>
+                            <select
+                                id="pregunta_seguridad_2"
+                                name="pregunta_seguridad_2"
+                                value={formData.pregunta_seguridad_2}
+                                onChange={handleChange}
+                                disabled={loading || loadingPreguntas}
+                                required
+                            >
+                                <option value="">
+                                    {loadingPreguntas
+                                        ? 'Cargando preguntas...'
+                                        : 'Selecciona una pregunta'}
+                                </option>
+                                {preguntasSeguridad
+                                    .filter(
+                                        (pregunta) =>
+                                            pregunta.value !==
+                                            formData.pregunta_seguridad_1
+                                    )
+                                    .map((pregunta) => (
+                                        <option
+                                            key={pregunta.value}
+                                            value={pregunta.value}
+                                        >
+                                            {pregunta.label}
+                                        </option>
+                                    ))}
+                            </select>
+                            {fieldErrors.pregunta_seguridad_2 && (
+                                <small className="auth-field-error">
+                                    {fieldErrors.pregunta_seguridad_2}
+                                </small>
+                            )}
+                        </div>
+
+                        <div className="form-group">
+                            <label htmlFor="respuesta_seguridad_2">
+                                <FaLock className="input-icon" />
+                                Respuesta 2
+                            </label>
+                            <input
+                                type="text"
+                                id="respuesta_seguridad_2"
+                                name="respuesta_seguridad_2"
+                                value={formData.respuesta_seguridad_2}
+                                onChange={handleChange}
+                                placeholder="Tu respuesta"
+                                autoComplete="off"
+                                disabled={loading}
+                                required
+                            />
+                            {fieldErrors.respuesta_seguridad_2 && (
+                                <small className="auth-field-error">
+                                    {fieldErrors.respuesta_seguridad_2}
+                                </small>
+                            )}
+                        </div>
+
                         <div className="form-group">
                             <label htmlFor="password">
                                 <FaLock className="input-icon" />
@@ -330,7 +525,11 @@ const RegisterPage = () => {
                     <button
                         type="submit"
                         className="btn-login"
-                        disabled={loading}
+                        disabled={
+                            loading ||
+                            loadingPreguntas ||
+                            preguntasSeguridad.length === 0
+                        }
                     >
                         <FaUserPlus />
                         {loading ? 'Creando cuenta...' : 'Crear cuenta'}

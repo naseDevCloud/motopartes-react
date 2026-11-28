@@ -17,6 +17,7 @@ import PrivateRoute from './components/admin/private-route/PrivateRoute';
 import ClientRoute from './components/auth/ClientRoute';
 import LoginPage from './pages/admin/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
+import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
 import ProfilePage from './pages/auth/ProfilePage';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import StoreScheduleManager from './components/admin/StoreScheduleManager';
@@ -68,6 +69,7 @@ function App() {
                 {/* Autenticación de clientes */}
                 <Route path="/login" element={<LoginPage mode="client" />} />
                 <Route path="/registro" element={<RegisterPage />} />
+                <Route path="/recuperar-password" element={<ForgotPasswordPage />} />
                 <Route path="/mi-cuenta" element={
                   <ClientRoute>
                     <ProfilePage />

@@ -3,7 +3,6 @@ import { BASE_URL } from './api';
 import { 
     setAccessToken,
     getAccessToken,
-    setRefreshToken,
     getRefreshToken,
     setTokens,
     setUserData,
@@ -22,6 +21,41 @@ const authApi = axios.create({
         'Content-Type': 'application/json',
     },
 });
+
+/**
+ * Convierte un error de Axios en un Error con fieldErrors/code reutilizables.
+ */
+const construirErrorAuth = (error, mensajePorDefecto) => {
+    if (error.response?.status === 429) {
+        const err = new Error(
+            'Demasiados intentos. Espera unos minutos antes de volver a probar.'
+        );
+        err.code = 'rate_limit';
+        return err;
+    }
+
+    const data = error.response?.data;
+
+    if (data && typeof data === 'object') {
+        const fieldErrors = {};
+        Object.entries(data).forEach(([key, value]) => {
+            fieldErrors[key] = Array.isArray(value) ? value[0] : String(value);
+        });
+
+        const mensaje =
+            fieldErrors.error ||
+            fieldErrors.detail ||
+            fieldErrors.non_field_errors ||
+            mensajePorDefecto;
+
+        const err = new Error(mensaje);
+        err.fieldErrors = fieldErrors;
+        err.code = data.code;
+        return err;
+    }
+
+    return new Error(mensajePorDefecto);
+};
 
 /**
  * Servicio de autenticación
@@ -93,6 +127,67 @@ export const authService = {
             }
 
             throw new Error('No se pudo crear la cuenta. Inténtalo de nuevo.');
+        }
+    },
+
+    /**
+     * Catálogo de preguntas de seguridad para el registro.
+     * @returns {Promise<Array<{value: string, label: string}>>}
+     */
+    async getSecurityQuestions() {
+        try {
+            const response = await authApi.get('/preguntas-seguridad/');
+            return response.data.preguntas || [];
+        } catch (error) {
+            throw construirErrorAuth(
+                error,
+                'No se pudieron cargar las preguntas de seguridad'
+            );
+        }
+    },
+
+    /**
+     * Recuperación, paso 1: identifica la cuenta y devuelve sus 2 preguntas.
+     * @param {string} identificador usuario, correo o teléfono
+     * @returns {Promise<Array<{campo: string, clave: string, texto: string}>>}
+     */
+    async solicitarPreguntasRecuperacion(identificador) {
+        try {
+            const response = await authApi.post('/recuperar/preguntas/', {
+                identificador,
+            });
+            return response.data.preguntas || [];
+        } catch (error) {
+            throw construirErrorAuth(
+                error,
+                'No encontramos una cuenta con esos datos'
+            );
+        }
+    },
+
+    /**
+     * Recuperación, paso 2: valida respuestas y cambia la contraseña.
+     * @returns {Promise<{message: string}>}
+     */
+    async verificarRespuestasRecuperacion({
+        identificador,
+        respuesta_seguridad_1,
+        respuesta_seguridad_2,
+        password,
+    }) {
+        try {
+            const response = await authApi.post('/recuperar/verificar/', {
+                identificador,
+                respuesta_seguridad_1,
+                respuesta_seguridad_2,
+                password,
+            });
+            return response.data;
+        } catch (error) {
+            throw construirErrorAuth(
+                error,
+                'No se pudo recuperar la cuenta. Inténtalo de nuevo.'
+            );
         }
     },
 
@@ -205,7 +300,7 @@ export const authService = {
                 headers: { Authorization: `Bearer ${token}` }
             });
             return response.data;
-        } catch (error) {
+        } catch {
             throw new Error('Error al obtener perfil');
         }
     },

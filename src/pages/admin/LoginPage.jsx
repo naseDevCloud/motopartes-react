@@ -163,6 +163,9 @@ const LoginPage = ({ mode = 'client' }) => {
                     </div>
                 ) : (
                     <div className="auth-links">
+                        <Link className="auth-link" to="/recuperar-password">
+                            ¿Olvidaste tu contraseña?
+                        </Link>
                         <Link
                             className="auth-link strong"
                             to={`/registro?redirect=${encodeURIComponent(redirectTo)}`}
