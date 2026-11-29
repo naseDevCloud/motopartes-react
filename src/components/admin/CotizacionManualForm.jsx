@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';  
 import {
     FaCheckCircle,
     FaCopy,
@@ -42,7 +42,7 @@ const formInicial = {
 
 /**
  * Formulario completo de creación manual de cotizaciones.
- *
+ 
  * Secciones: Datos del Cliente (buscador registrado + datos manuales),
  * Productos (tabla con variante) y Resumen (totales + acciones).
  */
