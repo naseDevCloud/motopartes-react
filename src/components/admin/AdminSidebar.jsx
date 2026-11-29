@@ -7,7 +7,7 @@ import {
     FaChevronLeft, FaChevronRight, FaBars, FaTimes,FaClock 
 } from 'react-icons/fa';
 
-import { authService} from '../../services/authServices.js';
+import { useAuth } from '../../contexts/AuthContext';
 
 const ICON_MAP = {
     FaChartBar: FaChartBar,
@@ -35,6 +35,7 @@ const AdminSidebar = ({
 }) => {
     const navigate = useNavigate();
     const location = useLocation();
+    const { logout } = useAuth();
 
     // Determinar qué item está activo basado en la ruta actual
     const getActiveItem = () => {
@@ -66,10 +67,14 @@ const AdminSidebar = ({
     };
 
     const handleLogout = async () => {
-    if (confirm('¿Estás seguro de cerrar sesión?')) {
-        await authService.logout();
+        if (!confirm('¿Estás seguro de cerrar sesión?')) return;
+
+        // Se usa el logout del AuthContext (no authService directamente):
+        // así se limpian `user` y `token` en el estado global y el NavBar
+        // vuelve a mostrar "Ingresar / Regístrate" al instante.
+        await logout();
         navigate('/admin/login', { replace: true });
-    }};
+    };
 
     return (
         <>

@@ -146,6 +146,30 @@
     box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--textRed) 85%, transparent);
 }
 
+/* Botón destacado para administradores: sustituye a "Mi Cuenta" + logout */
+.btn-account-admin {
+    background: linear-gradient(
+        135deg,
+        var(--textRed) 0%,
+        color-mix(in srgb, var(--textRed) 72%, #000) 100%
+    );
+    border-color: var(--textRed);
+    color: #fff;
+    box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--textRed) 85%, transparent);
+}
+
+.btn-account-admin:hover {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--textRed) 85%, #fff) 0%,
+        var(--textRed) 100%
+    );
+    border-color: color-mix(in srgb, var(--textRed) 85%, #fff);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--textRed) 85%, transparent);
+}
+
 .btn-logout-nav {
     display: inline-flex;
     align-items: center;

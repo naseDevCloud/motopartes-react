@@ -1,6 +1,6 @@
 import './App.css';
 import { useState, useEffect } from 'react';
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import ScrollToTop from './components/ui/ScrollToTop';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './components/home/HomePage';
@@ -13,7 +13,7 @@ import Checkout from './components/checkout/Checkout';
 import { CheckoutProvider } from './contexts/CheckoutContext';
 import { AuthProvider } from './contexts/AuthContext';
 import Resumen from './components/checkout/Resumen';
-import PrivateRoute from './components/admin/private-route/PrivateRoute';
+import AdminRoute from './components/admin/private-route/AdminRoute';
 import ClientRoute from './components/auth/ClientRoute';
 import LoginPage from './pages/admin/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
@@ -98,32 +98,33 @@ function App() {
               <Route path='como-cotizar/' element={<HowToUse/>}/>
               <Route path="/preguntas-frecuentes" element={<FAQ />} />
               {/* Rutas protegidas del admin */}
+              <Route path="/admin" element={<Navigate to="/admin/panel-admin-main/" replace />} />
               <Route path="/admin/panel-admin-main" element={
-                  <PrivateRoute>
+                  <AdminRoute>
                       <AdminDashboard />
-                  </PrivateRoute>
+                  </AdminRoute>
               } />
               <Route path="/admin/cotizaciones" element={
-                  <PrivateRoute>
+                  <AdminRoute>
                       <CotizacionesPage />
-                  </PrivateRoute>
+                  </AdminRoute>
               } />
 
               <Route path="/admin/horarios" element={
-                <PrivateRoute>
+                <AdminRoute>
                     <StoreScheduleManager />
-                </PrivateRoute>
+                </AdminRoute>
               } />
 
               <Route path="/admin/productos" element={
-                  <PrivateRoute>
+                  <AdminRoute>
                       <ProductosPage />
-                  </PrivateRoute>
+                  </AdminRoute>
               } />
               <Route path="/admin/configuracion" element={
-                  <PrivateRoute>
+                  <AdminRoute>
                       <ConfiguracionPage />
-                  </PrivateRoute>
+                  </AdminRoute>
               } />
               <Route path='*' element={<NotFound/>}></Route>
 

@@ -1,5 +1,5 @@
 // contexts/AuthContext.jsx
-// Contexto de autenticación de CLIENTES (JWT contra /api/auth/cliente/login/)
+// Contexto de autenticación (clientes y panel admin).
 // Reutiliza utils/secureStorage.js para que el interceptor de services/api.js
 // siga inyectando el token en todas las peticiones.
 
@@ -21,6 +21,10 @@ export const useAuth = () => {
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => getUserData());
+  // Espejo reactivo del access token. Sin este estado, borrar los tokens de
+  // sessionStorage no cambia nada en React y el NavBar conserva la sesión
+  // anterior hasta que se recarga la página.
+  const [token, setToken] = useState(() => getAccessToken());
   const [initializing, setInitializing] = useState(true);
 
   /**
@@ -28,16 +32,17 @@ export const AuthProvider = ({ children }) => {
    * Si el access token expiró, intenta refrescarlo antes de pedir /auth/me/.
    */
   const syncSession = useCallback(async () => {
-    const token = getAccessToken();
+    const storedToken = getAccessToken();
+    setToken(storedToken);
 
-    if (!token) {
+    if (!storedToken) {
       setUser(null);
       setInitializing(false);
       return;
     }
 
     try {
-      if (isTokenExpired(token)) {
+      if (isTokenExpired(storedToken)) {
         await authService.refreshToken();
       }
 
@@ -46,6 +51,8 @@ export const AuthProvider = ({ children }) => {
     } catch {
       setUser(null);
     } finally {
+      // El refresh pudo renovar el token o el interceptor pudo limpiarlo.
+      setToken(getAccessToken());
       setInitializing(false);
     }
   }, []);
@@ -56,7 +63,10 @@ export const AuthProvider = ({ children }) => {
 
   // Si el interceptor de api.js detecta un 401, secureStorage dispara este evento
   useEffect(() => {
-    const handleLogoutEvent = () => setUser(null);
+    const handleLogoutEvent = () => {
+      setUser(null);
+      setToken(null);
+    };
 
     window.addEventListener('auth:logout', handleLogoutEvent);
     return () => window.removeEventListener('auth:logout', handleLogoutEvent);
@@ -64,12 +74,14 @@ export const AuthProvider = ({ children }) => {
 
   const login = useCallback(async (username, password) => {
     const { user: loggedUser } = await authService.clienteLogin(username, password);
+    setToken(getAccessToken());
     setUser(loggedUser);
     return loggedUser;
   }, []);
 
   const register = useCallback(async (payload) => {
     const { user: newUser } = await authService.register(payload);
+    setToken(getAccessToken());
     setUser(newUser);
     return newUser;
   }, []);
@@ -78,7 +90,11 @@ export const AuthProvider = ({ children }) => {
     try {
       await authService.logout();
     } finally {
+      // Limpieza inmediata del contexto: aunque la petición falle,
+      // authService.logout() ya borró las credenciales en su finally.
+      // setUser(null) limpia también isStaff/isAdmin (son derivados).
       setUser(null);
+      setToken(null);
     }
   }, []);
 
@@ -88,19 +104,25 @@ export const AuthProvider = ({ children }) => {
     return me;
   }, []);
 
-  const isAuthenticated = Boolean(user) && Boolean(getAccessToken());
+  const isAuthenticated = Boolean(user) && Boolean(token);
+
+  // El staff y los superusuarios comparten el mismo flujo administrativo.
+  // `isStaff` se conserva por compatibilidad; los componentes nuevos deben
+  // usar `isAdmin`, que cubre también cuentas superuser sin is_staff.
+  const isAdmin = Boolean(user?.is_staff || user?.is_superuser);
 
   const value = useMemo(() => ({
     user,
     initializing,
     isAuthenticated,
     isStaff: Boolean(user?.is_staff),
+    isAdmin,
     login,
     register,
     logout,
     refreshUser,
     syncSession,
-  }), [user, initializing, isAuthenticated, login, register, logout, refreshUser, syncSession]);
+  }), [user, initializing, isAuthenticated, isAdmin, login, register, logout, refreshUser, syncSession]);
 
   return (
     <AuthContext.Provider value={value}>

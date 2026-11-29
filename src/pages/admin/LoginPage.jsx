@@ -24,7 +24,7 @@ const LoginPage = ({ mode = 'client' }) => {
             ? rawRedirect
             : '/mi-cuenta';
 
-    const { login: loginCliente, isAuthenticated, isStaff } = useAuth();
+    const { login: loginCliente, isAuthenticated, isStaff, syncSession } = useAuth();
 
     const [formData, setFormData] = useState({
         username: '',
@@ -69,6 +69,11 @@ const LoginPage = ({ mode = 'client' }) => {
         try {
             if (isAdmin) {
                 await authService.login(formData.username, formData.password);
+                // authService.login escribe los tokens directamente en
+                // sessionStorage, sin pasar por AuthContext. Sin esta
+                // sincronización el Navbar seguiría viendo `user = null` y
+                // AdminRoute expulsaría al administrador recién logueado.
+                await syncSession();
                 navigate('/admin/panel-admin-main/', { replace: true });
             } else {
                 await loginCliente(formData.username, formData.password);

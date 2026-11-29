@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { useSimpleTheme } from '../../hooks/useSimpleTheme';
 import { useAuth } from '../../contexts/AuthContext';
 import { FaCartShopping, FaCloudSun } from 'react-icons/fa6';
-import { FaSearch, FaSignOutAlt, FaUser } from 'react-icons/fa';
+import { FaSearch, FaSignOutAlt, FaUser, FaUserShield } from 'react-icons/fa';
 import { IoMenu, IoClose } from "react-icons/io5";
 import { BsCloudMoon } from "react-icons/bs";
 import '../../styles/ui/navbar.css';
 
 const NavBar = ({ numCartItems }) => {
   const { isDark, toggleTheme } = useSimpleTheme();
-  const { isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
   // Estado para el menú móvil
@@ -42,6 +42,14 @@ const NavBar = ({ numCartItems }) => {
   };
 
   const handleLogout = async () => {
+    // Defensa: el staff no debe cerrar su sesión administrativa desde el
+    // navbar público. Su salida vive en el sidebar del panel.
+    if (isAdmin) {
+      setIsMenuOpen(false);
+      navigate('/admin/panel-admin-main/');
+      return;
+    }
+
     try {
       await logout();
     } finally {
@@ -50,26 +58,40 @@ const NavBar = ({ numCartItems }) => {
     }
   };
 
-  // Se renderiza en desktop (junto al carrito) y en el menú móvil
+  // Se renderiza en desktop (junto al carrito) y en el menú móvil.
+  // El staff nunca ve "Mi Cuenta" ni el logout de cliente: su única acción
+  // desde la tienda es volver al panel administrativo.
   const accountActions = (
     <div className="account-actions">
       {isAuthenticated ? (
-        <>
-          <Link to="/mi-cuenta" className="btn-account" onClick={closeMenu}>
-            <FaUser className="account-icon" aria-hidden="true" />
-            <span>Mi Cuenta</span>
-          </Link>
-
-          <button
-            type="button"
-            className="btn-logout-nav"
-            onClick={handleLogout}
-            title="Cerrar sesión"
-            aria-label="Cerrar sesión"
+        isAdmin ? (
+          <Link
+            to="/admin/panel-admin-main/"
+            className="btn-account btn-account-admin"
+            onClick={closeMenu}
+            title="Ir al panel de administración"
           >
-            <FaSignOutAlt aria-hidden="true" />
-          </button>
-        </>
+            <FaUserShield className="account-icon" aria-hidden="true" />
+            <span>Ir al Panel Admin</span>
+          </Link>
+        ) : (
+          <>
+            <Link to="/mi-cuenta" className="btn-account" onClick={closeMenu}>
+              <FaUser className="account-icon" aria-hidden="true" />
+              <span>Mi Cuenta</span>
+            </Link>
+
+            <button
+              type="button"
+              className="btn-logout-nav"
+              onClick={handleLogout}
+              title="Cerrar sesión"
+              aria-label="Cerrar sesión"
+            >
+              <FaSignOutAlt aria-hidden="true" />
+            </button>
+          </>
+        )
       ) : (
         <>
           <Link to="/login" className="btn-account" onClick={closeMenu}>

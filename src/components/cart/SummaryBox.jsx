@@ -4,7 +4,15 @@ import { useNavigate } from 'react-router-dom';
 import { useStoreSchedule } from '../../hooks/useStoreSchedule';
 import Spinner from "../ui/Spinner";
 
-const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus, onProceed }) => {
+const SummaryBox = ({
+    cartTotal,
+    bcv,
+    isOpen,
+    currentStatus,
+    onProceed,
+    checkoutBlocked = false,
+    blockedMessage = '',
+}) => {
     const totalUsd = (cartTotal).toFixed(2);
     const totalBcv = (cartTotal * bcv).toFixed(2);
     const navigate = useNavigate();
@@ -12,6 +20,9 @@ const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus, onProceed }) => {
 
     // Si el padre no pasa handler, se mantiene el comportamiento anterior
     const handleProceed = onProceed || (() => navigate('/checkout-compras'));
+
+    // El checkout se bloquea por tienda cerrada o por rol administrativo.
+    const isCheckoutDisabled = !isOpen || checkoutBlocked;
 
 
     if (loading) {
@@ -55,13 +66,29 @@ const SummaryBox = ({ cartTotal, bcv, isOpen, currentStatus, onProceed }) => {
 
                 <button 
                     type="submit" 
-                    className={`button-check ${!isOpen ? 'disabled' : ''}`}
-                    onClick={() => isOpen && handleProceed()}
-                    disabled={!isOpen}
-                    title={!isOpen ? "La tienda está cerrada en este momento" : "Proceder al checkout"}
+                    className={`button-check ${isCheckoutDisabled ? 'disabled' : ''}`}
+                    onClick={() => !isCheckoutDisabled && handleProceed()}
+                    disabled={isCheckoutDisabled}
+                    title={
+                        checkoutBlocked
+                            ? blockedMessage
+                            : !isOpen
+                                ? "La tienda está cerrada en este momento"
+                                : "Proceder al checkout"
+                    }
                 >
-                    {isOpen ? 'Chequear datos' : 'Tienda Cerrada'}
+                    {checkoutBlocked
+                        ? 'Checkout no disponible (Admin)'
+                        : isOpen
+                            ? 'Chequear datos'
+                            : 'Tienda Cerrada'}
                 </button>
+
+                {checkoutBlocked && blockedMessage && (
+                    <p className="summary-blocked-message" role="note">
+                        {blockedMessage}
+                    </p>
+                )}
             </div>
             <hr />
             <div className="info-summary">

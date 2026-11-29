@@ -12,14 +12,18 @@ import { useCheckout } from '../../contexts/CheckoutContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { useStoreSchedule } from '../../hooks/useStoreSchedule';
 import { FiShoppingBag } from "react-icons/fi";
+import { FaUserShield } from "react-icons/fa";
 import Spinner from '../ui/Spinner';
 import { useEffect, useRef, useState } from 'react';
+
+// Mensaje único para el aviso del carrito y el botón deshabilitado.
+const ADMIN_CHECKOUT_MESSAGE = 'Los administradores no pueden hacer checkout desde aquí. Usa el Panel de Administración para crear cotizaciones manuales.';
 
 const CartPage = ({ updateCartCount }) => {
     useStepValidation(1);
 
     const navigate = useNavigate();
-    const { isAuthenticated } = useAuth();
+    const { isAuthenticated, isAdmin } = useAuth();
     const { setCurrentStep } = useCheckout();
     const { cartItem, setCartItem, cartTotal, setCartTotal, loading: cartLoading, refreshCart } = useCartData();
     const { vesRate } = useVESPrice();
@@ -50,8 +54,15 @@ const CartPage = ({ updateCartCount }) => {
         }
     };
 
-    // ✅ Si no hay sesión de cliente, el checkout requiere iniciar sesión
+    // ✅ Si no hay sesión de cliente, el checkout requiere iniciar sesión.
+    // Un administrador nunca compra desde la tienda pública: su flujo es la
+    // creación manual de cotizaciones en el panel.
     const handleProceedToCheckout = () => {
+        if (isAdmin) {
+            navigate('/admin/panel-admin-main/');
+            return;
+        }
+
         if (!isAuthenticated) {
             navigate(`/login?redirect=${encodeURIComponent('/checkout-compras')}`);
             return;
@@ -125,6 +136,24 @@ const CartPage = ({ updateCartCount }) => {
             <div className="content-cart_shop">
                 <StepShop paso={1} />
                 <div className='cart-box'>
+                    {isAdmin && (
+                        <div className="cart-admin-warning" role="alert">
+                            <FaUserShield
+                                className="cart-admin-warning-icon"
+                                aria-hidden="true"
+                            />
+                            <div className="cart-admin-warning-text">
+                                <strong>Modo administrador</strong>
+                                <p>{ADMIN_CHECKOUT_MESSAGE}</p>
+                            </div>
+                            <Link
+                                to="/admin/cotizaciones"
+                                className="cart-admin-warning-link"
+                            >
+                                Crear cotización manual <span aria-hidden="true">→</span>
+                            </Link>
+                        </div>
+                    )}
                     <header className="text_cart">
                         <div className="text_cart-heading">
                             <span className="cart-eyebrow">Tu selección</span>
@@ -167,6 +196,8 @@ const CartPage = ({ updateCartCount }) => {
                     isOpen={isOpen}
                     currentStatus={currentStatus}
                     onProceed={handleProceedToCheckout}
+                    checkoutBlocked={isAdmin}
+                    blockedMessage={ADMIN_CHECKOUT_MESSAGE}
                 />
             </div>
         </section>
