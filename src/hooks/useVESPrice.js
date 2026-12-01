@@ -4,18 +4,12 @@ import api from '../services/api';
 /**
  * Hook para obtener la tasa del BCV (USD a VES).
  *
- * SEGURIDAD (A2): la tasa se consulta al backend en /api/tasa-bcv/, que es la
- * única fuente de verdad y la misma que aplica el checkout al calcular el
- * total en bolívares.
- *
- * IMPORTANTE: no se cachea en el navegador. Antes se guardaba 24 h en
- * sessionStorage y eso dejaba la tasa "congelada" incluso después de que el
- * administrador cambiara la tasa manual o la API se recuperara. El backend ya
- * cachea la tasa de la API (BCV_RATE_CACHE_SECONDS), así que aquí siempre se
- * pide el valor vigente.
+ * El backend es la única fuente de verdad: /api/tasa-bcv/ resuelve la tasa
+ * (API -> manual del administrador -> última conocida) y responde 503 cuando
+ * no hay ninguna. No existe un valor de respaldo local: si la tasa no está
+ * disponible se devuelve null y los componentes que muestran Bs bloquean el
+ * pago.
  */
-
-const FALLBACK_RATE = 36.50;
 
 const useVESPrice = () => {
   const [vesRate, setVesRate] = useState(null);
@@ -30,9 +24,9 @@ const useVESPrice = () => {
 
     try {
       const response = await api.get('/tasa-bcv/', { timeout: 10000 });
-      const tasa = parseFloat(response.data?.tasa);
+      const tasa = Number(response.data?.tasa);
 
-      if (!(tasa > 0)) {
+      if (!Number.isFinite(tasa) || tasa <= 0) {
         throw new Error('Tasa de cambio inválida');
       }
 
@@ -40,13 +34,15 @@ const useVESPrice = () => {
       setFuente(response.data?.fuente || null);
       setLastUpdate(new Date());
     } catch (err) {
-      setError('No se pudo obtener la tasa de cambio');
-      console.error('Error fetching VES rate:', err?.message || err);
-
-      // Tasa de respaldo si el backend no responde.
-      setVesRate(FALLBACK_RATE);
-      setFuente('fallback');
-      setLastUpdate(new Date());
+      // Sin tasa: null explícito (nunca un número fijo desactualizado).
+      setVesRate(null);
+      setFuente('no_disponible');
+      setLastUpdate(null);
+      setError('Tasa de cambio no disponible');
+      console.error(
+        'Error fetching VES rate:',
+        err?.response?.status || err?.message || err,
+      );
     } finally {
       setLoading(false);
     }
@@ -55,22 +51,22 @@ const useVESPrice = () => {
   // Función para convertir USD a VES
   const convertUSDtoVES = useCallback((usdAmount) => {
     if (!vesRate) return null;
-    const rate = parseFloat(vesRate);
+    const rate = Number(vesRate);
     return {
       usd: usdAmount,
       ves: usdAmount * rate,
-      formattedVES: (usdAmount * rate).toFixed(2)
+      formattedVES: (usdAmount * rate).toFixed(2),
     };
   }, [vesRate]);
 
   // Función para convertir VES a USD
   const convertVEStoUSD = useCallback((vesAmount) => {
     if (!vesRate) return null;
-    const rate = parseFloat(vesRate);
+    const rate = Number(vesRate);
     return {
       ves: vesAmount,
       usd: vesAmount / rate,
-      formattedUSD: (vesAmount / rate).toFixed(2)
+      formattedUSD: (vesAmount / rate).toFixed(2),
     };
   }, [vesRate]);
 
@@ -89,14 +85,15 @@ const useVESPrice = () => {
   }, [fetchVESRate]);
 
   return {
-    vesRate: vesRate ? parseFloat(vesRate).toFixed(2) : null,
+    vesRate: vesRate !== null ? Number(vesRate).toFixed(2) : null,
+    isAvailable: vesRate !== null,
     loading,
     error,
     lastUpdate,
     fuente,
     convertUSDtoVES,
     convertVEStoUSD,
-    refreshRate: fetchVESRate
+    refreshRate: fetchVESRate,
   };
 };
 

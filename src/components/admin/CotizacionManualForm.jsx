@@ -111,6 +111,8 @@ const CotizacionManualForm = () => {
     );
     const conversionBs = convertUSDtoVES(totalUsd);
     const totalBs = conversionBs?.formattedVES ?? null;
+    // Sin tasa no se puede cotizar en Bs: se bloquea el guardado.
+    const tasaDisponible = Boolean(vesRate) && Number(vesRate) > 0;
 
     // El nombre siempre viene del perfil. Cédula y teléfono solo se bloquean
     // si el perfil realmente los tiene; si faltan, el admin puede completarlos.
@@ -269,6 +271,14 @@ const CotizacionManualForm = () => {
     const handleCrearCotizacion = async (event, enviarN8n) => {
         if (event?.preventDefault) event.preventDefault();
         if (creando || !validarFormulario()) return;
+
+        if (!tasaDisponible) {
+            toast.warning(
+                'La tasa de cambio no está disponible. Actívala en Configuración '
+                + '(Tasa BCV Manual) o espera a que la API responda.',
+            );
+            return;
+        }
 
         setCreando(true);
 
@@ -587,7 +597,7 @@ const CotizacionManualForm = () => {
 
                     <div className="cm-resumen-linea">
                         <span>Tasa BCV</span>
-                        <strong>{vesRate ? `Bs. ${vesRate}` : 'Consultando…'}</strong>
+                        <strong>{tasaDisponible ? `Bs. ${vesRate}` : 'No disponible'}</strong>
                     </div>
 
                     <div className="cm-resumen-total" aria-live="polite">
@@ -631,7 +641,7 @@ const CotizacionManualForm = () => {
                             type="button"
                             className="cm-btn cm-btn-secundario"
                             onClick={(event) => handleCrearCotizacion(event, false)}
-                            disabled={creando}
+                            disabled={creando || !tasaDisponible}
                         >
                             <FaCopy aria-hidden="true" /> Guardar y copiar
                         </button>
@@ -639,7 +649,7 @@ const CotizacionManualForm = () => {
                         <button
                             type="submit"
                             className="cm-btn cm-btn-primario"
-                            disabled={creando || cargandoProductos}
+                            disabled={creando || cargandoProductos || !tasaDisponible}
                         >
                             <FaWhatsapp aria-hidden="true" />
                             {creando ? 'Procesando…' : 'Guardar y enviar'}

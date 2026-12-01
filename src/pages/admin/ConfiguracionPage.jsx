@@ -6,13 +6,10 @@ import Spinner from '../../components/ui/Spinner';
 import { adminApi} from '../../services/adminApi';
 
 const ETIQUETAS_FUENTE = {
-    manual: 'manual',
-    manual_respaldo: 'manual (respaldo)',
     api: 'API',
-    cache: 'caché',
-    ultima_conocida: 'última conocida',
-    config: 'variable de entorno',
-    fallback: 'respaldo',
+    manual: 'manual',
+    cache: 'última conocida',
+    no_disponible: 'no disponible',
 };
 
 const ConfiguracionPage = () => {
@@ -282,7 +279,7 @@ const ConfiguracionPage = () => {
             {/* Sección: Tasa BCV manual */}
             <div className="config-section">
                 <div className="config-section-header">
-                    <h2><FaExchangeAlt /> Tasa BCV (USD → VES)</h2>
+                    <h2><FaExchangeAlt /> Tasa BCV Manual</h2>
                     <span className="config-count">
                         Efectiva: {tasaEfectiva || '—'}
                         {fuenteTasa ? ` (${ETIQUETAS_FUENTE[fuenteTasa] || fuenteTasa})` : ''}
@@ -292,20 +289,21 @@ const ConfiguracionPage = () => {
                 <div className="config-birthday-card">
                     <div className="config-birthday-info">
                         <p>
-                            Fija una tasa manual cuando la API externa falle o
-                            quieras priorizar un valor concreto.
+                            La tasa se resuelve en el servidor: primero la API del
+                            BCV y, si no responde, esta tasa manual.
                         </p>
                         <small>
-                            Si el switch está activo, el checkout y la tienda usan
-                            la tasa manual. Si está apagado, se consulta la API y la
-                            tasa manual solo se usa como respaldo.
+                            Si el switch está activo y la API falla, el checkout y la
+                            tienda usan la tasa manual. Si la API responde, se usa la
+                            de la API. Sin ninguna de las dos se muestra el aviso
+                            &quot;Tasa no disponible&quot; y se bloquea el pago.
                         </small>
 
-                        {(fuenteTasa === 'fallback' || fuenteTasa === 'config') && (
+                        {fuenteTasa === 'no_disponible' && (
                             <small className="config-rate-warning">
-                                ⚠️ La tasa actual proviene de un valor de respaldo.
-                                Configura EXCHANGE_RATE_API_KEY en el backend o activa
-                                la tasa manual para usar un valor real.
+                                ⚠️ La API del BCV no responde y no hay tasa manual
+                                activa. Activa el switch y guarda una tasa para que la
+                                tienda pueda cotizar en bolívares.
                             </small>
                         )}
                     </div>

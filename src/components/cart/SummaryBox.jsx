@@ -14,15 +14,17 @@ const SummaryBox = ({
     blockedMessage = '',
 }) => {
     const totalUsd = (cartTotal).toFixed(2);
-    const totalBcv = (cartTotal * bcv).toFixed(2);
+    // Sin tasa no se inventa un total en Bs: se bloquea el checkout y se avisa.
+    const tieneTasa = bcv !== null && bcv !== undefined && Number(bcv) > 0;
+    const totalBcv = tieneTasa ? (cartTotal * Number(bcv)).toFixed(2) : null;
     const navigate = useNavigate();
     const { loading } = useStoreSchedule();
 
     // Si el padre no pasa handler, se mantiene el comportamiento anterior
     const handleProceed = onProceed || (() => navigate('/checkout-compras'));
 
-    // El checkout se bloquea por tienda cerrada o por rol administrativo.
-    const isCheckoutDisabled = !isOpen || checkoutBlocked;
+    // El checkout se bloquea por tienda cerrada, rol administrativo o falta de tasa.
+    const isCheckoutDisabled = !isOpen || checkoutBlocked || !tieneTasa;
 
 
     if (loading) {
@@ -41,11 +43,11 @@ const SummaryBox = ({
                 </div>
 
                 <div className='row-info_summary'>
-                    <p>Tasa BCV:</p><span>Bs. {bcv}</span>
+                    <p>Tasa BCV:</p><span>{tieneTasa ? `Bs. ${bcv}` : '—'}</span>
                 </div>
 
                 <div className='row-info_summary'>
-                    <p>Total:</p><span>Bs. {totalBcv}</span>
+                    <p>Total:</p><span>{tieneTasa ? `Bs. ${totalBcv}` : '—'}</span>
                 </div>
 
                 {/* Estado de la tienda */}
@@ -70,19 +72,29 @@ const SummaryBox = ({
                     onClick={() => !isCheckoutDisabled && handleProceed()}
                     disabled={isCheckoutDisabled}
                     title={
-                        checkoutBlocked
-                            ? blockedMessage
-                            : !isOpen
-                                ? "La tienda está cerrada en este momento"
-                                : "Proceder al checkout"
+                        !tieneTasa
+                            ? 'Tasa no disponible, consulte con la tienda'
+                            : checkoutBlocked
+                                ? blockedMessage
+                                : !isOpen
+                                    ? "La tienda está cerrada en este momento"
+                                    : "Proceder al checkout"
                     }
                 >
-                    {checkoutBlocked
-                        ? 'Checkout no disponible (Admin)'
-                        : isOpen
-                            ? 'Chequear datos'
-                            : 'Tienda Cerrada'}
+                    {!tieneTasa
+                        ? 'Tasa no disponible'
+                        : checkoutBlocked
+                            ? 'Checkout no disponible (Admin)'
+                            : isOpen
+                                ? 'Chequear datos'
+                                : 'Tienda Cerrada'}
                 </button>
+
+                {!tieneTasa && (
+                    <p className="summary-blocked-message" role="note">
+                        Tasa no disponible, consulte con la tienda
+                    </p>
+                )}
 
                 {checkoutBlocked && blockedMessage && (
                     <p className="summary-blocked-message" role="note">

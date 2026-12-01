@@ -25,7 +25,7 @@ const CartPage = ({ updateCartCount }) => {
     const navigate = useNavigate();
     const { isAuthenticated, isAdmin } = useAuth();
     const { setCurrentStep } = useCheckout();
-    const { cartItem, setCartItem, cartTotal, setCartTotal, loading: cartLoading, refreshCart } = useCartData();
+    const { cartItem, setCartItem, cartTotal, setCartTotal, loading: cartLoading, refreshCart, cart_code } = useCartData();
     const { vesRate } = useVESPrice();
     const { isOpen, currentStatus, schedule, initialized } = useStoreSchedule();
     const dialogRef = useRef(null);
@@ -34,7 +34,9 @@ const CartPage = ({ updateCartCount }) => {
     const horario = schedule?.days || {};
     const scheduleLoading = !initialized;
 
-    const isLoading = cartLoading || vesRate === null || scheduleLoading;
+    // La falta de tasa NO bloquea la página: el carrito se puede ver y editar.
+    // El aviso y el bloqueo del pago los muestra SummaryBox.
+    const isLoading = cartLoading || scheduleLoading;
 
     useEffect(() => {
         if (cartItem.length >= 1) setCurrentStep(1);
@@ -179,6 +181,7 @@ const CartPage = ({ updateCartCount }) => {
                                     <ItemCart
                                         key={item.id}
                                         item={item}
+                                        cartCode={cart_code}
                                         setCartTotal={setCartTotal}
                                         cartItem={cartItem}
                                         setCartItem={setCartItem}

@@ -47,6 +47,8 @@ const Resumen = ({ setNumCartItems }) => {
     const { cartData, customerData, clearCheckoutData } = useCheckout();
     const { user } = useAuth();
     const { vesRate } = useVESPrice();
+    // Sin tasa no se muestran totales en Bs ni se permite enviar la cotización.
+    const tasaDisponible = Boolean(vesRate) && Number(vesRate) > 0;
     const [captchaToken, setCaptchaToken] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const [respuesta, setRespuesta] = useState(null);
@@ -54,7 +56,7 @@ const Resumen = ({ setNumCartItems }) => {
     const [n8nActivo, setN8nActivo] = useState(true);
 
     const nombreCompleto = `${customerData.nombre_carrito} ${customerData.apellido_carrito}`.trim();
-    const totalBs = cartData.totalUSD * vesRate;
+    const totalBs = tasaDisponible ? cartData.totalUSD * Number(vesRate) : null;
 
     // El backend vuelve a calcular este descuento y es la fuente de verdad.
     // El frontend solo lo muestra como vista previa.
@@ -73,9 +75,11 @@ const Resumen = ({ setNumCartItems }) => {
     const descuentoUSD = aplicaDescuento
         ? (cartData.totalUSD * porcentajeDescuento) / 100
         : 0;
-    const descuentoBs = aplicaDescuento ? (totalBs * porcentajeDescuento) / 100 : 0;
+    const descuentoBs = aplicaDescuento && totalBs !== null
+        ? (totalBs * porcentajeDescuento) / 100
+        : 0;
     const totalConDescuentoUSD = cartData.totalUSD - descuentoUSD;
-    const totalConDescuentoBs = totalBs - descuentoBs;
+    const totalConDescuentoBs = totalBs !== null ? totalBs - descuentoBs : null;
 
     const tienePagoEfectivo = cartData.items?.some(
         item => item.tipo_precio_elegido === 'oferta_usd' || item.es_pago_efectivo
@@ -95,6 +99,11 @@ const Resumen = ({ setNumCartItems }) => {
         e.preventDefault();
         if (!captchaToken) {
             alert('Por favor, verifica que no eres un robot.');
+            return;
+        }
+
+        if (!tasaDisponible) {
+            alert('Tasa no disponible, consulte con la tienda');
             return;
         }
         setEnviando(true);
@@ -252,12 +261,14 @@ const Resumen = ({ setNumCartItems }) => {
                             </div>
                             <div className='flex-price'>
                                 <p>Tasa BCV</p>
-                                <span className='total-span'>Bs. {vesRate}</span>
+                                <span className='total-span'>{vesRate ? `Bs. ${vesRate}` : '—'}</span>
                             </div>
                             <div className='flex-price row-total-resumen'>
                                 <p>Total Bs</p>
                                 <span className='total-span'>
-                                    Bs. {(aplicaDescuento ? totalConDescuentoBs : totalBs).toFixed(2)}
+                                    {tasaDisponible
+                                        ? `Bs. ${(aplicaDescuento ? totalConDescuentoBs : totalBs).toFixed(2)}`
+                                        : '—'}
                                 </span>
                             </div>
                         </div>
@@ -317,11 +328,18 @@ const Resumen = ({ setNumCartItems }) => {
                             {submitError}
                         </p>
                     )}
+
+                    {!tasaDisponible && (
+                        <p className="resumen-error" role="alert">
+                            Tasa no disponible, consulte con la tienda
+                        </p>
+                    )}
+
                     <ReCAPTCHA
                         sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
                         onChange={setCaptchaToken}
                     />
-                    <button type="submit" className="btn-continuar" disabled={!captchaToken}>
+                    <button type="submit" className="btn-continuar" disabled={!captchaToken || !tasaDisponible}>
                         Enviar Cotización
                     </button>
                 </form>

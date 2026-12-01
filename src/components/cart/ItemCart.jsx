@@ -8,7 +8,7 @@ import { toast } from 'react-toastify';
 import api from '../../services/api';
 import { useCheckout } from '../../contexts/CheckoutContext';
 
-const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, refreshCart }) => {
+const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, refreshCart, cartCode }) => {
     const { updateCartItem: updateContextCartItem, removeCartItem: removeContextCartItem } = useCheckout();
 
     const [quantity, setQuantity] = useState(item.cantidad.toString());
@@ -62,23 +62,28 @@ const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, 
     const deleteCartItem = () => {
         if (!window.confirm('¿Estás seguro de eliminarlo del carrito?')) return;
 
-        api.post('/delete_cartitem/', { item_id: item.id })
-            .then(res => {
+        api.post('/delete_cartitem/', { item_id: item.id, cart_code: cartCode })
+            .then(() => {
                 toast.info('El artículo fue eliminado correctamente');
                 setCartItem(cartItem.filter(c => c.id !== item.id));
                 setCartTotal(cartItem.filter(c => c.id !== item.id).reduce((acc, curr) => acc + (curr.total || 0), 0));
                 updateCartCount(cartItem.filter(c => c.id !== item.id).reduce((acc, curr) => acc + (curr.quantity || 0), 0));
                 removeContextCartItem(item.id);
             })
-            .catch(err => console.log(err.message));
+            .catch(err => {
+                toast.error(
+                    err?.response?.data?.error
+                    || 'No se pudo eliminar el artículo. Recarga la página.',
+                );
+            });
     };
 
     const updateCartItemBackend = useCallback((newQuantityNumber) => {
         const newTotalProducto = precioUnitario * newQuantityNumber;
 
         setLoading(true);
-        api.patch('/update_quantity/', { quantity: newQuantityNumber, item_id: item.id })
-            .then(res => {
+        api.patch('/update_quantity/', { quantity: newQuantityNumber, item_id: item.id, cart_code: cartCode })
+            .then(() => {
                 if (setCartItem) {
                     setCartItem(prevCart => {
                         const updatedCart = prevCart.map(c =>
@@ -97,17 +102,22 @@ const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, 
             .catch(err => {
                 setQuantity(item.cantidad.toString());
                 setLoading(false);
-                toast.error(`Error: ${err.message}`);
+                toast.error(
+                    err?.response?.data?.error
+                    || 'No se pudo actualizar la cantidad. Recarga la página.',
+                );
             });
-    }, [item.id, item.cantidad, precioUnitario, setCartItem, setCartTotal, updateContextCartItem]);
+    }, [item.id, item.cantidad, precioUnitario, setCartItem, setCartTotal, updateContextCartItem, cartCode]);
 
     const handleChange = (e) => {
         const valorTexto = e.target.value;
-        setQuantity(valorTexto);
+        const valorParseado = parseInt(valorTexto, 10);
+        const valorNumero = Number.isNaN(valorParseado) ? 1 : Math.min(valorParseado, 99);
 
-        const valorNumero = parseInt(valorTexto);
-        
-        if (!isNaN(valorNumero) && valorNumero >= 1) {
+        // El input nunca muestra por encima del tope del backend (99).
+        setQuantity(valorParseado > 99 ? '99' : valorTexto);
+
+        if (valorNumero >= 1) {
             if (setCartItem) {
                 setCartItem(prevCart => {
                     const updatedCart = prevCart.map(c =>
@@ -173,6 +183,8 @@ const ItemCart = ({ item, setCartTotal, cartItem, setCartItem, updateCartCount, 
                 <input
                     type="number"
                     min={1}
+                    max={99}
+                    step={1}
                     className='input-value'
                     value={quantity}
                     onChange={handleChange}

@@ -6,7 +6,7 @@ import useVESPrice from "./useVESPrice";
 import { toast } from 'react-toastify';
 
 const useCartData = () => {
-  const { cartData, updateFullCart, updateCartItem, removeCartItem } = useCheckout();
+  const { updateFullCart, updateCartItem, removeCartItem } = useCheckout();
   const { vesRate } = useVESPrice();
 
   const [loading, setLoading] = useState(false);
@@ -18,14 +18,17 @@ const useCartData = () => {
   const fetchCartDataRef = useRef(null);
 
   fetchCartDataRef.current = async () => {
-    if (!cart_code || vesRate <= 0) return;
-    
+    // El carrito se carga aunque no haya tasa: los productos y el total en USD
+    // no dependen de ella. Si falta la tasa, los componentes bloquean el pago.
+    if (!cart_code) return;
+
     setLoading(true);
     try {
       const response = await api.get(`/get_cart/?cart_code=${cart_code}`);
       const items = response.data.items;
       const totalUSD = response.data.sum_total;
-      const totalVES = totalUSD * vesRate;
+      const tasa = vesRate === null ? null : Number(vesRate);
+      const totalVES = tasa ? totalUSD * tasa : null;
 
       // Sanitizamos los datos para el componente
       const sanitizedItems = items.map(item => ({
@@ -62,7 +65,7 @@ const useCartData = () => {
         toast.warning(`Se removió ${cantidad} producto(s): ${nombres}`, { autoClose: 6000, pauseOnHover: true });
       }
 
-      updateFullCart(items, totalUSD, totalVES, vesRate, cart_code);
+      updateFullCart(items, totalUSD, totalVES, tasa, cart_code);
     } catch (error) {
       console.error('Error al cargar el carrito:', error.message);
     } finally {
@@ -72,10 +75,10 @@ const useCartData = () => {
 
   // useEffect para cargar el carrito
   useEffect(() => {
-    if (cart_code && vesRate > 0) {
+    if (cart_code) {
       fetchCartDataRef.current();
     }
-  }, [cart_code, vesRate]); // No incluimos fetchCartDataRef porque es una ref estable
+  }, [cart_code]); // No incluimos fetchCartDataRef porque es una ref estable
 
   // useEffect para escuchar el evento de producto actualizado
   useEffect(() => {
