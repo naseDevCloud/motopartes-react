@@ -53,24 +53,26 @@
 .box-resumen {
     background-color: var(--bgItem);
     width: 100%;
-    min-height: 65vh;
-    max-height: 75vh;
     padding: var(--space-5);
     border-radius: var(--radius-xl);
     text-align: left;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(3, 1fr);
+    /* La columna derecha manda en la altura: los datos personales ya no se
+       recortan contra una fila fija. */
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: start;
     gap: var(--space-3);
     box-shadow: 0 24px 48px -32px rgba(0, 0, 0, 0.45);
     border: 1px solid color-mix(in srgb, var(--fontcolor) 12%, transparent);
-    overflow: hidden;
+    overflow: visible;
 }
 
 /* --- Productos --- */
 .product-text {
     padding: 0;
-    grid-area: 1/1/4/3;
+    grid-area: 1 / 1 / 3 / 2;
+    max-height: 70vh;
     overflow-y: auto;
     overflow-x: hidden;
     border: 1px solid color-mix(in srgb, var(--fontcolor) 15%, transparent);
@@ -153,12 +155,12 @@
 
 /* --- Datos Personales --- */
 .datos-personales {
-    grid-area: 1/3/3/5;
+    grid-area: 1 / 2 / 2 / 3;
     padding: var(--space-4);
     border: 1px solid color-mix(in srgb, var(--fontcolor) 15%, transparent);
     border-radius: var(--radius-md);
     background: color-mix(in srgb, var(--bgprimary) 40%, transparent);
-    overflow: hidden;
+    overflow: visible;
 }
 
 .datos-personales h3 {
@@ -169,25 +171,45 @@
     border-bottom: 1px solid color-mix(in srgb, var(--fontcolor) 10%, transparent);
 }
 
-.datos-personales p {
+.datos-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+}
+
+.dato-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
     padding: var(--space-2) 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--fontcolor) 8%, transparent);
+}
+
+.dato-item-ancho {
+    grid-column: 1 / -1;
+}
+
+.dato-item dt {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--fontcolor) 55%, transparent);
+}
+
+.dato-item dd {
+    margin: 0;
     font-size: var(--text-base);
-    line-height: var(--line-height-normal);
-    word-break: break-word;
-    color: color-mix(in srgb, var(--fontcolor) 85%, transparent);
-}
-
-.datos-personales p strong {
+    font-weight: var(--font-weight-semibold);
     color: var(--fontcolor);
-}
-
-.datos-personales p br {
-    display: none;
+    overflow-wrap: anywhere;
 }
 
 /* --- Totales --- */
 .totales {
-    grid-area: 3/3/4/5;
+    grid-area: 2 / 2 / 3 / 3;
     padding: var(--space-4);
     border: 1px solid color-mix(in srgb, var(--textRed) 25%, transparent);
     border-radius: var(--radius-md);
@@ -400,6 +422,74 @@
     color: #fff;
 }
 
+/* --- Pantalla de éxito: referencia y acciones --- */
+.success-ref {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-3) var(--space-5);
+    border: 1px dashed color-mix(in srgb, #fff 35%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, #000 18%, transparent);
+}
+
+.success-ref span {
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, #fff 70%, transparent);
+}
+
+.success-ref strong {
+    font-size: var(--text-2xl);
+    letter-spacing: 0.06em;
+    color: #fff;
+}
+
+.success-texto {
+    max-width: 46ch;
+    line-height: var(--line-height-normal);
+}
+
+.success-nota {
+    font-size: var(--text-sm);
+    color: color-mix(in srgb, #fff 72%, transparent);
+}
+
+.success-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    width: 100%;
+    margin-top: var(--space-4);
+}
+
+.success-acciones .btn-whatsapp {
+    margin-top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.btn-tienda {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius-md);
+    border: 1px solid color-mix(in srgb, #fff 35%, transparent);
+    color: #fff;
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    transition: all var(--transition-base);
+}
+
+.btn-tienda:hover {
+    background-color: color-mix(in srgb, #fff 12%, transparent);
+    color: #fff;
+}
+
 /* --- Avisos --- */
 .aviso-whatsapp {
     display: flex;
@@ -496,14 +586,20 @@
         margin-bottom: var(--space-2);
     }
 
-    .datos-personales p {
-        font-size: var(--text-xs);
-        padding: var(--space-1) 0;
-        line-height: 1.4;
+    .datos-lista {
+        gap: var(--space-1) var(--space-3);
     }
 
-    .datos-personales p br {
-        display: block;
+    .dato-item {
+        padding: var(--space-1) 0;
+    }
+
+    .dato-item dt {
+        font-size: 0.62rem;
+    }
+
+    .dato-item dd {
+        font-size: var(--text-sm);
     }
 
     .product-text {
@@ -570,6 +666,15 @@
     }
 
     .form-resumen .btn-continuar {
+        width: 100%;
+    }
+
+    .success-acciones {
+        flex-direction: column;
+    }
+
+    .success-acciones .btn-whatsapp,
+    .success-acciones .btn-tienda {
         width: 100%;
     }
 }

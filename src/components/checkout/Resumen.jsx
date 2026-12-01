@@ -1,6 +1,7 @@
 // src/components/checkout/Resumen.jsx
 
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useCheckout } from '../../contexts/CheckoutContext';
 import { useAuth } from '../../contexts/AuthContext';
@@ -11,6 +12,34 @@ import Spinner from '../ui/Spinner';
 import api from '../../services/api';
 import '../../styles/checkout/resumen.css';
 import { FaWhatsapp, FaMoneyBillWave, FaBirthdayCake } from "react-icons/fa";
+
+// Etiquetas legibles: el backend/estado guarda las claves (pago_movil, ...).
+const ETIQUETAS_PAGO = {
+    efectivo: 'Efectivo',
+    punto_venta: 'Punto de venta',
+    pago_movil: 'Pago móvil',
+    paypal: 'PayPal',
+    binance: 'Binance',
+};
+
+const ETIQUETAS_ENVIO = {
+    delivery: 'Delivery',
+    retiro: 'Retiro en tienda',
+    coordinar: 'Coordinar con la tienda',
+};
+
+const formatearTelefono = (numero) => {
+    if (!numero) return '';
+    const digitos = String(numero).replace(/\D/g, '');
+
+    if (digitos.length === 12 && digitos.startsWith('58')) {
+        return `+58 ${digitos.slice(2, 5)}-${digitos.slice(5)}`;
+    }
+    if (digitos.length === 11 && digitos.startsWith('0')) {
+        return `${digitos.slice(0, 4)}-${digitos.slice(4)}`;
+    }
+    return String(numero);
+};
 
 // Mensajes amigables: nunca mostramos el error crudo que devuelve el backend.
 const MENSAJES_ERROR = {
@@ -25,7 +54,10 @@ const MENSAJES_ERROR = {
 
 const getFriendlyError = (error) => {
     if (!error?.response) {
-        return 'No pudimos conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.';
+        // Sin respuesta no sabemos si el servidor guardó la cotización: se le
+        // pide al cliente confirmar antes de reenviar (el backend es
+        // idempotente por cart_code, pero mejor no duplicar el intento).
+        return 'No pudimos confirmar tu cotización. Revisa tu WhatsApp en unos minutos antes de volver a enviar el formulario; si no llega nada, contáctanos por nuestras redes.';
     }
     return MENSAJES_ERROR[error.response.status]
         || 'No pudimos procesar tu cotización. Inténtalo de nuevo.';
@@ -56,6 +88,8 @@ const Resumen = ({ setNumCartItems }) => {
     const [n8nActivo, setN8nActivo] = useState(true);
 
     const nombreCompleto = `${customerData.nombre_carrito} ${customerData.apellido_carrito}`.trim();
+    const etiquetaPago = ETIQUETAS_PAGO[customerData.metodo_pago] || customerData.metodo_pago || '—';
+    const etiquetaEnvio = ETIQUETAS_ENVIO[customerData.metodo_envio] || customerData.metodo_envio || '—';
     const totalBs = tasaDisponible ? cartData.totalUSD * Number(vesRate) : null;
 
     // El backend vuelve a calcular este descuento y es la fuente de verdad.
@@ -135,12 +169,37 @@ const Resumen = ({ setNumCartItems }) => {
     };
 
     if (respuesta) {
+        const tienda = respuesta.tienda || {};
+        const telefonoTienda = formatearTelefono(tienda.whatsapp);
+
         return (
             <section className="section-resumen">
-                <div className="success-message">
-                    <span className="success-eyebrow">¡Éxito!</span>
-                    <h2>Cotización enviada</h2>
-                    <p>Referencia: <strong>{respuesta.referencia}</strong></p>
+                <div className="success-message" role="status" aria-live="polite">
+                    <span className="success-eyebrow">¡Listo!</span>
+                    <h2>Cotización creada</h2>
+
+                    <div className="success-ref">
+                        <span>Número de referencia</span>
+                        <strong>{respuesta.referencia}</strong>
+                    </div>
+
+                    <p className="success-texto">
+                        ¡Cotización creada con éxito! Tu número de referencia es{' '}
+                        <strong>{respuesta.referencia}</strong>. Si no recibes el mensaje
+                        de WhatsApp en los próximos minutos, por favor contáctanos
+                        directamente con la tienda
+                        {telefonoTienda ? (
+                            <> al <strong>{telefonoTienda}</strong></>
+                        ) : null}
+                        .
+                    </p>
+
+                    {respuesta.duplicado && (
+                        <p className="success-nota">
+                            Ya teníamos registrada esta cotización, así que no se creó
+                            una nueva.
+                        </p>
+                    )}
 
                     {respuesta.descuento_cumpleanos?.aplicado && (
                         <p className="success-discount">
@@ -163,26 +222,27 @@ const Resumen = ({ setNumCartItems }) => {
                             )}
                         </p>
                     )}
-                    
-                    {n8nActivo ? (
-                        <>
-                            <p>{respuesta.mensaje}</p>
-                            <p><strong>¿No te llegó el mensaje de WhatsApp?</strong> Haz click en el botón</p>
-                        </>
-                    ) : (
-                        <div style={{ background: 'rgba(243, 156, 18, 0.2)', padding: '1rem', borderRadius: '8px', margin: '1rem 0', border: '1px solid #f39c12' }}>
-                            <p style={{ margin: 0, fontWeight: 'bold', color: '#f39c12' }}>
-                                ⚠️ El envío automático por WhatsApp está en mantenimiento.
-                            </p>
-                            <p style={{ margin: '0.5rem 0 0 0' }}>
-                                Tu cotización fue creada con éxito. Por favor, selecciona el enlace para hablar directamente con la tienda y coordinar tu pedido.
-                            </p>
-                        </div>
+
+                    {n8nActivo === false && (
+                        <p className="success-nota">
+                            El envío automático por WhatsApp está en mantenimiento: usa
+                            el botón para coordinar tu pedido directamente con la tienda.
+                        </p>
                     )}
-                    
-                    <a href={respuesta.whatsapp_link} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
-                        Ir a WhatsApp
-                    </a>
+
+                    <div className="success-acciones">
+                        <a
+                            href={respuesta.whatsapp_link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-whatsapp"
+                        >
+                            <FaWhatsapp aria-hidden="true" /> Ir a mi WhatsApp
+                        </a>
+                        <Link to="/tienda/todos-los-productos/" className="btn-tienda">
+                            Volver a la tienda
+                        </Link>
+                    </div>
                 </div>
             </section>
         );
@@ -230,11 +290,28 @@ const Resumen = ({ setNumCartItems }) => {
 
                         <div className="datos-personales">
                             <h3>Datos Personales</h3>
-                            <p className='nombre'><strong>Nombre:</strong> <br />{nombreCompleto}</p>
-                            <p className='cedula'><strong>Cédula:</strong> <br />{customerData.cedula_carrito}</p>
-                            <p className='tlf'><strong>Teléfono:</strong> <br />{customerData.telefono_carrito}</p>
-                            <p className='meth_pago'><strong>Método de pago:</strong> <br />{customerData.metodo_pago}</p>
-                            <p className='meth_del'><strong>Método de envío:</strong> <br />{customerData.metodo_envio}</p>
+                            <dl className="datos-lista">
+                                <div className="dato-item dato-item-ancho">
+                                    <dt>Nombre</dt>
+                                    <dd>{nombreCompleto || '—'}</dd>
+                                </div>
+                                <div className="dato-item">
+                                    <dt>Cédula</dt>
+                                    <dd>{customerData.cedula_carrito || '—'}</dd>
+                                </div>
+                                <div className="dato-item">
+                                    <dt>Teléfono</dt>
+                                    <dd>{customerData.telefono_carrito || '—'}</dd>
+                                </div>
+                                <div className="dato-item">
+                                    <dt>Método de pago</dt>
+                                    <dd>{etiquetaPago}</dd>
+                                </div>
+                                <div className="dato-item">
+                                    <dt>Método de envío</dt>
+                                    <dd>{etiquetaEnvio}</dd>
+                                </div>
+                            </dl>
                         </div>
 
                         <div className="totales">
