@@ -115,7 +115,14 @@ const NavBar = ({ numCartItems }) => {
     <div className='container-navbar'>
       <div className="logo-navbar">
         <Link to={'/'}>
-          <img src="/logos/logo.png" alt="Logo principal" />
+          <img
+            src="/logos/logo.webp"
+            alt="Logo principal"
+            width="512"
+            height="356"
+            fetchPriority="high"
+            decoding="async"
+          />
         </Link>
       </div>
 
