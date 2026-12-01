@@ -1,34 +1,37 @@
 import './App.css';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy } from 'react';
 import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import ScrollToTop from './components/ui/ScrollToTop';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './components/home/HomePage';
-import AllProducts from './components/products/AllProducts';
 import NotFound from './components/ui/NotFound';
-import ProductPage from './components/product-detail/ProductPage';
 import api from './services/api';
-import CartPage from './components/cart/CartPage';
-import Checkout from './components/checkout/Checkout';
 import { CheckoutProvider } from './contexts/CheckoutContext';
 import { AuthProvider } from './contexts/AuthContext';
-import Resumen from './components/checkout/Resumen';
+import CookieConsent from './components/ui/CookieConsent';
 import AdminRoute from './components/admin/private-route/AdminRoute';
 import ClientRoute from './components/auth/ClientRoute';
-import LoginPage from './pages/admin/LoginPage';
-import RegisterPage from './pages/auth/RegisterPage';
-import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
-import ProfilePage from './pages/auth/ProfilePage';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import StoreScheduleManager from './components/admin/StoreScheduleManager';
-import CotizacionesPage from './pages/admin/CotizacionesPage';
-import ProductosPage from './pages/admin/ProductosPage';
-import ConfiguracionPage from './pages/admin/ConfiguracionPage';
-import LpGarage from './pages/garage/LpGarage.jsx';
-import PrivacyPolicy from './pages/public/PrivacyPolicy.jsx';
-import CookieConsent from './components/ui/CookieConsent';
-import HowToUse from './pages/public/HowToUse.jsx';
-import FAQ from './pages/public/FAQ';
+
+// Rutas bajo demanda: el panel de administración, el checkout y las páginas
+// secundarias ya no viajan en el bundle inicial de la tienda.
+const AllProducts = lazy(() => import('./components/products/AllProducts'));
+const ProductPage = lazy(() => import('./components/product-detail/ProductPage'));
+const CartPage = lazy(() => import('./components/cart/CartPage'));
+const Checkout = lazy(() => import('./components/checkout/Checkout'));
+const Resumen = lazy(() => import('./components/checkout/Resumen'));
+const LoginPage = lazy(() => import('./pages/admin/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/auth/RegisterPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/auth/ForgotPasswordPage'));
+const ProfilePage = lazy(() => import('./pages/auth/ProfilePage'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const StoreScheduleManager = lazy(() => import('./components/admin/StoreScheduleManager'));
+const CotizacionesPage = lazy(() => import('./pages/admin/CotizacionesPage'));
+const ProductosPage = lazy(() => import('./pages/admin/ProductosPage'));
+const ConfiguracionPage = lazy(() => import('./pages/admin/ConfiguracionPage'));
+const LpGarage = lazy(() => import('./pages/garage/LpGarage.jsx'));
+const PrivacyPolicy = lazy(() => import('./pages/public/PrivacyPolicy.jsx'));
+const HowToUse = lazy(() => import('./pages/public/HowToUse.jsx'));
+const FAQ = lazy(() => import('./pages/public/FAQ'));
 
 
 function App() {

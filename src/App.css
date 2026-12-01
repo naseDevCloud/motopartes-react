@@ -12,3 +12,35 @@
 
 }
 
+/* Fallback mientras se descarga el chunk de una ruta (code splitting) */
+.route-fallback {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: color-mix(in srgb, var(--fontcolor) 65%, transparent);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route-fallback__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--textRed);
+  animation: route-fallback-pulse 1s ease-in-out infinite;
+}
+
+@keyframes route-fallback-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
